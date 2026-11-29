@@ -20,6 +20,39 @@
   pointer-events: none;
   transition: opacity 0.5s var(--ease);
 }
+.work__behance {
+  pointer-events: auto;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-top: 6px;
+  padding: 0 16px 0 10px;
+  border-radius: 999px;
+  background: #1769ff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.work__behance:hover {
+  background: #0057e6;
+  transform: translateY(-1px);
+}
+.work__behance:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.work__behance .behance-icon rect {
+  fill: #fff;
+}
+.work__behance .behance-icon text {
+  fill: #1769ff;
+}
+.work.is-zoomed .work__behance {
+  pointer-events: none;
+}
 .work__head h2 {
   font-family: var(--f-serif);
   font-weight: 300;

@@ -92,6 +92,7 @@ export const caseStudies = {
     links: {
       // separate long-read page about the project (public/cases/dano/index.html)
       casePage: "/cases/dano/index.html",
+      behance: "https://www.behance.net/gallery/259203145/Dano-Korean-Vocabulary-App-UIUX-Case-Study",
       figma: "https://www.figma.com/design/ziA3DZKe7lxjrnYEWaA6Yj/Dano_App_project?node-id=0-1",
     },
   },

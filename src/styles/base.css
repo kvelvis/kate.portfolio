@@ -224,3 +224,13 @@ ol {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Behance mark next to link text (components/BehanceIcon.jsx) */
+.behance-icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.2em;
+}
+.pill-btn .behance-icon {
+  margin-right: 2px;
+}

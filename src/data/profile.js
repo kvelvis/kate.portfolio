@@ -7,6 +7,7 @@ export const yearsInKorea = YEAR - IN_KOREA_SINCE;
 // Empty values are hidden. Also used for the SEO structured data in vite.config.js.
 export const links = {
   email: "kvelvis74@gmail.com",
+  behance: "https://www.behance.net/kvelvis",
   github: "", // full URL
   linkedin: "", // full URL
   telegram: "", // username without @
@@ -27,6 +28,7 @@ export const profile = {
   },
   contacts: [
     links.email && { label: "Email", value: links.email, href: `mailto:${links.email}`, external: false },
+    links.behance && { label: "Behance", value: links.behance.replace(/^https?:\/\/(www\.)?/, ""), href: links.behance },
     links.github && { label: "GitHub", value: links.github.replace(/^https?:\/\/(www\.)?/, ""), href: links.github },
     links.linkedin && { label: "LinkedIn", value: links.linkedin.replace(/^https?:\/\/(www\.)?/, ""), href: links.linkedin },
     links.telegram && { label: "Telegram", value: `@${links.telegram}`, href: `https://t.me/${links.telegram}` },

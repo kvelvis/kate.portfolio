@@ -122,7 +122,10 @@ export default {
 
     let text;
     let silent = false;
-    if (type === "site") {
+    if (type === "site" && /behance/i.test(clean(input.title))) {
+      // Behance gets its own, audible message
+      text = `🅱️ Перешли на Behance: ${clean(input.title)}${tagShort}`;
+    } else if (type === "site") {
       text = `🔗 Перешли: ${clean(input.title)}${tagShort}`;
       silent = true;
     } else if (type === "close") {

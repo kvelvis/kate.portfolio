@@ -56,6 +56,23 @@ body { margin: 0; background: #f7f4ee; overflow-x: hidden; }
 .dano-back:hover { background: #1e1b1c; }
 .dano-back:focus-visible { outline: 3px solid #f2b731; outline-offset: 2px; }
 
+/* the full case on Behance */
+.dano-behance {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #1769ff;
+  color: #fff;
+  font: 700 14px/1 "Manrope", sans-serif;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.dano-behance:hover { background: #0057e6; }
+.dano-behance:focus-visible { outline: 3px solid #1e1b1c; outline-offset: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
   .dano-chip { transition: none; }
 }

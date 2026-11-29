@@ -6,6 +6,8 @@ import { caseStudies } from "../../data/caseStudies";
 import { useLang } from "../../app/I18n";
 import { useInView } from "../../hooks/useInView";
 import { notifyProject } from "../../app/notify";
+import BehanceIcon from "../../components/BehanceIcon";
+import { links } from "../../data/profile";
 import "./Work.css";
 
 // project sites open in the device viewer (public/preview.html)
@@ -267,6 +269,10 @@ export default function Work() {
         <h2 id="work-title">
           {t(countTitle(work.length))} <em>{t({ ko: "하나의 구", en: "one sphere", ru: "одна сфера" })}</em>
         </h2>
+        <a className="work__behance" href={links.behance} target="_blank" rel="noopener noreferrer" data-go="Behance · профиль (проекты)">
+          <BehanceIcon />
+          {t({ ko: "Behance에서 더 보기", en: "More on Behance", ru: "Больше проектов на Behance" })} <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
       <div ref={host} className="gl work__gl" />
@@ -476,6 +482,11 @@ export default function Work() {
               {cs?.links?.casePage && (
                 <a {...go(zoomed, "кейс")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={`${import.meta.env.BASE_URL}${cs.links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
                   {t({ ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {cs?.links?.behance && (
+                <a {...go(zoomed, "Behance")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={cs.links.behance} target="_blank" rel="noopener noreferrer">
+                  <BehanceIcon /> Behance <span aria-hidden="true">↗</span>
                 </a>
               )}
               {cs?.links?.prototype && (

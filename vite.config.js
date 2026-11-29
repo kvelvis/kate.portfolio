@@ -24,7 +24,7 @@ function seo() {
     address: { '@type': 'PostalAddress', addressLocality: 'Seoul', addressCountry: 'KR' },
     ...(url && { url: `${url}/` }),
     ...(OG_IMAGE && url && { image: url + OG_IMAGE }),
-    sameAs: [links.github, links.linkedin, links.telegram && `https://t.me/${links.telegram}`].filter(Boolean),
+    sameAs: [links.behance, links.github, links.linkedin, links.telegram && `https://t.me/${links.telegram}`].filter(Boolean),
   }
 
   return {
