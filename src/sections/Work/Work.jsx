@@ -76,6 +76,16 @@ export default function Work() {
     flagTags: useRef({}), // id → sphere tag element
   };
   const [zoomed, setZoomed] = useState(null);
+  // Figma files open only for signed-in users: a dialog says so before leaving
+  const figmaDlg = useRef(null);
+  const [figmaFor, setFigmaFor] = useState(null); // { url, casePage }
+  const openFigma = (e, links) => {
+    e.preventDefault();
+    setFigmaFor({ url: links.figma, casePage: links.casePage });
+    figmaDlg.current?.showModal();
+  };
+  const closeFigma = () => figmaDlg.current?.close();
+  const xHint = useRef(null);
   const panelTitle = useRef(null);
   const lastTrigger = useRef(null);
   const unlock = useRef(null);
@@ -100,6 +110,63 @@ export default function Work() {
 
   useEffect(() => notifyProject(zoomed && titleKo(zoomed)), [zoomed]);
 
+  // An open project holds the page: no scrolling away until it is closed (people lost the
+  // sphere by scrolling past it). The section is snapped fully into view first; the panel
+  // text and dialogs still scroll; a try to scroll elsewhere points at the close button.
+  const isZoomed = !!zoomed;
+  useEffect(() => {
+    if (!isZoomed || !root.current) return;
+    const sec = root.current;
+    const top = sec.getBoundingClientRect().top;
+    if (Math.abs(top) > 1) scrollTo({ top: scrollY + top, behavior: "instant" });
+    const html = document.documentElement;
+    const hint = xHint.current;
+    html.classList.add("is-work-locked");
+    let hideT = 0;
+    const nudge = () => {
+      const x = sec.querySelector(".work__x");
+      if (x) gsap.fromTo(x, { scale: 1 }, { scale: 1.18, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", overwrite: true });
+      const h = hint;
+      if (!h) return;
+      gsap.to(h, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out", overwrite: true });
+      clearTimeout(hideT);
+      hideT = setTimeout(() => gsap.to(h, { autoAlpha: 0, y: -6, duration: 0.3, overwrite: true }), 2200);
+    };
+    const inside = (t) => t instanceof Element && t.closest(".overview__in, dialog");
+    const onWheel = (e) => {
+      if (inside(e.target)) return;
+      e.preventDefault();
+      if (Math.abs(e.deltaY) > 4) nudge();
+    };
+    let ty = 0;
+    const onTouchStart = (e) => (ty = e.touches[0]?.clientY ?? 0);
+    const onTouchMove = (e) => {
+      if (inside(e.target)) return;
+      e.preventDefault();
+      if (Math.abs((e.touches[0]?.clientY ?? 0) - ty) > 24) nudge();
+    };
+    const KEYS = new Set([" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"]);
+    const onKey = (e) => {
+      if (!KEYS.has(e.key) || inside(e.target) || e.target.closest?.("input, textarea, select, button, a")) return;
+      e.preventDefault();
+      nudge();
+    };
+    const opt = { passive: false };
+    addEventListener("wheel", onWheel, opt);
+    addEventListener("touchstart", onTouchStart, { passive: true });
+    addEventListener("touchmove", onTouchMove, opt);
+    addEventListener("keydown", onKey);
+    return () => {
+      html.classList.remove("is-work-locked");
+      clearTimeout(hideT);
+      if (hint) gsap.set(hint, { autoAlpha: 0 });
+      removeEventListener("wheel", onWheel, opt);
+      removeEventListener("touchstart", onTouchStart);
+      removeEventListener("touchmove", onTouchMove, opt);
+      removeEventListener("keydown", onKey);
+    };
+  }, [isZoomed]);
+
   const openFromList = (i, e) => {
     lastTrigger.current = e.currentTarget;
     root.current.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -108,6 +175,7 @@ export default function Work() {
   // list hover preview
   const peek = useRef(null);
   const peekImg = useRef(null);
+  const peekVid = useRef(null);
   const peekPos = useRef(null);
   const movePeek = (e) => peekPos.current?.(e.clientX, e.clientY);
   const showPeek = (item, e) => {
@@ -120,7 +188,15 @@ export default function Work() {
       peekPos.current = (x, y) => (qx(x + 24), qy(y - 90));
       gsap.set(el, { x: e.clientX + 24, y: e.clientY - 90 });
     }
-    if (peekImg.current.getAttribute("src") !== src) peekImg.current.src = src;
+    // GIF / still → <img>, MP4 → <video>
+    const vid = /\.(mp4|webm|mov)(\?|#|$)/i.test(src);
+    const on = vid ? peekVid.current : peekImg.current;
+    const offEl = vid ? peekImg.current : peekVid.current;
+    offEl.hidden = true;
+    offEl.tagName === "VIDEO" && offEl.pause();
+    on.hidden = false;
+    if (on.getAttribute("src") !== src) on.src = src;
+    if (vid) on.play().catch(() => {});
     movePeek(e);
     gsap.to(el, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power3.out", overwrite: "auto" });
   };
@@ -240,12 +316,18 @@ export default function Work() {
       </div>
 
       {/* floating buttons under the zoomed media (sphere.js moves the wrapper) */}
-      <div ref={r.go} className="work__gos" hidden={!zoomed?.href && !cs?.links?.prototype}>
+      <div ref={r.go} className="work__gos" hidden={!zoomed?.href && !cs?.links?.prototype && !cs?.links?.casePage}>
+        {cs?.links?.casePage && (
+          <a {...go(zoomed, "кейс")} className={`work__go${zoomed?.href || cs?.links?.prototype ? " work__go--ghost" : ""}`} href={`${import.meta.env.BASE_URL}${cs.links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
+            {t({ ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {cs?.links?.brandbook && (
           <a {...go(zoomed, "брендбук")} className="work__go work__go--ghost" href={`${import.meta.env.BASE_URL}${cs.links.brandbook.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
             {t({ ko: "브랜드북", en: "Brand book", ru: "Брендбук" })} <span aria-hidden="true">↗</span>
           </a>
         )}
+        {(zoomed?.href || cs?.links?.prototype) && (
         <a
           {...go(zoomed, zoomed?.href ? "сайт" : "прототип")}
           className="work__go"
@@ -258,9 +340,13 @@ export default function Work() {
             : t({ ko: "프로토타입 열기", en: "Open the prototype", ru: "Открыть прототип" })}{" "}
           <span aria-hidden="true">↗</span>
         </a>
+        )}
       </div>
 
       {/* close button in the top-right corner */}
+      <p ref={xHint} className="work__x-hint" hidden={!zoomed} aria-hidden="true">
+        {t({ ko: "프로젝트를 닫으면 다시 스크롤할 수 있어요", en: "Close the project to keep scrolling", ru: "Закройте проект, чтобы листать дальше" })}
+      </p>
       <button type="button" className="work__x" hidden={!zoomed} aria-label={labels.close} onClick={() => sphere.current.collapse()}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
@@ -387,13 +473,18 @@ export default function Work() {
                   {t({ ko: "브랜드북", en: "Brand book", ru: "Брендбук" })} <span aria-hidden="true">↗</span>
                 </a>
               )}
+              {cs?.links?.casePage && (
+                <a {...go(zoomed, "кейс")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={`${import.meta.env.BASE_URL}${cs.links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
+                  {t({ ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
+                </a>
+              )}
               {cs?.links?.prototype && (
                 <a {...go(zoomed, "прототип")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={cs.links.prototype} target="_blank" rel="noopener noreferrer">
                   {t({ ko: "프로토타입 열기", en: "Open the prototype", ru: "Открыть прототип" })} <span aria-hidden="true">↗</span>
                 </a>
               )}
               {cs?.links?.figma && (
-                <a {...go(zoomed, "Figma")} className="pill-btn" href={cs.links.figma} target="_blank" rel="noopener noreferrer">
+                <a {...go(zoomed, "Figma · окно входа")} className="pill-btn" href={cs.links.figma} target="_blank" rel="noopener noreferrer" onClick={(e) => openFigma(e, cs.links)}>
                   {t({ ko: "Figma 파일", en: "Figma file", ru: "Файл Figma" })} ↗
                 </a>
               )}
@@ -461,6 +552,11 @@ export default function Work() {
                   {t({ ko: "사이트", en: "Site", ru: "Сайт" })} <span aria-hidden="true">↗</span>
                 </a>
               )}
+              {caseStudies[item.caseStudy]?.links?.casePage && (
+                <a {...go(item, "кейс")} className="pill-btn" href={`${import.meta.env.BASE_URL}${caseStudies[item.caseStudy].links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
+                  {t({ ko: "케이스", en: "Case", ru: "Кейс" })} <span aria-hidden="true">↗</span>
+                </a>
+              )}
               {caseStudies[item.caseStudy]?.links?.brandbook && (
                 <a {...go(item, "брендбук")} className="pill-btn" href={`${import.meta.env.BASE_URL}${caseStudies[item.caseStudy].links.brandbook.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
                   {t({ ko: "브랜드북", en: "Brand book", ru: "Брендбук" })} <span aria-hidden="true">↗</span>
@@ -472,7 +568,7 @@ export default function Work() {
                 </a>
               )}
               {!item.href && !caseStudies[item.caseStudy]?.links?.prototype && caseStudies[item.caseStudy]?.links?.figma && (
-                <a {...go(item, "Figma")} className="pill-btn" href={caseStudies[item.caseStudy].links.figma} target="_blank" rel="noopener noreferrer">
+                <a {...go(item, "Figma · окно входа")} className="pill-btn" href={caseStudies[item.caseStudy].links.figma} target="_blank" rel="noopener noreferrer" onClick={(e) => openFigma(e, caseStudies[item.caseStudy].links)}>
                   Figma <span aria-hidden="true">↗</span>
                 </a>
               )}
@@ -481,8 +577,41 @@ export default function Work() {
         ))}
       </ol>
       {/* the hovered project's GIF follows the cursor (mouse only) */}
+      {/* Figma needs a signed-in account: say so before sending people there */}
+      <dialog ref={figmaDlg} className="figma-dlg" aria-labelledby="figma-dlg-title" onClick={(e) => e.target === e.currentTarget && closeFigma()}>
+        <div className="figma-dlg__in">
+          <p className="figma-dlg__icon" aria-hidden="true">🔒</p>
+          <h3 id="figma-dlg-title">{t({ ko: "Figma 로그인이 필요해요", en: "You’ll need to sign in to Figma", ru: "Нужно войти в Figma" })}</h3>
+          <p>
+            {t({
+              ko: "Figma 파일은 로그인한 사용자만 볼 수 있어요. Google 계정으로 바로 로그인할 수 있습니다.",
+              en: "The Figma file opens only for signed-in users. You can sign in with your Google account in one click.",
+              ru: "Файл Figma открывается только после входа в аккаунт. Войти можно через Google в один клик.",
+            })}
+          </p>
+          {figmaFor?.casePage && (
+            <p className="figma-dlg__alt">
+              {t({ ko: "로그인 없이 보려면 ", en: "To look without signing in, open the ", ru: "Без входа можно открыть " })}
+              <a href={`${import.meta.env.BASE_URL}${figmaFor.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer" data-go="Figma-окно · кейс" onClick={closeFigma}>
+                {t({ ko: "케이스 스터디 페이지", en: "case study page", ru: "страницу кейса" })} ↗
+              </a>
+              {t({ ko: "를 열어 보세요.", en: ".", ru: "." })}
+            </p>
+          )}
+          <div className="figma-dlg__actions">
+            <button type="button" className="pill-btn" onClick={closeFigma}>
+              {t({ ko: "취소", en: "Cancel", ru: "Отмена" })}
+            </button>
+            <a className="pill-btn pill-btn--light" href={figmaFor?.url} target="_blank" rel="noopener noreferrer" data-go="Figma-окно · открыть Figma" onClick={closeFigma}>
+              {t({ ko: "로그인하고 Figma 열기", en: "Sign in & open Figma", ru: "Войти и открыть Figma" })} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </dialog>
+
       <div ref={peek} className="work-peek" aria-hidden="true">
         <img ref={peekImg} alt="" decoding="async" />
+        <video ref={peekVid} muted loop playsInline preload="none" hidden />
       </div>
     </section>
     </>

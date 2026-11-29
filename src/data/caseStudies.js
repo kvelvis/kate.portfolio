@@ -90,8 +90,8 @@ export const caseStudies = {
       },
     ],
     links: {
-      // clickable prototype: a button + an embedded phone in the panel (desktop)
-      prototype: "https://www.figma.com/proto/ziA3DZKe7lxjrnYEWaA6Yj/Dano_App_project?node-id=20-3660&starting-point-node-id=20%3A3660&p=f&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
+      // separate long-read page about the project (public/cases/dano/index.html)
+      casePage: "/cases/dano/index.html",
       figma: "https://www.figma.com/design/ziA3DZKe7lxjrnYEWaA6Yj/Dano_App_project?node-id=0-1",
     },
   },

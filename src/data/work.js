@@ -8,7 +8,7 @@ import siyazuImg from "../assets/work/siyazu.jpg";
 import catGif from "../assets/work/cat.gif";
 import siyazuGif from "../assets/work/siyazu.gif";
 import feevGif from "../assets/work/feev.gif";
-import danoGif from "../assets/work/danoapp.gif";
+import danoVideo from "../assets/work/dano.mp4"; // MP4 plays like a GIF (webgl/video.js)
 import cubeGif from "../assets/work/cubehos.gif";
 
 // files in public/ (the site may live in a sub-folder, e.g. GitHub Pages)
@@ -26,7 +26,7 @@ const all = [
     href: "/cases/siyazu/index.html",
     caseStudy: "siyazu",
     // marked on the sphere caption, the project panel and the list
-    flag: "Full purchase flow", // same English label in every language
+    flag: { ko: "구매 전 과정 구현", en: "Full purchase flow", ru: "Весь путь покупки" },
     flagIcon: "★",
   },
   {
@@ -38,7 +38,7 @@ const all = [
     gif: catGif,
     href: "/cases/cat cafe/renew/index.html",
     caseStudy: "gatto",
-    flag: "Brand identity", // same English label in every language
+    flag: { ko: "브랜드 아이덴티티", en: "Brand identity", ru: "Фирменный стиль" },
     flagIcon: "♥",
     flagTone: "heart", // pink-red mark + frame instead of the default blue
     desc: {
@@ -52,11 +52,12 @@ const all = [
     title: { ko: "단어", en: "Dano", ru: "Dano" },
     category: { ko: "앱 · Weavy, Kling", en: "App · Weavy, Kling", ru: "Приложение · Weavy, Kling" },
     year: "2026",
-    gif: danoGif,
-    // wide screens: an iPhone with the live Figma prototype replaces the image (outer w / h of the phone)
-    phone: 421 / 880,
+    gif: danoVideo,
     href: "",
     caseStudy: "dano",
+    flag: { ko: "개인 프로젝트 · 기획 & 디자인", en: "My project · planning & design", ru: "Мой проект · идея и дизайн" },
+    flagIcon: "✦",
+    flagTone: "own", // Dano yellow mark + frame: idea, research and design are all mine
     desc: {
       ko: "알림으로 배우는 한국어 단어 앱 · 개인 프로젝트.",
       en: "A Korean vocabulary app you learn from your notifications · personal project.",

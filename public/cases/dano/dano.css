@@ -1,0 +1,61 @@
+/* Dano case study: the Figma frame "Dano · Behance v3" (1920 × 17580), drawn 1:1 and zoomed to the window. */
+
+@font-face {
+  font-family: "EF_jejudoldam";
+  /* the same file the Figma layout was set in (the noonnu CDN build has wider letters) */
+  src: url("fonts/EF_jejudoldam.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.ff-jeju { font-family: "EF_jejudoldam", "Gothic A1", sans-serif; }
+.ff-gothic { font-family: "Gothic A1", "Apple SD Gothic Neo", sans-serif; }
+.ff-manrope { font-family: "Manrope", "Gothic A1", sans-serif; }
+.ff-hahmlet { font-family: "Hahmlet", serif; }
+/* iOS kit text: the system font on Apple devices, a close sans elsewhere */
+.ff-sf { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Manrope", "Gothic A1", sans-serif; }
+.ff-sfr { font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Manrope", "Gothic A1", sans-serif; }
+
+html { background: #f7f4ee; }
+body { margin: 0; background: #f7f4ee; overflow-x: hidden; }
+
+/* the 1920-wide canvas; dano.js sets the zoom (≤ 1) and centres it on wider screens */
+.dano-viewport { display: flex; justify-content: center; overflow: hidden; }
+.dano-stage { width: 1920px; height: 17580px; flex: none; zoom: var(--z, 1); }
+.dano-stage > div { width: 1920px; height: 17580px; }
+
+.dano-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* section chips jump to their section */
+.dano-chip { cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
+.dano-chip:hover { transform: translateY(-2px); filter: brightness(0.96); }
+.dano-chip:focus-visible { outline: 3px solid #1e1b1c; outline-offset: 3px; }
+
+.dano-back {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(30, 27, 28, 0.86);
+  color: #fff;
+  font: 600 14px/1 "Manrope", sans-serif;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.2s ease;
+}
+.dano-back:hover { background: #1e1b1c; }
+.dano-back:focus-visible { outline: 3px solid #f2b731; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dano-chip { transition: none; }
+}

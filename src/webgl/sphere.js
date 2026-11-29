@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import { isTouch, reducedMotion, dpr, loadImage, lerp, clamp } from "./media";
 import { loadGif } from "./gif";
+import { isVideo, loadVideo } from "./video";
 
 /*
   Project sphere.
@@ -75,7 +76,7 @@ export class SphereGallery {
       if (item.flag) {
         frame = new THREE.Mesh(
           new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({ color: raw(item.flagTone === "heart" ? 0xff3b6b : 0x1621ff), transparent: true, side: THREE.DoubleSide, depthWrite: false }),
+          new THREE.MeshBasicMaterial({ color: raw({ heart: 0xff3b6b, own: 0xf2b731 }[item.flagTone] ?? 0x1621ff), transparent: true, side: THREE.DoubleSide, depthWrite: false }),
         );
         frame.position.z = -0.002;
         frame.renderOrder = 0;
@@ -217,7 +218,7 @@ export class SphereGallery {
         this.needsRay = true;
       },
       key: (e) => {
-        if (e.key === "Escape" && this.zoomed && this.running) this.collapse();
+        if (e.key === "Escape" && this.zoomed && this.running && !document.querySelector("dialog[open]")) this.collapse();
       },
       resize: () => this.resize(),
     };
@@ -400,11 +401,11 @@ export class SphereGallery {
     });
   }
 
-  /** Loads the plane's GIF player (p.video: same play/pause shape as a <video>). */
+  /** Loads the plane's GIF player or MP4 (p.video: same play/pause shape as a <video>). */
   ensureVideo(p, done) {
     if (p.video || p._gifLoading || !p.item.gif) return;
     p._gifLoading = true;
-    loadGif(p.item.gif).then((g) => {
+    (isVideo(p.item.gif) ? loadVideo : loadGif)(p.item.gif).then((g) => {
       if (this.destroyed) return g?.destroy();
       if (!g) return done?.(null);
       p.video = g;
