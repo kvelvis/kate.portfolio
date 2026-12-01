@@ -17,15 +17,14 @@
 | 02 | 묘한 커피 | 브랜딩 · 웹사이트 — 로고, 브랜드북, 고양이 입양 예약 | [사이트](https://kvelvis.github.io/kate.portfolio/cases/cat%20cafe/renew/index.html) |
 | 03 | 단어 Dano | 개인 프로젝트 · 앱 기획 & UI/UX 디자인 | [케이스 스터디](https://kvelvis.github.io/kate.portfolio/cases/dano/index.html) · [Behance](https://www.behance.net/gallery/259203145/Dano-Korean-Vocabulary-App-UIUX-Case-Study) |
 | 04 | FEEV | 리디자인 · 캠페인 페이지 | [사이트](https://kvelvis.github.io/kate.portfolio/cases/feev/index.html) |
-| 05 | 한미반도체 | 리디자인 · B2B 기업 사이트 | [사이트](https://kvelvis.github.io/kate.portfolio/cases/hanmi/index.html) |
-| 06 | 큐브성형외과의원 | 메디컬 사이트 (가상 병원) | [사이트](https://kvelvis.github.io/kate.portfolio/cases/cubehospital/index.html) |
+| 05 | 큐브성형외과의원 | 메디컬 사이트 (가상 병원) | [사이트](https://kvelvis.github.io/kate.portfolio/cases/cubehospital/index.html) |
 
 ![Project list](docs/projects.jpg)
 
 ## 포트폴리오 사이트 구현
 
 - **React 19 + Vite**, GitHub Actions로 GitHub Pages 자동 배포
-- **Three.js** — 끈에 매달린 3D 사원증(드래그로 흔들기), 프로젝트 6개가 붙은 회전 구(sphere)
+- **Three.js** — 끈에 매달린 3D 사원증(드래그로 흔들기), 프로젝트 5개가 붙은 회전 구(sphere)
 - **GSAP** — 스크롤 등장 모션, `prefers-reduced-motion` 대응
 - **한국어 · English · Русский** 3개 언어 전환
 - **반응형**(PC · 태블릿 · 모바일)과 접근성: 키보드 조작, 스크린 리더용 프로젝트 목록, 명도 대비
@@ -46,7 +45,7 @@ I plan, design (Figma) and build every project myself; each one opens live in th
 **Built with**
 
 - **React 19 + Vite**, deployed to GitHub Pages by GitHub Actions
-- **Three.js** — a 3D ID badge on a lanyard you can drag and swing, and a rotating sphere of six projects
+- **Three.js** — a 3D ID badge on a lanyard you can drag and swing, and a rotating sphere of five projects
 - **GSAP** scroll animations that respect `prefers-reduced-motion`
 - **Korean · English · Russian**
 - **Responsive** (desktop, tablet, phone) and **accessible**: keyboard use, a plain project list for screen readers, checked contrast

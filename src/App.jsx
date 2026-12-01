@@ -8,7 +8,6 @@ import Work from "./sections/Work/Work";
 import About from "./sections/About/About";
 import Contact from "./sections/Contact/Contact";
 import { notifyVisit } from "./app/notify";
-import Like from "./components/Like/Like";
 
 export default function App() {
   const { t } = useLang();
@@ -35,7 +34,6 @@ export default function App() {
         <About />
         <Contact />
       </main>
-      <Like />
     </>
   );
 }

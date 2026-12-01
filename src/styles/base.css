@@ -231,6 +231,11 @@ ol {
   display: inline-block;
   vertical-align: -0.2em;
 }
+.github-icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.15em;
+}
 .pill-btn .behance-icon {
   margin-right: 2px;
 }

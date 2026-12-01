@@ -3,6 +3,7 @@ import { profile } from "../../data/profile";
 import { useLang } from "../../app/I18n";
 import { useReveal } from "../../hooks/useInView";
 import BehanceIcon from "../../components/BehanceIcon";
+import GitHubIcon from "../../components/GitHubIcon";
 import "./Contact.css";
 
 /** Contact + footer. Every contact comes from data/profile.js — empty ones stay hidden. */
@@ -32,8 +33,8 @@ export default function Contact() {
             {profile.contacts.map((c) => (
               <li key={c.label}>
                 <span>{c.label}</span>
-                <a data-go={c.label === "Behance" ? "Behance · профиль (контакты)" : `контакт: ${c.label}`} href={c.href} target={c.external === false ? undefined : "_blank"} rel="noopener noreferrer">
-                  {c.label === "Behance" && <BehanceIcon />} {c.value}
+                <a data-go={c.label === "Behance" || c.label === "GitHub" ? `${c.label} · профиль (контакты)` : `контакт: ${c.label}`} href={c.href} target={c.external === false ? undefined : "_blank"} rel="noopener noreferrer">
+                  {c.label === "Behance" && <BehanceIcon />}{c.label === "GitHub" && <GitHubIcon />} {c.value}
                 </a>
               </li>
             ))}

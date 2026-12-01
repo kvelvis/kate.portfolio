@@ -53,9 +53,10 @@ void main(){
   col = mix(col, vec3(0.56, 0.63, 1.0), men * 0.5) + vec3(0.09, 0.13, 1.0) * pow(men, 3.0) * 1.4;
   // plastic glare that slides with the card's angle
   float d = (vUv.x * 0.8 + vUv.y * 0.6) - (0.7 + uGlare);
-  float g = exp(-d * d * 30.0) * 0.26;
+  // a thin, soft streak in screen blend: it brightens a little but never washes out the photo and text
+  float g = exp(-d * d * 80.0) * 0.12;
   vec3 iri = 0.5 + 0.5 * cos(6.2831 * (vUv.y * 0.7 + uGlare * 1.3 + vec3(0.0, 0.33, 0.67)));
-  col += g * mix(vec3(1.0), iri, 0.25);
+  col += g * mix(vec3(1.0), iri, 0.25) * (1.0 - col * 0.7);
   gl_FragColor = vec4(col, a);
 }`;
 

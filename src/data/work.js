@@ -76,6 +76,7 @@ const all = [
   },
   {
     id: "hanmi",
+    hidden: true, // off the site for now (not strong enough); remove this line to bring it back
     title: { ko: "한미반도체", en: "Hanmi Semiconductor", ru: "Hanmi Semiconductor" },
     category: { ko: "리디자인 · 기업 사이트", en: "Redesign · Corporate", ru: "Редизайн · корпоративный сайт" },
     year: "2026",

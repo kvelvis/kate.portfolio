@@ -8,7 +8,7 @@ export const yearsInKorea = YEAR - IN_KOREA_SINCE;
 export const links = {
   email: "kvelvis74@gmail.com",
   behance: "https://www.behance.net/kvelvis",
-  github: "", // full URL
+  github: "https://github.com/kvelvis",
   linkedin: "", // full URL
   telegram: "", // username without @
 };
@@ -22,9 +22,9 @@ export const profile = {
   roles: ["Web Designer", "Web Publisher"],
   route: ["Chelyabinsk", "Busan", "Seoul"],
   intro: {
-    ko: `안녕하세요. 저는 러시아에서 왔고 한국에서 ${yearsInKorea}년째 살고 있어요. 부산대학교 경영학과를 졸업한 웹디자이너이자 웹퍼블리셔 케이트입니다.`,
-    en: `Hi, I’m Kate. I’m from Russia and have lived in Korea for ${yearsInKorea} years. I graduated in Business Administration from Pusan National University, and I’m a web designer and web publisher.`,
-    ru: `Привет, я Катя. Я из России и живу в Корее уже ${yearsInKorea} лет. Окончила Пусанский национальный университет по специальности «менеджмент», я веб-дизайнер и верстальщик.`,
+    ko: `안녕하세요. 러시아에서 왔고 한국에서 ${yearsInKorea}년째 살고 있는 웹디자이너이자 웹퍼블리셔 케이트입니다.`,
+    en: `Hi, I’m Kate. I’m a web designer and web publisher from Russia, living in Korea for ${yearsInKorea} years.`,
+    ru: `Привет, я Катя. Я веб-дизайнер и верстальщик из России, живу в Корее уже ${yearsInKorea} лет.`,
   },
   contacts: [
     links.email && { label: "Email", value: links.email, href: `mailto:${links.email}`, external: false },

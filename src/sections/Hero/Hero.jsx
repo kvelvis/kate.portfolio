@@ -6,6 +6,7 @@ import { profile, links } from "../../data/profile";
 import { useLang } from "../../app/I18n";
 import { useInView } from "../../hooks/useInView";
 import BehanceIcon from "../../components/BehanceIcon";
+import GitHubIcon from "../../components/GitHubIcon";
 import badgeImg from "../../assets/img/badge_card.png";
 import "./Hero.css";
 
@@ -147,6 +148,11 @@ export default function Hero() {
           {links.behance && (
             <a className="hero__cta hero__cta--behance" href={links.behance} target="_blank" rel="noopener noreferrer" data-go="Behance · профиль (главная)">
               <BehanceIcon /> Behance <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {links.github && (
+            <a className="hero__cta hero__cta--behance" href={links.github} target="_blank" rel="noopener noreferrer" data-go="GitHub · профиль (главная)">
+              <GitHubIcon /> GitHub <span aria-hidden="true">↗</span>
             </a>
           )}
         </div>

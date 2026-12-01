@@ -23,6 +23,10 @@ const embedUrl = (url) => {
 };
 const protoLabel = { ko: "프로토타입", en: "Prototype", ru: "Прототип" };
 
+// before / after page, opened in the visitor's language
+const compareUrl = (path, lang) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}?lang=${lang}`;
+const COMPARE = { ko: "전후 비교", en: "Before / after", ru: "Было → стало" };
+
 const previewUrl = (href, lang) => (href ? `${import.meta.env.BASE_URL}preview.html?url=${encodeURIComponent(href)}&lang=${lang}` : undefined);
 
 // font specimens in a project story need that project's fonts — load each stylesheet once
@@ -323,6 +327,11 @@ export default function Work() {
 
       {/* floating buttons under the zoomed media (sphere.js moves the wrapper) */}
       <div ref={r.go} className="work__gos" hidden={!zoomed?.href && !cs?.links?.prototype && !cs?.links?.casePage}>
+        {cs?.links?.compare && (
+          <a {...go(zoomed, "было → стало")} className="work__go work__go--ghost" href={compareUrl(cs.links.compare, lang)} target="_blank" rel="noopener noreferrer">
+            {t(COMPARE)} <span aria-hidden="true">↔</span>
+          </a>
+        )}
         {cs?.links?.casePage && (
           <a {...go(zoomed, "кейс")} className={`work__go${zoomed?.href || cs?.links?.prototype ? " work__go--ghost" : ""}`} href={`${import.meta.env.BASE_URL}${cs.links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
             {t({ ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
@@ -469,6 +478,11 @@ export default function Work() {
               ))}
             </div>
             <div className="overview__actions">
+              {cs?.links?.compare && (
+                <a {...go(zoomed, "было → стало")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={compareUrl(cs.links.compare, lang)} target="_blank" rel="noopener noreferrer">
+                  {t(COMPARE)} <span aria-hidden="true">↔</span>
+                </a>
+              )}
               {zoomed.href && (
                 <a {...go(zoomed, "сайт")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={previewUrl(zoomed.href, lang)} target="_blank" rel="noopener noreferrer">
                   {t({ ko: "사이트 바로가기", en: "Visit the site", ru: "Открыть сайт" })} <span aria-hidden="true">↗</span>
@@ -558,6 +572,11 @@ export default function Work() {
               <button type="button" className="pill-btn" onClick={(e) => openFromList(i, e)}>
                 {t({ ko: "설명", en: "Details", ru: "Подробнее" })}
               </button>
+              {caseStudies[item.caseStudy]?.links?.compare && (
+                <a {...go(item, "было → стало")} className="pill-btn" href={compareUrl(caseStudies[item.caseStudy].links.compare, lang)} target="_blank" rel="noopener noreferrer">
+                  {t(COMPARE)} <span aria-hidden="true">↔</span>
+                </a>
+              )}
               {item.href && (
                 <a {...go(item, "сайт")} className="pill-btn" href={previewUrl(item.href, lang)} target="_blank" rel="noopener noreferrer">
                   {t({ ko: "사이트", en: "Site", ru: "Сайт" })} <span aria-hidden="true">↗</span>
