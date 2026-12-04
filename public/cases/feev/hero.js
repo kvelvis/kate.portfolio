@@ -60,9 +60,15 @@ if (renderer) {
 
   const photo = new THREE.TextureLoader().load('./img/web/main-girl-1376.webp', () => section.classList.add('is-gl'));
   photo.minFilter = THREE.LinearFilter; photo.generateMipmaps = false;
+  // "after" shot: same framing, glossy smiling lips. Revealed from the pop point when the bubble bursts at the end of the scroll
+  const photoAfter = new THREE.TextureLoader().load('./img/web/main-girl-after-1376.webp');
+  photoAfter.minFilter = THREE.LinearFilter; photoAfter.generateMipmaps = false;
 
   const shared = {
     uPhoto: { value: photo },
+    uPhotoAfter: { value: photoAfter },
+    uReveal: { value: 0 },                       // radius of the "after" circle, in CSS px
+    uRevealC: { value: new THREE.Vector2() },    // where the bubble popped (world = screen-centred px)
     uImgSize: { value: new THREE.Vector2(1, 1) },
     uImgCenter: { value: new THREE.Vector2() },
     uBg: { value: new THREE.Vector3(...BG) },
@@ -72,13 +78,20 @@ if (renderer) {
   };
 
   const PHOTO_GLSL = /* glsl */`
-  uniform sampler2D uPhoto; uniform vec2 uImgSize; uniform vec2 uImgCenter; uniform vec3 uBg; uniform vec2 uRes; uniform float uDpr;
+  uniform sampler2D uPhoto; uniform sampler2D uPhotoAfter; uniform float uReveal; uniform vec2 uRevealC;
+  uniform vec2 uImgSize; uniform vec2 uImgCenter; uniform vec3 uBg; uniform vec2 uRes; uniform float uDpr;
   vec2 screenPos(){ return gl_FragCoord.xy / uDpr - uRes * 0.5; }
   vec3 photoAt(vec2 sp){
     vec2 uv = (sp - uImgCenter) / uImgSize + 0.5;
     float inside = step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
     float m = inside * smoothstep(0.0, 0.06, uv.x) * smoothstep(1.0, 0.94, uv.x) * smoothstep(1.0, 0.92, uv.y);
-    vec3 c = texture2D(uPhoto, clamp(uv, 0.001, 0.999)).rgb;
+    vec2 tuv = clamp(uv, 0.001, 0.999);
+    vec3 c = texture2D(uPhoto, tuv).rgb;
+    if (uReveal > 0.0) {
+      // soft-edged circle growing from the pop point
+      float k = smoothstep(uReveal, uReveal - 90.0, distance(sp, uRevealC));
+      c = mix(c, texture2D(uPhotoAfter, tuv).rgb, k);
+    }
     return mix(uBg, c, m);
   }`;
 
@@ -315,7 +328,10 @@ if (renderer) {
     spawnPop(main.cx, main.cy, main.R);
     buzz(18);
     main.regrowAt = performance.now() + 850;
-    if (auto) { autoPopped = true; setReveal(true); }
+    if (auto) {
+      autoPopped = true; setReveal(true);
+      shared.uRevealC.value.set(main.cx, main.cy); revealDir = 1; // the "after" photo spreads from here
+    }
   }
   function popSmall(b) {
     b.alive = false; b.mesh.visible = false;
@@ -329,6 +345,7 @@ if (renderer) {
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const clock = new THREE.Clock();
   let wob = 0, poke = 0, running = false, rafId = 0;
+  let revealT = 0, revealDir = 0; // 0..1 progress of the "after" photo; dir +1 grow, -1 shrink back
   const pokeDir = new THREE.Vector3(0, 0, 1);
 
   function frame() {
@@ -344,7 +361,15 @@ if (renderer) {
     const breathe = reduce ? 1 : 1 + 0.035 * Math.sin(t * 2.4) * (1 - pe);
     const target = (r0 + (rMax - r0) * Math.pow(pe, 1.7)) * breathe;
 
-    if (autoPopped && pe < 0.85) { autoPopped = false; setReveal(false); }
+    if (autoPopped && pe < 0.85) { autoPopped = false; setReveal(false); revealDir = -1; }
+
+    /* "after" photo: grows out of the pop (1.1 s), shrinks back faster when scrolling up */
+    if (revealDir) {
+      revealT = reduce ? (revealDir > 0 ? 1 : 0) : Math.min(1, Math.max(0, revealT + revealDir * dt / (revealDir > 0 ? 1.1 : 0.5)));
+      if (revealT === 0 || revealT === 1) revealDir = 0;
+    }
+    const easeOut = 1 - Math.pow(1 - revealT, 3);
+    shared.uReveal.value = revealT > 0 ? easeOut * (Math.hypot(W, H) + 120) : 0;
     if (!main.alive && !autoPopped && now > main.regrowAt) { main.alive = true; main.inflate = 0; main.mesh.visible = true; }
     if (main.alive) {
       main.inflate = Math.min(1, main.inflate + dt / 0.9);

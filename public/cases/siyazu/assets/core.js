@@ -171,7 +171,7 @@
     }
     const left = S.info.freeShip - total;
     $(".ship-meter__text", ship).textContent = left > 0 ? t("shipProgress", price(left)) : t("shipFree");
-    $(".ship-meter__bar i", ship).style.width = Math.min(100, (total / S.info.freeShip) * 100) + "%";
+    $(".ship-meter__bar i", ship).style.transform = `scaleX(${Math.min(1, total / S.info.freeShip)})`; // transform, not width: no relayout
     ship.classList.toggle("is-done", left <= 0);
   }
 

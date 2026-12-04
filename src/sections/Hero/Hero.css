@@ -36,8 +36,8 @@
   display: flex;
   flex-direction: column;
   justify-content: safe center;
-  padding-top: 96px; /* clears the fixed header */
-  padding-bottom: 96px; /* clears .hero__foot */
+  padding-top: var(--sp-96); /* clears the fixed header */
+  padding-bottom: var(--sp-96); /* clears .hero__foot */
   /* room for the badge; % is of the full window, so cap it for screens wider than the container */
   padding-right: min(42%, 640px);
   pointer-events: none;
@@ -46,23 +46,23 @@
   pointer-events: auto;
 }
 .hero__meta {
-  margin-bottom: 28px;
+  margin-bottom: var(--sp-24);
 }
 .hero__hello {
   font-family: var(--f-serif);
   font-weight: 300;
   /* follows width AND height, so a short window doesn't push it off screen */
-  font-size: clamp(48px, min(7.4vw, 13vh), 124px);
+  font-size: clamp(3rem, min(7.4vw, 13vh), 7.75rem);
   line-height: 1.1;
   letter-spacing: -0.025em;
   word-break: keep-all; /* never split a Korean word across lines */
 }
 .hero__lead {
-  margin-top: clamp(20px, 3vh, 36px);
+  margin-top: clamp(var(--sp-20), 3vh, var(--sp-32));
   max-width: 26em;
   font-family: var(--f-serif);
   font-weight: 300;
-  font-size: clamp(18px, min(2.05vw, 3.6vh), 32px);
+  font-size: clamp(1.125rem, min(2.05vw, 3.6vh), 2rem);
   line-height: 1.38;
   letter-spacing: -0.005em;
   color: var(--soft);
@@ -72,15 +72,15 @@
 .hero__cta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-8);
   width: max-content;
   height: 46px;
-  margin-top: clamp(24px, 4vh, 40px);
-  padding: 0 22px;
+  margin-top: clamp(var(--sp-24), 4vh, var(--sp-40));
+  padding: 0 var(--sp-24);
   border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   transition: background 0.3s var(--ease);
 }
@@ -90,8 +90,8 @@
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: clamp(24px, 4vh, 40px);
+  gap: var(--sp-8);
+  margin-top: clamp(var(--sp-24), 4vh, var(--sp-40));
 }
 .hero__ctas .hero__cta {
   margin-top: 0;
@@ -134,17 +134,17 @@
 @media (max-width: 720px) {
   .hero__copy {
     justify-content: flex-end;
-    padding: 96px 16px 92px;
+    padding: var(--sp-96) var(--sp-16) var(--sp-96);
   }
   .hero__meta {
-    margin-bottom: 14px;
+    margin-bottom: var(--sp-16);
   }
   .hero__hello {
-    font-size: 44px;
+    font-size: 2.75rem;
   }
   .hero__lead {
-    margin-top: 12px;
-    font-size: 18px;
+    margin-top: var(--sp-12);
+    font-size: 1.125rem;
     line-height: 1.42;
   }
 }
@@ -158,9 +158,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: end;
-  gap: 16px;
-  padding: 0 clamp(16px, 4vw, 48px) 28px;
-  font-size: 13px;
+  gap: var(--sp-16);
+  padding: 0 clamp(var(--sp-16), 4vw, var(--sp-48)) var(--sp-24);
+  font-size: 0.875rem;
 }
 .hero__foot p span {
   display: block;
@@ -169,7 +169,7 @@
 .hero__foot a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-8);
   transition: opacity 0.4s var(--ease);
 }
 .hero__foot a:hover {
@@ -191,7 +191,7 @@
 @media (max-width: 720px) {
   .hero__foot {
     grid-template-columns: 1fr;
-    padding-bottom: 22px;
+    padding-bottom: var(--sp-24);
   }
   .hero__how {
     display: none;

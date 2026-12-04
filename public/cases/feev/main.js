@@ -51,7 +51,7 @@
 
           <div class="product__cta">
             <button class="btn btn--gloss js-add" type="button">장바구니 담기</button>
-            <a class="link" href="${window.FEEV_URL(p.id)}">자세히 보기</a>
+            <a class="link" href="${window.FEEV_URL(p.id)}">자세히 보기<span class="sr-only"> · ${p.ko}</span></a>
           </div>
         </div>
       </div>

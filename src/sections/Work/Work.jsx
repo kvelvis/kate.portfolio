@@ -337,6 +337,11 @@ export default function Work() {
             {t({ ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
           </a>
         )}
+        {cs?.links?.casePage && cs?.links?.figma && (
+          <a {...go(zoomed, "Figma · окно входа")} className="work__go work__go--ghost" href={cs.links.figma} target="_blank" rel="noopener noreferrer" onClick={(e) => openFigma(e, cs.links)}>
+            Figma <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {cs?.links?.brandbook && (
           <a {...go(zoomed, "брендбук")} className="work__go work__go--ghost" href={`${import.meta.env.BASE_URL}${cs.links.brandbook.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
             {t({ ko: "브랜드북", en: "Brand book", ru: "Брендбук" })} <span aria-hidden="true">↗</span>
@@ -498,6 +503,11 @@ export default function Work() {
                   {t({ ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
                 </a>
               )}
+              {cs?.links?.figma && (
+                <a {...go(zoomed, "Figma · окно входа")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={cs.links.figma} target="_blank" rel="noopener noreferrer" onClick={(e) => openFigma(e, cs.links)}>
+                  {t({ ko: "Figma 파일", en: "Figma file", ru: "Файл Figma" })} ↗
+                </a>
+              )}
               {cs?.links?.behance && (
                 <a {...go(zoomed, "Behance")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={cs.links.behance} target="_blank" rel="noopener noreferrer">
                   <BehanceIcon /> Behance <span aria-hidden="true">↗</span>
@@ -506,11 +516,6 @@ export default function Work() {
               {cs?.links?.prototype && (
                 <a {...go(zoomed, "прототип")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={cs.links.prototype} target="_blank" rel="noopener noreferrer">
                   {t({ ko: "프로토타입 열기", en: "Open the prototype", ru: "Открыть прототип" })} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {cs?.links?.figma && (
-                <a {...go(zoomed, "Figma · окно входа")} className="pill-btn" href={cs.links.figma} target="_blank" rel="noopener noreferrer" onClick={(e) => openFigma(e, cs.links)}>
-                  {t({ ko: "Figma 파일", en: "Figma file", ru: "Файл Figma" })} ↗
                 </a>
               )}
             </div>
@@ -632,9 +637,11 @@ export default function Work() {
             <button type="button" className="pill-btn" onClick={closeFigma}>
               {t({ ko: "취소", en: "Cancel", ru: "Отмена" })}
             </button>
-            <a className="pill-btn pill-btn--light" href={figmaFor?.url} target="_blank" rel="noopener noreferrer" data-go="Figma-окно · открыть Figma" onClick={closeFigma}>
+{figmaFor?.url && (
+            <a className="pill-btn pill-btn--light" href={figmaFor.url} target="_blank" rel="noopener noreferrer" data-go="Figma-окно · открыть Figma" onClick={closeFigma}>
               {t({ ko: "로그인하고 Figma 열기", en: "Sign in & open Figma", ru: "Войти и открыть Figma" })} <span aria-hidden="true">↗</span>
             </a>
+            )}
           </div>
         </div>
       </dialog>

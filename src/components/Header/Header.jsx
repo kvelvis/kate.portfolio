@@ -90,7 +90,7 @@ export default function Header() {
           ))}
         </div>
         <div className="hdr__lang-mini" ref={menuRef}>
-          <button type="button" aria-haspopup="true" aria-expanded={menu} aria-label={`Language: ${LANG_NAME[lang]}`} onClick={() => setMenu((v) => !v)}>
+          <button type="button" aria-haspopup="true" aria-expanded={menu} aria-label={`${lang.toUpperCase()}, ${LANG_NAME[lang]}`} onClick={() => setMenu((v) => !v)}>
             {lang.toUpperCase()}
             <svg viewBox="0 0 10 10" aria-hidden="true">
               <path d="M2.5 4l2.5 2.5L7.5 4" />

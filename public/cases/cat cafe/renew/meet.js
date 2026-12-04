@@ -315,7 +315,7 @@
     dlg.innerHTML = `
       <button class="meet__x" type="button" data-meet-close aria-label="닫기">✕</button>
       <div class="meet__ok">
-        <img class="meet__ok-face" src="./img/3d_cat.png" alt="" width="1024" height="1024">
+        <img class="meet__ok-face" src="./img/3d_cat.webp" alt="" width="512" height="512">
         <p class="meet__kicker">예약번호 ${no}</p>
         <h2 class="meet__title" id="meet-title" tabindex="-1">예약 완료! 🐾</h2>
         <div class="meet__with meet__with--center">${chosen.map(catChip).join('')}</div>

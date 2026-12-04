@@ -4,10 +4,10 @@
 
 /* experience: one row per job */
 .about__exp {
-  margin-bottom: clamp(64px, 8vw, 112px);
+  margin-bottom: clamp(var(--sp-64), 8vw, var(--sp-96));
 }
 .about__exp h3 {
-  margin-bottom: 18px;
+  margin-bottom: var(--sp-16);
 }
 .about__exp > ol {
   border-top: 1px solid var(--line);
@@ -15,48 +15,48 @@
 .about__job {
   display: grid;
   grid-template-columns: 1.1fr 0.5fr 2fr 1fr;
-  gap: 24px;
+  gap: var(--sp-24);
   align-items: baseline;
-  padding: 28px 0;
+  padding: var(--sp-24) 0;
   border-bottom: 1px solid var(--line);
 }
 .about__co {
   font-family: var(--f-serif);
   font-weight: 300;
-  font-size: clamp(28px, 3vw, 44px);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
   line-height: 1;
   letter-spacing: -0.015em;
 }
 .about__role {
   display: block;
-  margin-top: 8px;
+  margin-top: var(--sp-8);
   font-family: var(--f-sans);
-  font-size: 14px;
+  font-size: 0.875rem;
   letter-spacing: 0;
   color: var(--soft);
 }
 .about__dates {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--sp-4);
   color: var(--soft);
 }
 .about__period {
   font-family: var(--f-mono);
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--mute);
 }
 /* employment status under the period: "퇴사" / "프리랜서 · 진행 중" */
 .about__status {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-8);
   width: max-content;
-  margin-top: 8px;
-  padding: 3px 8px;
+  margin-top: var(--sp-8);
+  padding: var(--sp-4) var(--sp-8);
   border-radius: 4px;
   border: 1px solid var(--line);
   font-family: var(--f-sans);
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--mute);
 }
 .about__status.is-current {
@@ -71,7 +71,7 @@
   background: var(--ok);
 }
 .about__duty {
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--soft);
   word-break: keep-all;
@@ -80,19 +80,19 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--sp-8);
 }
 .about__tools li {
-  padding: 4px 8px;
+  padding: var(--sp-4) var(--sp-8);
   border-radius: 4px;
   background: var(--pill);
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--soft);
 }
 @media (max-width: 900px) {
   .about__job {
     grid-template-columns: 1fr auto;
-    gap: 10px 16px;
+    gap: var(--sp-8) var(--sp-16);
   }
   .about__duty,
   .about__tools {
@@ -106,10 +106,10 @@
 .about__grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
-  gap: clamp(32px, 5vw, 72px);
+  gap: clamp(var(--sp-32), 5vw, var(--sp-64));
 }
 .about__col h3 {
-  margin-bottom: 18px;
+  margin-bottom: var(--sp-16);
 }
 
 .about__plain li,
@@ -117,10 +117,10 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
-  padding: 10px 0;
+  gap: var(--sp-16);
+  padding: var(--sp-8) 0;
   border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 1rem;
 }
 .about__timeline li {
   display: grid;
@@ -130,7 +130,7 @@
 .about__timeline span,
 .about__plain span {
   font-family: var(--f-mono);
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--mute);
 }
 .about__plain span {

@@ -17,13 +17,13 @@
 <meta property="og:image" content="img/hero/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Fonts: Hahmlet (Korean headings) + Italiana (Latin accents) from Google Fonts —
+<!-- Fonts: Hahmlet (headings and Latin accents) from Google Fonts —
      Korean is split into unicode-range subsets automatically. Wanted Sans from its
      official jsDelivr build, "split" = subset files. All use font-display: swap. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200..500&family=Italiana&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200..500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 
 <link rel="stylesheet" href="hero/hero.css">
@@ -38,7 +38,7 @@
 <!-- ============ HEADER (shared) ============ -->
 <header class="hdr" id="header">
   <div class="hdr__in">
-    <a href="#top" class="hdr__logo" aria-label="큐브성형외과 처음으로">
+    <a href="#top" class="hdr__logo" aria-label="CUBE 큐브성형외과, 처음으로">
       <span class="hdr__word" lang="en">CUBE</span>
       <span class="hdr__ko">큐브성형외과</span>
     </a>
@@ -83,7 +83,7 @@
 
     <div class="booking rv" id="booking">
       <form id="bookForm" novalidate>
-        <h3 class="h3">방문 상담 예약</h3>
+        <h2 class="h3">방문 상담 예약</h2>
         <p class="sub">원하시는 날짜를 남겨주시면 확인 후 연락드립니다.</p>
 
         <div class="seg" role="group" aria-label="진료 분야">
@@ -120,7 +120,7 @@
 
       <div class="booking-done" aria-live="polite">
         <div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <h3 class="h3">예약 신청이 접수되었습니다</h3>
+        <h2 class="h3">예약 신청이 접수되었습니다</h2>
         <p id="doneText"></p>
         <button class="btn btn--ghost" type="button" id="again">다시 예약하기</button>
       </div>
@@ -303,23 +303,23 @@
       <div class="info-list rv">
         <div class="info">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <div><h4>주소</h4><p>서울특별시 강남구 하늘결로 128, 큐브타워 5층</p></div>
+          <div><h3>주소</h3><p>서울특별시 강남구 하늘결로 128, 큐브타워 5층</p></div>
         </div>
         <div class="info">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".5"/><circle cx="14.5" cy="14" r=".5"/></svg></span>
-          <div><h4>지하철</h4><p>2호선 결빛역 3번 출구에서 도보 4분</p></div>
+          <div><h3>지하철</h3><p>2호선 결빛역 3번 출구에서 도보 4분</p></div>
         </div>
         <div class="info">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".5"/><circle cx="16" cy="14" r=".5"/></svg></span>
-          <div><h4>버스</h4><p>결빛역 정류장 하차 (간선 471, 지선 4412)</p></div>
+          <div><h3>버스</h3><p>결빛역 정류장 하차 (간선 471, 지선 4412)</p></div>
         </div>
         <div class="info">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span>
-          <div><h4>주차</h4><p>건물 내 지하주차장 2시간 무료</p></div>
+          <div><h3>주차</h3><p>건물 내 지하주차장 2시간 무료</p></div>
         </div>
         <div class="info">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><h4>진료시간</h4>
+          <div><h3>진료시간</h3>
             <dl class="hours">
               <dt>평일</dt><dd>10:00 – 19:00</dd>
               <dt>토요일</dt><dd>10:00 – 16:00</dd>
@@ -329,7 +329,7 @@
         </div>
         <div class="info">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v2.6a1.8 1.8 0 0 1-2 1.8 17.6 17.6 0 0 1-7.7-2.7 17.3 17.3 0 0 1-5.3-5.3A17.6 17.6 0 0 1 3.3 5.2 1.8 1.8 0 0 1 5.1 3.3h2.6a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.7.7 2.5a1.8 1.8 0 0 1-.4 1.9L8.6 10.3a14.2 14.2 0 0 0 5.3 5.3l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.6 2.5.7a1.8 1.8 0 0 1 1.6 1.7z"/></svg></span>
-          <div><h4>예약 및 상담</h4><a href="tel:0200000000">02-0000-0000</a><p class="info__sub">카카오톡 <span class="kakao">@cubeclinic</span></p></div>
+          <div><h3>예약 및 상담</h3><a href="tel:0200000000">02-0000-0000</a><p class="info__sub">카카오톡 <span class="kakao">@cubeclinic</span></p></div>
         </div>
       </div>
 

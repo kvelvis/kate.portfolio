@@ -1,6 +1,23 @@
 /* design tokens */
 
 :root {
+  /* spacing: 8pt scale (4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128) */
+  --sp-4: 0.25rem;
+  --sp-8: 0.5rem;
+  --sp-12: 0.75rem;
+  --sp-16: 1rem;
+  --sp-20: 1.25rem;
+  --sp-24: 1.5rem;
+  --sp-32: 2rem;
+  --sp-40: 2.5rem;
+  --sp-48: 3rem;
+  --sp-64: 4rem;
+  --sp-80: 5rem;
+  --sp-96: 6rem;
+  --sp-128: 8rem;
+}
+
+:root {
   --bg: #0c0c0d;
   --ink: #ededeb;         /* text */
   --mute: #8a8a88;        /* secondary text (5.6:1 on --bg) */
@@ -15,7 +32,7 @@
 
   --f-sans: "Geist", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
   --f-serif: "Newsreader", "Literata", "Noto Serif KR", ui-serif, Georgia, serif;
-  --f-mono: "Geist Mono", ui-monospace, monospace;
+  --f-mono: "Geist", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif; /* dates and labels: Geist with tabular figures (two families on the site: Geist + Newsreader) */
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }

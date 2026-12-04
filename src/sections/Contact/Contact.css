@@ -4,10 +4,10 @@
 }
 
 .contact__title {
-  margin: 24px 0 clamp(56px, 8vw, 100px);
+  margin: var(--sp-24) 0 clamp(var(--sp-48), 8vw, var(--sp-96));
   font-family: var(--f-serif);
   font-weight: 300;
-  font-size: clamp(42px, 8vw, 128px);
+  font-size: clamp(2.625rem, 8vw, 8rem);
   line-height: 1;
   letter-spacing: -0.025em;
 }
@@ -37,23 +37,23 @@
 .contact__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  gap: var(--sp-40);
   align-items: start;
 }
 .contact__list li {
   display: grid;
   grid-template-columns: 110px 1fr;
-  gap: 16px;
-  padding: 12px 0;
+  gap: var(--sp-16);
+  padding: var(--sp-12) 0;
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .contact__list li:first-child {
   border-top: 1px solid var(--line);
 }
 .contact__list span {
   font-family: var(--f-mono);
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--mute);
 }
 .contact__list a:hover {
@@ -63,7 +63,7 @@
   max-width: 40ch;
   justify-self: end;
   font-family: var(--f-serif);
-  font-size: 19px;
+  font-size: 1.1875rem;
   line-height: 1.4;
   color: var(--soft);
 }
@@ -71,20 +71,19 @@
 .foot {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--sp-16);
   flex-wrap: wrap;
-  margin-top: clamp(80px, 12vw, 160px);
-  padding-top: 20px;
-  padding-bottom: 28px;
+  margin-top: clamp(var(--sp-80), 12vw, 160px);
+  padding-top: var(--sp-20);
+  padding-bottom: var(--sp-24);
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--mute);
 }
 .foot__privacy {
   width: 100%;
   order: 4;
-  font-size: 13px;
-  opacity: 0.75;
+  font-size: 0.875rem;
 }
 .foot a:hover {
   color: var(--ink);
