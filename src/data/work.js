@@ -10,6 +10,7 @@ import siyazuGif from "../assets/work/siyazu.gif";
 import feevGif from "../assets/work/feev.gif";
 import danoVideo from "../assets/work/dano.mp4"; // MP4 plays like a GIF (webgl/video.js)
 import cubeGif from "../assets/work/cubehos.gif";
+import lookbookVideo from "../assets/work/lookbook.mp4"; // crossfade of the nine frames
 
 // files in public/ (the site may live in a sub-folder, e.g. GitHub Pages)
 const pub = (path) => import.meta.env.BASE_URL + path;
@@ -45,6 +46,23 @@ const all = [
       ko: "고양이 입양 카페 브랜딩 & 웹사이트 컨셉.",
       en: "Branding and a website concept for a cat-adoption café.",
       ru: "Брендинг и концепт сайта для кафе, где можно взять кота из приюта.",
+    },
+  },
+  {
+    id: "lookbook",
+    title: { ko: "AI 룩북", en: "AI Lookbook", ru: "ИИ-лукбук" },
+    category: { ko: "AI 비주얼 · 패션", en: "AI visuals · Fashion", ru: "ИИ-визуал · мода" },
+    year: "2026",
+    image: pub("cases/lookbook/img/stripe-1-900.webp"),
+    gif: lookbookVideo,
+    href: "",
+    caseStudy: "lookbook",
+    flag: { ko: "AI 생성 화보", en: "AI-generated shoot", ru: "Съёмка, сгенерированная ИИ" },
+    flagIcon: "✧",
+    desc: {
+      ko: "AI로 만든 패션 룩북: 세 가지 룩, 아홉 컷.",
+      en: "A fashion lookbook made with AI: three looks, nine frames.",
+      ru: "Модный лукбук, сделанный с помощью ИИ: три образа, девять кадров.",
     },
   },
   {

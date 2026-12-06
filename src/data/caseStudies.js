@@ -1,6 +1,51 @@
 // Project panel content, keyed by work.js → caseStudy. Text: a string or { ko, en }.
 
 export const caseStudies = {
+  lookbook: {
+    title: "AI Lookbook",
+    titleEn: { ko: "AI로 만든 패션 룩북", en: "A fashion lookbook made with AI", ru: "Модный лукбук, сделанный с помощью ИИ" },
+    period: "2026.12",
+    tools: ["Nano Banana"],
+    story: [
+      {
+        title: { ko: "컨셉", en: "Concept", ru: "Концепция" },
+        text: {
+          ko: "스튜디오와 촬영 없이 AI만으로 의류 룩북을 만드는 실험입니다. 세 가지 룩, 아홉 컷으로 화보 한 시리즈를 구성했습니다.",
+          en: "An experiment in making a clothing lookbook with AI alone, with no studio and no shoot: one editorial series of three looks and nine frames.",
+          ru: "Эксперимент: лукбук одежды целиком на ИИ, без студии и съёмки. Одна серия из трёх образов и девяти кадров.",
+        },
+      },
+      {
+        title: { ko: "핵심 과제", en: "The hard part", ru: "Главная задача" },
+        text: {
+          ko: "멋진 한 장보다 어려운 건 일관성입니다. 포즈가 바뀌어도 같은 모델, 같은 옷, 같은 빛과 배경이 유지되도록 컷마다 조정했습니다.",
+          en: "One good picture is easy; consistency is not. Every frame was tuned so the model, the garment, the light and the set stay the same as the pose changes.",
+          ru: "Один удачный кадр сделать легко, сложно сохранить единство. Каждый кадр подбирался так, чтобы при смене позы оставались прежними модель, одежда, свет и фон.",
+        },
+      },
+      {
+        title: { ko: "세 가지 룩", en: "Three looks", ru: "Три образа" },
+        items: [
+          { term: "Navy Rib", text: { ko: "네이비 립 니트 폴로 · 체크 팬츠 · 로퍼", en: "Navy rib-knit polo · check trousers · loafers", ru: "Синее поло в рубчик · брюки в клетку · лоферы" } },
+          { term: "Oat Zip", text: { ko: "청키 집업 니트 · 라이트 데님, 앞과 뒤", en: "Chunky zip-up knit · light denim, front and back", ru: "Объёмный свитер на молнии · светлые джинсы, перед и спина" } },
+          { term: "Stripe Henley", text: { ko: "헨리넥 티 · 스트라이프 팬츠 · 마젠타 스니커즈", en: "Henley tee · striped trousers · magenta sneakers", ru: "Футболка-хенли · брюки в полоску · кеды цвета маджента" } },
+        ],
+      },
+      {
+        title: { ko: "안내", en: "Note", ru: "Примечание" },
+        text: {
+          ko: "모든 이미지는 AI로 생성되었습니다. 모델은 실존 인물이 아니며, 옷은 디자인 컨셉입니다.",
+          en: "All imagery is AI-generated. The models are not real people, and the garments are design concepts.",
+          ru: "Все изображения сгенерированы ИИ. Модели не существуют, одежда — дизайн-концепт.",
+        },
+      },
+    ],
+    links: {
+      // the lookbook itself (public/cases/lookbook/index.html)
+      casePage: "/cases/lookbook/index.html",
+      casePageLabel: { ko: "룩북 보기", en: "View lookbook", ru: "Смотреть лукбук" },
+    },
+  },
   dano: {
     title: "Dano 단어",
     titleEn: { ko: "알림으로 배우는 한국어 단어 앱", en: "Learn Korean words from your notifications", ru: "Учите корейские слова по уведомлениям" },

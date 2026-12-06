@@ -334,7 +334,7 @@ export default function Work() {
         )}
         {cs?.links?.casePage && (
           <a {...go(zoomed, "кейс")} className={`work__go${zoomed?.href || cs?.links?.prototype ? " work__go--ghost" : ""}`} href={`${import.meta.env.BASE_URL}${cs.links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
-            {t({ ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
+            {t(cs.links.casePageLabel || { ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
           </a>
         )}
         {cs?.links?.casePage && cs?.links?.figma && (
@@ -500,7 +500,7 @@ export default function Work() {
               )}
               {cs?.links?.casePage && (
                 <a {...go(zoomed, "кейс")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={`${import.meta.env.BASE_URL}${cs.links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
-                  {t({ ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
+                  {t(cs.links.casePageLabel || { ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
                 </a>
               )}
               {cs?.links?.figma && (
@@ -589,7 +589,7 @@ export default function Work() {
               )}
               {caseStudies[item.caseStudy]?.links?.casePage && (
                 <a {...go(item, "кейс")} className="pill-btn" href={`${import.meta.env.BASE_URL}${caseStudies[item.caseStudy].links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
-                  {t({ ko: "케이스", en: "Case", ru: "Кейс" })} <span aria-hidden="true">↗</span>
+                  {t(caseStudies[item.caseStudy].links.casePageLabel || { ko: "케이스", en: "Case", ru: "Кейс" })} <span aria-hidden="true">↗</span>
                 </a>
               )}
               {caseStudies[item.caseStudy]?.links?.brandbook && (
