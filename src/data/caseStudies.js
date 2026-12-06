@@ -10,9 +10,9 @@ export const caseStudies = {
       {
         title: { ko: "컨셉", en: "Concept", ru: "Концепция" },
         text: {
-          ko: "스튜디오와 촬영 없이 AI만으로 의류 룩북을 만드는 실험입니다. 세 가지 룩, 아홉 컷으로 화보 한 시리즈를 구성했습니다.",
-          en: "An experiment in making a clothing lookbook with AI alone, with no studio and no shoot: one editorial series of three looks and nine frames.",
-          ru: "Эксперимент: лукбук одежды целиком на ИИ, без студии и съёмки. Одна серия из трёх образов и девяти кадров.",
+          ko: "스튜디오와 촬영 없이, 실제 ZARA 의상으로 AI 룩북을 만드는 실험입니다. 세 가지 룩, 아홉 컷으로 화보 한 시리즈를 구성했습니다.",
+          en: "An experiment in shooting a lookbook for real Zara clothes with AI instead of a studio: one editorial series of three looks and nine frames.",
+          ru: "Эксперимент: лукбук настоящей одежды Zara, снятый ИИ вместо студии. Одна серия из трёх образов и девяти кадров.",
         },
       },
       {
@@ -34,9 +34,9 @@ export const caseStudies = {
       {
         title: { ko: "안내", en: "Note", ru: "Примечание" },
         text: {
-          ko: "모든 이미지는 AI로 생성되었습니다. 모델은 실존 인물이 아니며, 옷은 디자인 컨셉입니다.",
-          en: "All imagery is AI-generated. The models are not real people, and the garments are design concepts.",
-          ru: "Все изображения сгенерированы ИИ. Модели не существуют, одежда — дизайн-концепт.",
+          ko: "ZARA와 무관한 비공식 컨셉 작업입니다. 옷은 실제 ZARA 제품이며, 모델은 AI로 생성된 가상 인물입니다.",
+          en: "Unofficial concept, not affiliated with Zara. The garments are real Zara pieces; the models are AI-generated and are not real people.",
+          ru: "Неофициальный концепт, не связан с Zara. Одежда — реальные вещи Zara; модели сгенерированы ИИ и не существуют.",
         },
       },
     ],
