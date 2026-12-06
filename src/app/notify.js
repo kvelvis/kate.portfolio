@@ -7,6 +7,9 @@
     and link-safety scanners (they only load the page) don't count.
   - Client tag: send each company its own link, ?r=a, ?r=b … (?c=a works too).
     The tag is remembered on that device, so a later visit without it still shows "a".
+  - The visit message also says where the visitor came from: the referring site's domain
+    (GitHub, Behance, 잡코리아 …) or the app the link was opened in (KakaoTalk, Instagram …).
+    A link inside a PDF, an e-mail app or a bookmark gives nothing, so client tags stay the sure way.
   - Each visit message says how many times the portfolio was opened on that device
     (and in total for the tag, if the worker has the STATS store, see worker/notify.js).
   - Also reported, silently: opening a project, clicking a site / brand book / prototype /
@@ -37,8 +40,19 @@ if (urlRef) store(localStorage, "notify-ref", urlRef);
 const ref = urlRef || store(localStorage, "notify-ref") || "";
 const refOld = !urlRef && !!ref;
 
+// the site the visitor came from (only its domain: most sites send nothing more); empty for a
+// link opened from a PDF, an e-mail app, a bookmark or typed in by hand
+const from = (() => {
+  try {
+    const h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+    return h && h !== location.hostname ? h.slice(0, 60) : "";
+  } catch {
+    return "";
+  }
+})();
+
 // what this visit did, for the "closed" message
-const seen = { projects: [], gos: [], sent: false, closed: false };
+const seen = { projects: [], gos: [], sent: false };
 let visibleMs = 0;
 let visibleSince = document.visibilityState === "visible" ? performance.now() : 0;
 document.addEventListener("visibilitychange", () => {
@@ -98,7 +112,7 @@ export function notifyVisit() {
     const n = Number(store(localStorage, "notify-visits") || 0) + 1;
     store(localStorage, "notify-visits", String(n));
     seen.sent = true;
-    send({ type: "visit", human: acted, n });
+    send({ type: "visit", human: acted, n, from });
   };
   // a mouse that never moves (scripted clicks) or a "scroll" on load doesn't count
   function onAct(e) {
@@ -147,13 +161,26 @@ const onGo = (e) => {
 addEventListener("click", onGo, true);
 addEventListener("auxclick", onGo, true);
 
-// the tab was closed / the visitor left: how long they stayed and what they looked at
-addEventListener("pagehide", () => {
-  if (!seen.sent || seen.closed || off()) return;
-  seen.closed = true;
+// The visitor left: how long they stayed and what they looked at.
+// "pagehide" alone is unreliable (a tab left open in the background, a minimised browser, a closed
+// laptop lid, iOS swiping the browser away never fire it), so the report also goes out every time
+// the tab is hidden. If they come back and leave again, a new report is sent only when something
+// changed (20+ seconds more, or new projects / links), so tab switching doesn't spam.
+let last = null;
+function reportLeave() {
+  if (!seen.sent || off()) return;
   const ms = visibleMs + (visibleSince ? performance.now() - visibleSince : 0);
-  send({ type: "close", secs: Math.round(ms / 1000), projects: seen.projects.slice(0, 8), gos: seen.gos.slice(0, 12) });
+  const secs = Math.round(ms / 1000);
+  const n = seen.projects.length + seen.gos.length;
+  if (last && secs - last.secs < 20 && n === last.n) return;
+  last = { secs, n };
+  send({ type: "close", secs, projects: seen.projects.slice(0, 8), gos: seen.gos.slice(0, 12) });
+}
+// registered after the timer listener above, so visibleMs already includes the last stretch
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") reportLeave();
 });
+addEventListener("pagehide", reportLeave);
 
 /** The like button was pressed. (?me=1 devices stay silent here too.) */
 export function notifyLike() {

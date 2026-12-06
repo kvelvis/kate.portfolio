@@ -11,7 +11,7 @@
        then the worker's Settings → Bindings → KV namespace, variable name STATS.
        Without it the message still shows how many times that device opened the portfolio.
 
-  Messages: 👀 opened (with sound), 📂 project, 🔗 went to a site / brand book / contact,
+  Messages: 👀 opened (with sound, says where the visitor came from), 📂 project, 🔗 went to a site / brand book / contact,
   🚪 closed (how long + what was seen) — the last three silent.
 
   Limits: one message of each kind per visitor per 20 s, at most 40 messages an hour
@@ -32,6 +32,43 @@ const countryName = (cc) => {
   } catch {
     return cc;
   }
+};
+
+// where the visitor came from: the referring domain (sent by the page) or the app the link was opened in
+const SOURCES = [
+  [/(^|\.)jobkorea\.co\.kr$/, "잡코리아"],
+  [/(^|\.)saramin\.co\.kr$/, "사람인"],
+  [/(^|\.)wanted\.co\.kr$/, "원티드"],
+  [/(^|\.)rememberapp\.co\.kr$/, "리멤버"],
+  [/(^|\.)jumpit\.co\.kr$|(^|\.)jumpit\.saramin\.co\.kr$/, "점핏"],
+  [/(^|\.)github\.com$/, "GitHub"],
+  [/(^|\.)behance\.net$/, "Behance"],
+  [/(^|\.)linkedin\.com$|^lnkd\.in$/, "LinkedIn"],
+  [/(^|\.)mail\.google\.com$/, "Gmail"],
+  [/(^|\.)google\.[a-z.]+$/, "Google"],
+  [/(^|\.)mail\.naver\.com$/, "Naver Mail"],
+  [/(^|\.)naver\.com$/, "Naver"],
+  [/(^|\.)daum\.net$/, "Daum"],
+  [/(^|\.)figma\.com$/, "Figma"],
+  [/^t\.co$|(^|\.)x\.com$|(^|\.)twitter\.com$/, "X"],
+  [/(^|\.)instagram\.com$/, "Instagram"],
+  [/(^|\.)kakao\.com$/, "Kakao"],
+];
+const APPS = [
+  [/KAKAOTALK/i, "KakaoTalk"],
+  [/NAVER\(inapp|NaverApp|NAVER\//i, "приложение Naver"],
+  [/DaumApps/i, "приложение Daum"],
+  [/Instagram/i, "Instagram"],
+  [/FBAN|FBAV/i, "Facebook"],
+  [/ Line\//i, "LINE"],
+  [/LinkedInApp/i, "LinkedIn"],
+];
+const source = (host, ua) => {
+  const h = clean(host, 60).toLowerCase();
+  const site = h ? (SOURCES.find(([re]) => re.test(h))?.[1] || "") : "";
+  const app = APPS.find(([re]) => re.test(ua))?.[1] || "";
+  const parts = [site ? `${site} (${h})` : h, app ? `открыли в ${app}` : ""].filter(Boolean);
+  return parts.length ? parts.join(", ") : "не видно (ссылка из PDF, письма или закладки)";
 };
 
 const recent = new Map(); // visitor+kind → time
@@ -132,7 +169,7 @@ export default {
       const projects = list(input.projects, 8);
       const gos = list(input.gos, 12);
       text = [
-        `🚪 Портфолио закрыли${tagShort}`,
+        `🚪 Портфолио закрыли или свернули${tagShort}`,
         `Пробыли: ${dur(input.secs)}`,
         projects.length ? `Смотрели: ${projects.join(" · ")}` : "Проекты не открывали",
         gos.length ? `Переходы: ${gos.join(" · ")}` : "",
@@ -162,6 +199,7 @@ export default {
         who0,
         n > 1 ? `🔁 ${n}-й раз с этого устройства` : "Впервые с этого устройства",
         total ? `Всего открытий по метке «${r}»: ${total}` : "",
+        `🧭 Откуда: ${source(input.from, ua)}`,
         where,
         [device, tz, lang].filter(Boolean).join(" · "),
         `${time} (KST)`,
