@@ -1,21 +1,28 @@
 /*
-  Cloudflare Worker: sends Kate a Telegram message when someone opens the portfolio.
+  Cloudflare Worker: Telegram messages about who opens the portfolio.
   Replaces public/notify.php, which can't run on GitHub Pages.
 
-  Setup (dash.cloudflare.com → Workers & Pages → Create → Worker):
+  What comes when:
+    • someone only opened the portfolio and left (no link clicked) → nothing right away;
+      these visits are collected and sent as ONE summary every day at 20:00 KST:
+      how many, how long on average, where they came from, countries, devices, projects opened;
+    • someone clicked a link (a case page, a site, Behance, Figma, contacts) → right away:
+      the full visit card (where from, country, device…), then 📂 / 🔗 / 🚪 as before (silent);
+    • on a case page (public/track.js) → one message per project that keeps updating:
+      pages seen, time, how far they scrolled, sections reached, what they clicked;
+    • ❤️ like → right away.
+
+  Setup (dash.cloudflare.com → Workers & Pages → the worker):
     1. paste this file as the worker code, Deploy;
-    2. Settings → Variables and Secrets → add two secrets:
-         TG_TOKEN — the bot token, TG_CHAT — the chat id;
-    3. put the worker's URL into ENDPOINT in src/app/notify.js;
-    4. (optional) total opens per client tag: Storage & Databases → KV → create a namespace,
-       then the worker's Settings → Bindings → KV namespace, variable name STATS.
-       Without it the message still shows how many times that device opened the portfolio.
+    2. Settings → Variables and Secrets: secrets TG_TOKEN (bot token) and TG_CHAT (chat id);
+    3. Storage & Databases → KV → create a namespace; worker Settings → Bindings → KV namespace,
+       variable name STATS  (needed for the daily summary and the case messages;
+       without it every visit is sent right away, like before);
+    4. Settings → Triggers → Cron Triggers → add  0 11 * * *   (= 20:00 in Korea) for the summary;
+    5. the worker's URL is ENDPOINT in src/app/notify.js and in public/track.js.
 
-  Messages: 👀 opened (with sound, says where the visitor came from), 📂 project, 🔗 went to a site / brand book / contact,
-  🚪 closed (how long + what was seen) — the last three silent.
-
-  Limits: one message of each kind per visitor per 20 s, at most 40 messages an hour
-  (kept in memory, so they are best-effort). Nothing about the visitor is saved.
+  Stored in KV for 3 days, only to build the summary: country, city, device, where from (domain),
+  time spent and projects opened, under a random visit id. No IP, no cookies.
 */
 
 const ORIGINS = ["https://kvelvis.github.io", "http://localhost:5173"];
@@ -86,7 +93,126 @@ const clean = (v, max = 60) =>
     .trim()
     .slice(0, max);
 
+
+// ---------- helpers ----------
+const KST = 9 * 3600e3;
+// a "day" for the summary runs 20:00 → 20:00 KST
+const bucket = (ms) => new Date(ms + KST + 4 * 3600e3).toISOString().slice(0, 10);
+const kstTime = (ms) =>
+  new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Seoul", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+    .format(ms)
+    .replace(",", "");
+const dur = (sec) => {
+  const v = Math.max(0, Math.min(Math.round(Number(sec) || 0), 86400));
+  const m = Math.floor(v / 60);
+  return m ? `${m} мин ${v % 60} с` : `${v} с`;
+};
+const list = (a, n, max = 40) => (Array.isArray(a) ? a.slice(0, n).map((x) => clean(x, max)).filter(Boolean) : []);
+const DEVICE = { phone: "📱 телефон", tablet: "📱 планшет", desktop: "💻 компьютер" };
+// short label of where the visitor came from, for the summary
+const sourceShort = (host, ua) => {
+  const h = clean(host, 60).toLowerCase();
+  const site = h ? SOURCES.find(([re]) => re.test(h))?.[1] : "";
+  const app = APPS.find(([re]) => re.test(ua))?.[1] || "";
+  return site || h || app || "не видно";
+};
+
+async function tg(env, method, payload) {
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/${method}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: env.TG_CHAT, ...payload }),
+    });
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+const say = (env, text, silent = false) => tg(env, "sendMessage", { text, disable_notification: silent });
+
+// KV: one key per visit, the data in its metadata (≤ 1 KB), kept 3 days
+const TTL = 3 * 86400;
+async function load(env, key) {
+  try {
+    return (await env.STATS.getWithMetadata(key)).metadata || null;
+  } catch {
+    return null;
+  }
+}
+async function save(env, key, rec) {
+  let m = rec;
+  while (JSON.stringify(m).length > 1000 && m.p?.length) m = { ...m, p: m.p.slice(0, -1) };
+  try {
+    await env.STATS.put(key, "1", { metadata: m, expirationTtl: TTL });
+  } catch {
+    /* ignore */
+  }
+}
+
+// the full card of a visit (sent once, when the visitor clicks a link)
+function card(rec, head) {
+  return [
+    head,
+    rec.r ? `Клиент: ${rec.r}${rec.refOld ? " (метка с прошлого раза)" : ""}` : "",
+    rec.n > 1 ? `🔁 ${rec.n}-й раз с этого устройства` : rec.n ? "Впервые с этого устройства" : "",
+    rec.total ? `Всего открытий по метке «${rec.r}»: ${rec.total}` : "",
+    rec.from ? `🧭 Откуда: ${rec.from}` : "",
+    rec.where || "",
+    [DEVICE[rec.dev] || "", rec.tz || "", rec.lang || ""].filter(Boolean).join(" · "),
+    rec.p?.length ? `До этого открыли: ${rec.p.join(" · ")}` : "",
+    rec.t ? `${kstTime(rec.t)} (KST)` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+// ---------- the daily summary (cron 0 11 * * * = 20:00 KST) ----------
+async function digest(env) {
+  if (!env.STATS) return;
+  const day = bucket(Date.now() - 10 * 60e3);
+  const recs = [];
+  let cursor;
+  do {
+    const page = await env.STATS.list({ prefix: "v:", cursor });
+    for (const k of page.keys) if (k.metadata?.b === day) recs.push(k.metadata);
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+
+  const quiet = recs.filter((r) => !r.s);
+  const loud = recs.length - quiet.length;
+  if (!recs.length) return say(env, "🌙 Итог дня: сегодня портфолио никто не открывал.", true);
+
+  const count = (arr, f) => {
+    const m = new Map();
+    for (const x of arr) for (const k of [].concat(f(x) || [])) m.set(k, (m.get(k) || 0) + 1);
+    return [...m].sort((a, b) => b[1] - a[1]);
+  };
+  const fmt = (pairs, n = 6) => pairs.slice(0, n).map(([k, v]) => `${k} ${v}`).join(" · ");
+  const timed = quiet.filter((r) => r.secs > 0);
+  const avg = timed.length ? timed.reduce((a, r) => a + r.secs, 0) / timed.length : 0;
+  const short = timed.filter((r) => r.secs < 15).length;
+
+  const text = [
+    `🌙 Итог дня (до 20:00 KST, ${day.slice(8, 10)}.${day.slice(5, 7)})`,
+    `Открыли и закрыли без переходов: ${quiet.length}`,
+    timed.length ? `В среднем пробыли: ${dur(avg)}${short ? ` (меньше 15 с: ${short})` : ""}` : "",
+    quiet.length ? `🧭 Откуда: ${fmt(count(quiet, (r) => r.src || "не видно"))}` : "",
+    quiet.length ? `🌍 Страны: ${fmt(count(quiet, (r) => (r.cc ? `${flag(r.cc)} ${countryName(r.cc)}` : "?")))}` : "",
+    quiet.length ? `Устройства: ${fmt(count(quiet, (r) => DEVICE[r.dev] || "?"))}` : "",
+    count(quiet, (r) => r.p).length ? `📂 Открывали проекты: ${fmt(count(quiet, (r) => r.p), 8)}` : "",
+    loud ? `🔗 С переходами по ссылкам (уже приходили отдельно): ${loud}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return say(env, text);
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(digest(env));
+  },
+
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
     const h = cors(origin);
@@ -113,80 +239,104 @@ export default {
     // ---- people only ----
     const net = clean(req.cf?.asOrganization || "", 50);
     if (DATACENTER.test(net)) return done(204);
-    const type0 = typeof input.type === "string" ? input.type : "visit";
-    if (type0 === "visit" && !input.human) return done(204); // no scroll / mouse / touch → robot
+    const type = typeof input.type === "string" ? input.type : "visit";
+    if ((type === "visit" || type === "case") && !input.human) return done(204); // no scroll / mouse / touch → robot
 
     // ---- rate limits ----
     const now = Date.now();
-    const type = typeof input.type === "string" ? input.type : "visit";
     const ip = req.headers.get("CF-Connecting-IP") || "";
-    const who = `${ip}|${ua}|${type}|${clean(input.title)}`;
-    if (now - (recent.get(who) || 0) < 20000) return done(429);
+    const who = `${ip}|${ua}|${type}|${clean(input.title)}|${clean(input.page)}`;
+    if (now - (recent.get(who) || 0) < (type === "case" || type === "close" ? 3000 : 20000)) return done(429);
     recent.set(who, now);
     if (recent.size > 500) for (const [k, t] of recent) if (now - t > 20000) recent.delete(k);
 
     const hourKey = new Date(now).toISOString().slice(0, 13);
     if (hour.key !== hourKey) hour = { key: hourKey, count: 0 };
-    if (++hour.count > 40) return done(429);
+    if (++hour.count > 60) return done(429);
 
-    // ---- message ----
+    // ---- who is it ----
     const r = clean(input.r, 30);
-    const who0 = r ? `Клиент: ${r}${input.refOld ? " (метка с прошлого раза)" : ""}` : "Клиент: без метки";
     const tagShort = r ? ` · ${r}` : "";
-    const device = { phone: "📱 телефон", tablet: "📱 планшет", desktop: "💻 компьютер" }[input.device] || "";
-    const tz = clean(input.tz, 40);
-    const lang = clean(input.lang, 12);
-    const time = new Intl.DateTimeFormat("ru-RU", {
-      timeZone: "Asia/Seoul",
-      day: "2-digit",
-      month: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-    })
-      .format(now)
-      .replace(",", "");
-
     const cc = req.cf?.country || "";
     const city = clean(req.cf?.city || "", 40);
     const where = cc ? `${flag(cc)} ${[city, countryName(cc)].filter(Boolean).join(", ")}${net ? ` · ${net}` : ""}` : "";
+    const vid = /^[a-z0-9]{6,24}$/.test(input.vid || "") ? input.vid : "";
+    const kv = env.STATS && vid;
+    const key = `v:${vid}`;
 
-    const list = (a, n) => (Array.isArray(a) ? a.slice(0, n).map((x) => clean(x)).filter(Boolean) : []);
-    const dur = (sec) => {
-      const v = Math.max(0, Math.min(Number(sec) || 0, 86400));
-      const m = Math.floor(v / 60);
-      return m ? `${m} мин ${v % 60} с` : `${v} с`;
-    };
+    // ---- a case page: one message per project, edited as the visitor moves on ----
+    if (type === "case") {
+      const project = clean(input.project, 30) || "?";
+      const page = clean(input.page, 40) || "index";
+      const pageLine = {
+        p: page,
+        s: Math.max(0, Math.min(Number(input.secs) || 0, 86400)),
+        d: Math.max(0, Math.min(Number(input.depth) || 0, 100)),
+        h: list(input.sections, 8, 30),
+        c: list(input.clicks, 8, 30),
+      };
+      const ckey = `c:${vid || ip.replace(/[^0-9a-f]/gi, "").slice(-12)}:${project}`;
+      let st = env.STATS ? await load(env, ckey) : null;
+      st = st || { pages: [] };
+      const i = st.pages.findIndex((x) => x.p === page);
+      if (i >= 0) {
+        const o = st.pages[i];
+        // the page sends running totals, so the longer list is the newer one
+        st.pages[i] = { p: page, s: Math.max(o.s, pageLine.s), d: Math.max(o.d, pageLine.d), h: pageLine.h.length >= o.h.length ? pageLine.h : o.h, c: pageLine.c.length >= o.c.length ? pageLine.c : o.c };
+      } else st.pages.push(pageLine);
+      while (JSON.stringify(st).length > 950 && st.pages.length > 1) st.pages.shift();
 
-    let text;
-    let silent = false;
-    if (type === "site" && /behance/i.test(clean(input.title))) {
-      // Behance gets its own, audible message
-      text = `🅱️ Перешли на Behance: ${clean(input.title)}${tagShort}`;
-    } else if (type === "site") {
-      text = `🔗 Перешли: ${clean(input.title)}${tagShort}`;
-      silent = true;
-    } else if (type === "close") {
-      const projects = list(input.projects, 8);
-      const gos = list(input.gos, 12);
-      text = [
-        `🚪 Портфолио закрыли или свернули${tagShort}`,
-        `Пробыли: ${dur(input.secs)}`,
-        projects.length ? `Смотрели: ${projects.join(" · ")}` : "Проекты не открывали",
-        gos.length ? `Переходы: ${gos.join(" · ")}` : "",
+      const rec = kv ? await load(env, key) : null;
+      const tag = r || rec?.r ? ` · ${r || rec.r}` : "";
+      const total = st.pages.reduce((a, x) => a + x.s, 0);
+      const text = [
+        `📖 Смотрят проект: ${project}${tag}`,
+        st.pages.length > 1 ? `Всего: ${dur(total)}, страниц: ${st.pages.length}` : "",
+        ...st.pages.map((x) =>
+          [
+            `• ${x.p} — ${dur(x.s)}, долистали до ${x.d}%`,
+            x.h.length ? `   разделы: ${x.h.join(" · ")}` : "",
+            x.c.length ? `   нажимали: ${x.c.join(" · ")}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        ),
+        // came straight to the case page, not from the portfolio
+        rec ? "" : [`🧭 Откуда: ${source(input.from, ua)}`, where, DEVICE[input.device] || ""].filter(Boolean).join("\n"),
       ]
         .filter(Boolean)
         .join("\n");
-      silent = true;
-    } else if (type === "like") {
-      text = `❤️ Портфолио лайкнули!${r ? `\n${who0}` : ""}${where ? `\n${where}` : ""}\n${device} · ${time} (KST)`;
-    } else if (type === "project") {
-      text = `📂 Открыли проект: ${clean(input.title)}${tagShort}`;
-      silent = true;
-    } else {
-      // how many times: on this device (from the page) and in total for the tag (KV, optional)
-      const n = Math.max(1, Math.min(Number(input.n) || 1, 9999));
+
+      if (st.mid) {
+        const e = await tg(env, "editMessageText", { message_id: st.mid, text });
+        if (!e?.ok && !/not modified/i.test(e?.description || "")) st.mid = 0;
+      }
+      if (!st.mid) st.mid = (await say(env, text, true))?.result?.message_id || 0;
+      if (env.STATS) await save(env, ckey, st);
+      return done(204);
+    }
+
+    // ---- no KV or an old page without a visit id: send everything right away, like before ----
+    if (!kv) {
+      const text =
+        type === "site"
+          ? `🔗 Перешли: ${clean(input.title)}${tagShort}`
+          : type === "project"
+            ? `📂 Открыли проект: ${clean(input.title)}${tagShort}`
+            : type === "close"
+              ? `🚪 Портфолио закрыли или свернули${tagShort}\nПробыли: ${dur(input.secs)}`
+              : type === "like"
+                ? `❤️ Портфолио лайкнули!${where ? `\n${where}` : ""}`
+                : card({ r, refOld: !!input.refOld, n: Number(input.n) || 0, from: source(input.from, ua), where, dev: input.device, tz: clean(input.tz, 40), lang: clean(input.lang, 12), t: now }, `👀 Портфолио открыли${tagShort}`);
+      await say(env, text, type !== "visit" && type !== "like");
+      return done(204);
+    }
+
+    let rec = (await load(env, key)) || { b: bucket(now), t: now, s: 0, p: [] };
+
+    if (type === "visit") {
       let total = 0;
-      if (env.STATS && r) {
+      if (r) {
         try {
           total = Number((await env.STATS.get(`visits:${r}`)) || 0) + 1;
           await env.STATS.put(`visits:${r}`, String(total));
@@ -194,25 +344,70 @@ export default {
           total = 0;
         }
       }
-      text = [
-        `👀 Портфолио открыли${tagShort}`,
-        who0,
-        n > 1 ? `🔁 ${n}-й раз с этого устройства` : "Впервые с этого устройства",
-        total ? `Всего открытий по метке «${r}»: ${total}` : "",
-        `🧭 Откуда: ${source(input.from, ua)}`,
+      rec = {
+        ...rec,
+        r,
+        refOld: input.refOld ? 1 : 0,
+        n: Math.max(1, Math.min(Number(input.n) || 1, 9999)),
+        total,
+        from: source(input.from, ua),
+        src: sourceShort(input.from, ua),
         where,
-        [device, tz, lang].filter(Boolean).join(" · "),
-        `${time} (KST)`,
-      ]
-        .filter(Boolean)
-        .join("\n");
+        cc,
+        dev: clean(input.device, 8),
+        tz: clean(input.tz, 40),
+        lang: clean(input.lang, 12),
+      };
+      await save(env, key, rec);
+      return done(204); // quiet until they click a link; otherwise it goes into the 20:00 summary
     }
 
-    await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: env.TG_CHAT, text, disable_notification: silent }),
-    });
-    return done(204);
+    if (type === "like") {
+      await say(env, card(rec, `❤️ Портфолио лайкнули!${tagShort}`));
+      return done(204);
+    }
+
+    if (type === "project") {
+      const title = clean(input.title, 40);
+      if (title && !rec.p.includes(title)) rec.p = [...rec.p, title].slice(0, 8);
+      await save(env, key, rec);
+      if (rec.s) await say(env, `📂 Открыли проект: ${title}${tagShort}`, true);
+      return done(204);
+    }
+
+    if (type === "site") {
+      const title = clean(input.title);
+      const loudSite = /behance/i.test(title);
+      if (!rec.s) {
+        rec.s = 1;
+        await say(env, `${card(rec, `👀 Портфолио открыли и перешли по ссылке${tagShort}`)}\n🔗 Перешли: ${title}`);
+      } else await say(env, `${loudSite ? "🅱️" : "🔗"} Перешли: ${title}${tagShort}`, !loudSite);
+      await save(env, key, rec);
+      return done(204);
+    }
+
+    if (type === "close") {
+      rec.secs = Math.max(0, Math.min(Number(input.secs) || 0, 86400));
+      for (const t of list(input.projects, 8)) if (!rec.p.includes(t)) rec.p = [...rec.p, t].slice(0, 8);
+      await save(env, key, rec);
+      if (rec.s) {
+        const gos = list(input.gos, 12);
+        await say(
+          env,
+          [
+            `🚪 Портфолио закрыли или свернули${tagShort}`,
+            `Пробыли: ${dur(rec.secs)}`,
+            rec.p.length ? `Смотрели: ${rec.p.join(" · ")}` : "Проекты не открывали",
+            gos.length ? `Переходы: ${gos.join(" · ")}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n"),
+          true,
+        );
+      }
+      return done(204);
+    }
+
+    return done(400);
   },
 };

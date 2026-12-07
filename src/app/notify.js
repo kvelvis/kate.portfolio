@@ -12,8 +12,11 @@
     A link inside a PDF, an e-mail app or a bookmark gives nothing, so client tags stay the sure way.
   - Each visit message says how many times the portfolio was opened on that device
     (and in total for the tag, if the worker has the STATS store, see worker/notify.js).
-  - Also reported, silently: opening a project, clicking a site / brand book / prototype /
+  - Also reported: opening a project, clicking a site / brand book / prototype / case /
     Figma / contact link ([data-go] attribute), and closing the portfolio (time spent + what was seen).
+  - The worker sends a visit right away only once the visitor clicks a link; visits without a click
+    are summed up in one message a day at 20:00 KST (see worker/notify.js).
+  - Case pages report what was looked at there through public/track.js.
   - Open the site once with ?me=1 on your own devices to stop notifications from them
     (?me=0 turns them back on).
   - Nothing is stored about the visitor on the server: no IP, no cookies.
@@ -51,6 +54,18 @@ const from = (() => {
   }
 })();
 
+// a random id for this visit (same tab = same visit), so the worker can tie the events together;
+// case pages (public/track.js) read it from localStorage to know the visitor came from here
+const vid = (() => {
+  let v = store(sessionStorage, "notify-vid");
+  if (!/^[a-z0-9]{6,24}$/.test(v || "")) {
+    v = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4);
+    store(sessionStorage, "notify-vid", v);
+  }
+  return v;
+})();
+const touch = () => store(localStorage, "notify-vid", JSON.stringify({ id: vid, t: Date.now() }));
+
 // what this visit did, for the "closed" message
 const seen = { projects: [], gos: [], sent: false };
 let visibleMs = 0;
@@ -80,12 +95,14 @@ function off() {
 function send(data) {
   const body = JSON.stringify({
     ...data,
+    vid,
     r: ref,
     refOld,
     lang: navigator.language,
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
     device: matchMedia("(pointer: coarse)").matches ? (innerWidth < 760 ? "phone" : "tablet") : "desktop",
   });
+  touch();
   navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: "text/plain" })) ||
     fetch(ENDPOINT, { method: "POST", body, keepalive: true }).catch(() => {});
 }

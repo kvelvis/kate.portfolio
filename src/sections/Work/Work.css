@@ -815,6 +815,12 @@
   color: #1e1b1c;
   box-shadow: 0 6px 20px -6px rgba(242, 183, 49, 0.6);
 }
+/* sand variant: AI Lookbook, dark text */
+.work-flag--sand {
+  background: #d9b48c;
+  color: #1e1b1c;
+  box-shadow: 0 6px 20px -6px rgba(217, 180, 140, 0.6);
+}
 .work-flag--panel {
   align-self: flex-start;
   width: max-content;

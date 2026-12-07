@@ -10,7 +10,7 @@ import siyazuGif from "../assets/work/siyazu.gif";
 import feevGif from "../assets/work/feev.gif";
 import danoVideo from "../assets/work/dano.mp4"; // MP4 plays like a GIF (webgl/video.js)
 import cubeGif from "../assets/work/cubehos.gif";
-import lookbookVideo from "../assets/work/lookbook.mp4"; // crossfade of the nine frames
+import lookbookVideo from "../assets/work/lookbook.mp4"; // crossfade of the studio and beach shoots
 
 // files in public/ (the site may live in a sub-folder, e.g. GitHub Pages)
 const pub = (path) => import.meta.env.BASE_URL + path;
@@ -53,16 +53,17 @@ const all = [
     title: { ko: "AI 룩북", en: "AI Lookbook", ru: "ИИ-лукбук" },
     category: { ko: "AI 비주얼 · 패션", en: "AI visuals · Fashion", ru: "ИИ-визуал · мода" },
     year: "2026",
-    image: pub("cases/lookbook/img/stripe-1-900.webp"),
+    image: pub("cases/lookbook/img/studio-sofa.webp"),
     gif: lookbookVideo,
     href: "",
     caseStudy: "lookbook",
-    flag: { ko: "AI 생성 화보", en: "AI-generated shoot", ru: "Съёмка, сгенерированная ИИ" },
+    flag: { ko: "AI 화보 · 진행 중 60%", en: "AI shoot · in progress, 60%", ru: "ИИ-съёмка · в процессе, 60%" },
     flagIcon: "✧",
+    flagTone: "sand", // camel mark + frame: its own colour, not the blue of Siyazu
     desc: {
-      ko: "AI로 만든 패션 룩북: 세 가지 룩, 아홉 컷.",
-      en: "A fashion lookbook made with AI: three looks, nine frames.",
-      ru: "Модный лукбук, сделанный с помощью ИИ: три образа, девять кадров.",
+      ko: "실제 ZARA 의상으로 만든 AI 룩북 화보 2개, 스튜디오와 해변. 모델도 AI로 생성했습니다. 현재 60% 진행 중.",
+      en: "Two AI lookbook shoots, studio and beach, in real Zara clothes. The model is AI-generated too. Work in progress, about 60% done.",
+      ru: "Две ИИ-съёмки для лукбука, в студии и на пляже, в настоящей одежде Zara. Модель тоже сгенерирована. В процессе, готов примерно на 60%.",
     },
   },
   {

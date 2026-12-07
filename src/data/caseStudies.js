@@ -3,40 +3,41 @@
 export const caseStudies = {
   lookbook: {
     title: "AI Lookbook",
-    titleEn: { ko: "AI로 만든 패션 룩북", en: "A fashion lookbook made with AI", ru: "Модный лукбук, сделанный с помощью ИИ" },
-    period: "2026.12",
-    tools: ["Nano Banana"],
+    titleEn: { ko: "실제 ZARA 의상으로 만든 AI 룩북", en: "An AI lookbook in real Zara clothes", ru: "ИИ-лукбук в настоящей одежде Zara" },
+    period: { ko: "2026.12 · 진행 중 (60%)", en: "2026.12 · in progress (60%)", ru: "2026.12 · в процессе (60%)" },
+    tools: ["Figma Weave", "Nano Banana 2.1"],
     story: [
       {
-        title: { ko: "컨셉", en: "Concept", ru: "Концепция" },
+        title: { ko: "목표", en: "Goal", ru: "Цель" },
         text: {
-          ko: "스튜디오와 촬영 없이, 실제 ZARA 의상으로 AI 룩북을 만드는 실험입니다. 세 가지 룩, 아홉 컷으로 화보 한 시리즈를 구성했습니다.",
-          en: "An experiment in shooting a lookbook for real Zara clothes with AI instead of a studio: one editorial series of three looks and nine frames.",
-          ru: "Эксперимент: лукбук настоящей одежды Zara, снятый ИИ вместо студии. Одна серия из трёх образов и девяти кадров.",
+          ko: "실제 촬영 없이 AI로 만든 룩북 화보 2개, 스튜디오와 해변. 모델도 AI로 생성했습니다. 목표는 모든 컷에서 같은 모델, 같은 의상, 같은 조명을 유지하는 것이었습니다.",
+          en: "Two lookbook shoots, studio and beach, made with AI and no real photo session; the model is AI-generated too. The goal: the same model, outfit and light in every frame.",
+          ru: "Две съёмки для лукбука, в студии и на пляже, сделанные ИИ без настоящей фотосессии; модель тоже сгенерирована. Цель — та же модель, одежда и свет во всех кадрах.",
         },
       },
       {
-        title: { ko: "핵심 과제", en: "The hard part", ru: "Главная задача" },
-        text: {
-          ko: "멋진 한 장보다 어려운 건 일관성입니다. 포즈가 바뀌어도 같은 모델, 같은 옷, 같은 빛과 배경이 유지되도록 컷마다 조정했습니다.",
-          en: "One good picture is easy; consistency is not. Every frame was tuned so the model, the garment, the light and the set stay the same as the pose changes.",
-          ru: "Один удачный кадр сделать легко, сложно сохранить единство. Каждый кадр подбирался так, чтобы при смене позы оставались прежними модель, одежда, свет и фон.",
-        },
-      },
-      {
-        title: { ko: "세 가지 룩", en: "Three looks", ru: "Три образа" },
+        title: { ko: "작업 단계", en: "Workflow", ru: "Этапы" },
         items: [
-          { term: "Navy Rib", text: { ko: "네이비 립 니트 폴로 · 체크 팬츠 · 로퍼", en: "Navy rib-knit polo · check trousers · loafers", ru: "Синее поло в рубчик · брюки в клетку · лоферы" } },
-          { term: "Oat Zip", text: { ko: "청키 집업 니트 · 라이트 데님, 앞과 뒤", en: "Chunky zip-up knit · light denim, front and back", ru: "Объёмный свитер на молнии · светлые джинсы, перед и спина" } },
-          { term: "Stripe Henley", text: { ko: "헨리넥 티 · 스트라이프 팬츠 · 마젠타 스니커즈", en: "Henley tee · striped trousers · magenta sneakers", ru: "Футболка-хенли · брюки в полоску · кеды цвета маджента" } },
+          { term: { ko: "레퍼런스 정리", en: "References", ru: "Референсы" }, text: { ko: "모델, 의상, 포즈 그룹. 포즈 depth map 34장 → 9장", en: "Model, outfit and pose groups; 34 pose depth maps narrowed to 9", ru: "Группы: модель, одежда, позы; 34 depth map поз → 9" } },
+          { term: { ko: "모델 생성", en: "Model", ru: "Модель" }, text: { ko: "촬영마다 새로운 인물을 생성, 4앵글 시트로 얼굴과 체형 고정", en: "A new person for each shoot, locked in a 4-angle sheet", ru: "Новый человек на каждую съёмку, закреплён листом из 4 ракурсов" } },
+          { term: { ko: "룩 4앵글", en: "Look in 4 angles", ru: "Образ в 4 ракурсах" }, text: { ko: "정면 기준 이미지를 제품과 똑같이 맞춘 뒤 나머지 앵글을 파생", en: "Front reference matched to the products first, the other angles derived from it", ru: "Сначала эталон анфас точно как товар, остальные ракурсы — из него" } },
+          { term: { ko: "포즈 컷", en: "Pose frames", ru: "Кадры с позами" }, text: { ko: "포즈마다 맞는 앵글 1~2장 + depth map + 공통 프롬프트 블록", en: "1–2 matching angles per pose + depth map + shared prompt blocks", ru: "1–2 ракурса на позу + depth map + общие блоки промпта" } },
         ],
+      },
+      {
+        title: { ko: "의상", en: "Clothes", ru: "Одежда" },
+        text: {
+          ko: "스튜디오: ZARA 리브 니트 폴로셔츠, 더블 플리츠 팬츠. 해변: 하트 네크라인 홀터넥 탑, TRF 데님 버뮤다 팬츠. 링크는 룩북 페이지에 있습니다.",
+          en: "Studio: Zara rib-knit polo shirt and double-pleated trousers. Beach: a sweetheart halter top and TRF denim Bermuda shorts. Links are on the lookbook page.",
+          ru: "Студия: поло Zara в рубчик и брюки с двойными складками. Пляж: топ с халтером и вырезом-сердечком и джинсовые бермуды TRF. Ссылки — на странице лукбука.",
+        },
       },
       {
         title: { ko: "안내", en: "Note", ru: "Примечание" },
         text: {
           ko: "ZARA와 무관한 비공식 컨셉 작업입니다. 옷은 실제 ZARA 제품이며, 모델은 AI로 생성된 가상 인물입니다.",
-          en: "Unofficial concept, not affiliated with Zara. The garments are real Zara pieces; the models are AI-generated and are not real people.",
-          ru: "Неофициальный концепт, не связан с Zara. Одежда — реальные вещи Zara; модели сгенерированы ИИ и не существуют.",
+          en: "Unofficial concept, not affiliated with Zara. The clothes are real Zara pieces; the model is AI-generated and is not a real person.",
+          ru: "Неофициальный концепт, не связан с Zara. Одежда — реальные вещи Zara; модель сгенерирована ИИ и не существует.",
         },
       },
     ],

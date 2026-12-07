@@ -76,7 +76,7 @@ export class SphereGallery {
       if (item.flag) {
         frame = new THREE.Mesh(
           new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({ color: raw({ heart: 0xff3b6b, own: 0xf2b731 }[item.flagTone] ?? 0x1621ff), transparent: true, side: THREE.DoubleSide, depthWrite: false }),
+          new THREE.MeshBasicMaterial({ color: raw({ heart: 0xff3b6b, own: 0xf2b731, sand: 0xd9b48c }[item.flagTone] ?? 0x1621ff), transparent: true, side: THREE.DoubleSide, depthWrite: false }),
         );
         frame.position.z = -0.002;
         frame.renderOrder = 0;

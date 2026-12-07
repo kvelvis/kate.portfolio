@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Lookbook — Kate · Portfolio</title>
-<meta name="description" content="AI Lookbook: three looks in real Zara clothes, nine AI-generated frames. A study in keeping one model and one outfit consistent across a whole shoot.">
+<meta name="description" content="AI Lookbook: a consistent fashion shoot generated with Figma Weave and Nano Banana 2.1, in real Zara clothes. Two shoots (studio and beach), the AI-generated model, the clothes, workflow, prompt structure and problem solving.">
 <meta name="theme-color" content="#f1eee8">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap">
-<link rel="preload" as="image" href="img/stripe-1-900.webp" imagesrcset="img/stripe-1-900.webp 900w, img/stripe-1-1800.webp 1800w" imagesizes="(min-width: 900px) 40vw, 86vw">
+<link rel="preload" as="image" href="img/studio-sofa.webp">
 <link rel="stylesheet" href="lookbook.css">
 </head>
 <body>
 <header class="bar">
   <a class="bar__back" href="../../" data-go="Lookbook · назад в портфолио">← <span data-t="back">Portfolio</span></a>
-  <p class="bar__mid">AI Lookbook <span>— 26</span></p>
+  <p class="bar__mid">AI Lookbook</p>
   <nav class="bar__lang" aria-label="Language">
     <button type="button" data-lang="ko">KO</button>
     <button type="button" data-lang="en">EN</button>
@@ -25,120 +25,76 @@
 </header>
 
 <main>
-  <!-- HERO -->
   <section class="hero">
-    <div class="hero__type">
-      <p class="eyebrow" data-t="eyebrow">Fashion lookbook · generated</p>
-      <h1 class="hero__title">
-        <span class="l1">AI</span>
-        <span class="l2"><em>Look</em>book</span>
-      </h1>
-      <p class="hero__lead" data-t="lead">Three looks, nine frames, no studio and no camera. The clothes are real Zara pieces; the models, poses, light and sets are generated.</p>
-      <dl class="hero__facts">
-        <div><dt data-t="fLooks">Looks</dt><dd>03</dd></div>
-        <div><dt data-t="fFrames">Frames</dt><dd>09</dd></div>
-        <div><dt data-t="fTools">Tools</dt><dd>Nano Banana</dd></div>
-        <div><dt data-t="fYear">Year</dt><dd>2026</dd></div>
-      </dl>
+    <div class="hero__text">
+      <h1 class="hero__title">AI <em>Look</em>book</h1>
+      <p class="hero__lead" data-t="lead"></p>
+      <p class="wip" role="note"><span class="wip__dot" aria-hidden="true"></span><span data-t="wip">Work in progress</span> · 60%</p>
     </div>
-    <figure class="hero__photo">
-      <button class="shot" type="button" data-i="5">
-        <img src="img/stripe-1-900.webp" srcset="img/stripe-1-900.webp 900w, img/stripe-1-1800.webp 1800w" sizes="(min-width: 900px) 40vw, 86vw" width="1800" height="2236" alt="" fetchpriority="high">
-      </button>
-      <figcaption><span>03.1</span><span data-t="heroCap">Look 03 — over the shoulder</span></figcaption>
-    </figure>
-    <p class="hero__side" aria-hidden="true">Generated, not photographed</p>
+    <button class="shot hero__pic" type="button" data-i="2"><img src="img/studio-sofa.webp" width="928" height="1152" alt="" fetchpriority="high"></button>
   </section>
 
-  <!-- STATEMENT -->
-  <section class="statement reveal">
-    <p data-t="statement">The hard part of an AI shoot isn’t one beautiful picture. It’s the <em>second</em> one — the same face, the same knit, the same light, in a new pose.</p>
-  </section>
-
-  <!-- LOOK 01 -->
-  <section class="look look--navy" aria-labelledby="l1">
-    <header class="look__head reveal">
-      <p class="look__no">01</p>
-      <div>
-        <h2 id="l1" class="look__name">Navy <em>Rib</em></h2>
-        <ul class="look__items">
-          <li data-t="n1">Sheer rib-knit polo cardigan, navy</li>
-          <li data-t="n2">Pleated check wool trousers</li>
-          <li data-t="n3">Black leather loafers</li>
-        </ul>
+  <section class="shoot shoot--studio" aria-labelledby="st-t">
+    <div class="shoot__lead">
+      <div class="shoot__side reveal">
+        <h2 id="st-t" class="shoot__title" data-t="studioName"></h2>
+        <ul class="wear" id="wearStudio"></ul>
       </div>
-    </header>
-    <div class="look__grid g-navy">
-      <figure class="ph ph--a reveal"><button class="shot" type="button" data-i="1"><img loading="lazy" decoding="async" src="img/navy-2-900.webp" srcset="img/navy-2-900.webp 900w, img/navy-2-1800.webp 1800w" sizes="(min-width: 900px) 46vw, 92vw" width="1800" height="2430" alt=""></button><figcaption>01.2 · <span data-t="pFront">Front</span></figcaption></figure>
-      <figure class="ph ph--b reveal"><button class="shot" type="button" data-i="0"><img loading="lazy" decoding="async" src="img/navy-1-900.webp" srcset="img/navy-1-900.webp 900w, img/navy-1-1800.webp 1800w" sizes="(min-width: 900px) 30vw, 92vw" width="1800" height="2049" alt=""></button><figcaption>01.1 · <span data-t="pHip">Hand on hip</span></figcaption></figure>
-      <figure class="ph ph--c reveal"><button class="shot" type="button" data-i="2"><img loading="lazy" decoding="async" src="img/navy-3-900.webp" srcset="img/navy-3-900.webp 900w, img/navy-3-1800.webp 1800w" sizes="(min-width: 900px) 30vw, 92vw" width="1800" height="2776" alt=""></button><figcaption>01.3 · <span data-t="pCrouch">Crouch, with shoes</span></figcaption></figure>
+      <figure class="ph reveal"><button class="shot" type="button" data-i="1"><img loading="lazy" decoding="async" src="img/studio-front.webp" width="928" height="1152" alt=""></button></figure>
+    </div>
+    <div class="grid2">
+      <figure class="ph reveal"><button class="shot" type="button" data-i="0"><img loading="lazy" decoding="async" src="img/studio-full.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="4"><img loading="lazy" decoding="async" src="img/studio-hip.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="3"><img loading="lazy" decoding="async" src="img/studio-squat.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="5"><img loading="lazy" decoding="async" src="img/studio-arm.webp" width="928" height="1152" alt=""></button></figure>
     </div>
   </section>
 
-  <!-- LOOK 02 -->
-  <section class="look look--oat" aria-labelledby="l2">
-    <header class="look__head reveal">
-      <p class="look__no">02</p>
-      <div>
-        <h2 id="l2" class="look__name">Oat <em>Zip</em></h2>
-        <ul class="look__items">
-          <li data-t="o1">Chunky zip-up knit with suede placket and elbow patches</li>
-          <li data-t="o2">Light wash straight jeans</li>
-        </ul>
+  <section class="shoot shoot--beach" aria-labelledby="bc-t">
+    <div class="shoot__lead">
+      <div class="shoot__side reveal">
+        <h2 id="bc-t" class="shoot__title" data-t="beachName"></h2>
+        <ul class="wear" id="wearBeach"></ul>
       </div>
-    </header>
-    <div class="look__pair">
-      <figure class="ph reveal"><button class="shot" type="button" data-i="3"><img loading="lazy" decoding="async" src="img/oat-1-900.webp" srcset="img/oat-1-900.webp 900w, img/oat-1-1800.webp 1800w" sizes="(min-width: 900px) 40vw, 92vw" width="1800" height="3091" alt=""></button><figcaption><b data-t="front">Front</b><span>02.1</span></figcaption></figure>
-      <p class="look__turn" aria-hidden="true">↻</p>
-      <figure class="ph reveal"><button class="shot" type="button" data-i="4"><img loading="lazy" decoding="async" src="img/oat-2-900.webp" srcset="img/oat-2-900.webp 900w, img/oat-2-1800.webp 1800w" sizes="(min-width: 900px) 40vw, 92vw" width="1800" height="2727" alt=""></button><figcaption><b data-t="back">Back</b><span>02.2</span></figcaption></figure>
+      <figure class="ph reveal"><button class="shot" type="button" data-i="14"><img loading="lazy" decoding="async" src="img/beach-sit2.webp" width="928" height="1152" alt=""></button></figure>
     </div>
-    <p class="look__note reveal" data-t="oatNote">Front and back of the same garment: the zip, the patches and the label on the jeans stay where they belong.</p>
-  </section>
-
-  <!-- LOOK 03 -->
-  <section class="look look--stripe" aria-labelledby="l3">
-    <header class="look__head reveal">
-      <p class="look__no">03</p>
-      <div>
-        <h2 id="l3" class="look__name">Stripe <em>Henley</em></h2>
-        <ul class="look__items">
-          <li data-t="s1">Layered henley tee, navy over white</li>
-          <li data-t="s2">Candy-stripe wide trousers</li>
-          <li data-t="s3">Pink socks, magenta suede sneakers</li>
-        </ul>
-      </div>
-    </header>
-    <div class="look__grid g-stripe">
-      <figure class="ph ph--big reveal"><button class="shot" type="button" data-i="6"><img loading="lazy" decoding="async" src="img/stripe-2-900.webp" srcset="img/stripe-2-900.webp 900w, img/stripe-2-1800.webp 1800w" sizes="(min-width: 900px) 56vw, 92vw" width="1800" height="2236" alt=""></button><figcaption>03.2 · <span data-t="pCross">Cross-legged</span></figcaption></figure>
-      <figure class="ph ph--s1 reveal"><button class="shot" type="button" data-i="7"><img loading="lazy" decoding="async" src="img/stripe-3-900.webp" srcset="img/stripe-3-900.webp 900w, img/stripe-3-1800.webp 1800w" sizes="(min-width: 900px) 28vw, 92vw" width="1800" height="2235" alt=""></button><figcaption>03.3 · <span data-t="pBack">From behind</span></figcaption></figure>
-      <figure class="ph ph--s2 reveal"><button class="shot" type="button" data-i="8"><img loading="lazy" decoding="async" src="img/stripe-4-900.webp" srcset="img/stripe-4-900.webp 900w, img/stripe-4-1800.webp 1800w" sizes="(min-width: 900px) 28vw, 92vw" width="1800" height="2235" alt=""></button><figcaption>03.4 · <span data-t="pFloor">On the floor, with sneakers</span></figcaption></figure>
+    <div class="grid2">
+      <figure class="ph reveal"><button class="shot" type="button" data-i="6"><img loading="lazy" decoding="async" src="img/beach-sit.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="7"><img loading="lazy" decoding="async" src="img/beach-front.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="8"><img loading="lazy" decoding="async" src="img/beach-back.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="9"><img loading="lazy" decoding="async" src="img/beach-hands.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="10"><img loading="lazy" decoding="async" src="img/beach-profile.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="11"><img loading="lazy" decoding="async" src="img/beach-walk.webp" width="928" height="1152" alt=""></button></figure>
     </div>
   </section>
 
-  <!-- CONTACT SHEET -->
-  <section class="sheet" aria-labelledby="sh">
-    <div class="sheet__head reveal">
-      <h2 id="sh" class="sheet__title" data-t="sheetTitle">Contact sheet</h2>
-      <p data-t="sheetText">All nine frames side by side. Each look keeps one model and one outfit from the first frame to the last.</p>
+  <section class="model" aria-labelledby="md-t">
+    <h2 id="md-t" class="shoot__title" data-t="mdTitle">The model</h2>
+    <p class="model__note" data-t="mdLead"></p>
+    <div class="model__sheets">
+      <figure class="ph reveal"><button class="shot" type="button" data-i="12"><img loading="lazy" decoding="async" src="img/model-studio.webp" width="1376" height="768" alt=""></button></figure>
+      <figure class="ph reveal"><button class="shot" type="button" data-i="13"><img loading="lazy" decoding="async" src="img/model-beach.webp" width="1376" height="768" alt=""></button></figure>
     </div>
-    <ol class="sheet__grid" id="sheet"></ol>
   </section>
 
-  <!-- PROCESS -->
-  <section class="process" aria-labelledby="pr">
-    <h2 id="pr" class="process__title reveal" data-t="prTitle">How a look is made</h2>
-    <ol class="process__steps">
-      <li class="reveal"><span>01</span><h3 data-t="st1">Garments</h3><p data-t="st1t">The garments are real pieces from Zara. The task is to carry them over faithfully: fabric, knit, fit, colour and every detail.</p></li>
-      <li class="reveal"><span>02</span><h3 data-t="st2">Casting</h3><p data-t="st2t">One model per look, kept the same across the series: face, hair, skin and proportions.</p></li>
-      <li class="reveal"><span>03</span><h3 data-t="st3">Shoot</h3><p data-t="st3t">Poses, angle and light are directed frame by frame, then the best takes are selected and retouched.</p></li>
-    </ol>
-    <p class="process__note reveal" data-t="disclaimer">Unofficial concept, not affiliated with or commissioned by Zara. The garments are real Zara pieces; the models are AI-generated and are not real people.</p>
+  <section class="process" aria-labelledby="pr-t">
+    <h2 id="pr-t" class="process__title" data-t="flowTitle">How it was made</h2>
+    <p class="process__lead" data-t="ovLead"></p>
+    <ol class="steps" id="steps"></ol>
+    <details class="more">
+      <summary data-t="prTitle">Prompt structure</summary>
+      <p data-t="prLead"></p>
+      <div class="blocks" id="blocks"></div>
+      <ul class="rules" id="principles"></ul>
+    </details>
+    <details class="more">
+      <summary data-t="fixTitle">Problem solving</summary>
+      <p data-t="fixLead"></p>
+      <div class="fixes" id="fixes"></div>
+    </details>
+    <details class="more">
+      <summary data-t="lnTitle">What I learned</summary>
+      <ul class="rules" id="learnings"></ul>
+    </details>
+    <p class="note"><span data-t="outfitNote"></span> <span data-t="disclaimer"></span></p>
   </section>
 </main>
 
 <footer class="foot">
   <a href="../../" data-go="Lookbook · назад в портфолио">← <span data-t="back">Portfolio</span></a>
-  <p>Kate · AI Lookbook · 2026</p>
+  <p>Figma Weave · Nano Banana 2.1 · 2026</p>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Photo">
@@ -150,5 +106,6 @@
 </dialog>
 
 <script src="lookbook.js"></script>
+<script src="../../track.js" defer></script>
 </body>
 </html>
