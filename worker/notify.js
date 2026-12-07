@@ -11,6 +11,8 @@
     • on a case page (public/track.js) → one message per project that keeps updating:
       pages seen, time, how far they scrolled, sections reached, what they clicked;
     • ❤️ like → right away.
+  An open portfolio tab also sends a quiet "ping" every 30 s (no message): in-app browsers often
+  close without a "closed" event, so the time on the site is kept from these and shown on the card.
 
   Setup (dash.cloudflare.com → Workers & Pages → the worker):
     1. paste this file as the worker code, Deploy;
@@ -167,6 +169,20 @@ function card(rec, head) {
     .join("\n");
 }
 
+// the card of a visit with a link clicked, with the time so far (edited as pings / close come in)
+const cardText = (rec) =>
+  [
+    card({ ...rec, p: [] }, `👀 Портфолио открыли и перешли по ссылке${rec.r ? ` · ${rec.r}` : ""}`),
+    rec.g ? `🔗 Перешли: ${rec.g}` : "",
+    rec.p?.length ? `📂 Смотрели проекты: ${rec.p.join(" · ")}` : "",
+    rec.secs ? `⏱ На сайте: ${dur(rec.secs)}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+async function editCard(env, rec) {
+  if (rec.s && rec.m) await tg(env, "editMessageText", { message_id: rec.m, text: cardText(rec) });
+}
+
 // ---------- the daily summary (cron 0 11 * * * = 20:00 KST) ----------
 async function digest(env) {
   if (!env.STATS) return;
@@ -241,6 +257,20 @@ export default {
     if (DATACENTER.test(net)) return done(204);
     const type = typeof input.type === "string" ? input.type : "visit";
     if ((type === "visit" || type === "case") && !input.human) return done(204); // no scroll / mouse / touch → robot
+
+    // ---- "still here" from an open portfolio tab: only updates the stored time, never a new message ----
+    if (type === "ping") {
+      const pvid = /^[a-z0-9]{6,24}$/.test(input.vid || "") ? input.vid : "";
+      if (!env.STATS || !pvid) return done(204);
+      const rec = await load(env, `v:${pvid}`);
+      const secs = Math.max(0, Math.min(Number(input.secs) || 0, 86400));
+      if (!rec || secs <= (rec.secs || 0)) return done(204);
+      rec.secs = secs;
+      for (const t of list(input.projects, 8)) if (!rec.p.includes(t)) rec.p = [...rec.p, t].slice(0, 8);
+      await save(env, `v:${pvid}`, rec);
+      await editCard(env, rec);
+      return done(204);
+    }
 
     // ---- rate limits ----
     const now = Date.now();
@@ -380,17 +410,19 @@ export default {
       const loudSite = /behance/i.test(title);
       if (!rec.s) {
         rec.s = 1;
-        await say(env, `${card(rec, `👀 Портфолио открыли и перешли по ссылке${tagShort}`)}\n🔗 Перешли: ${title}`);
+        rec.g = clean(title, 40);
+        rec.m = (await say(env, cardText(rec)))?.result?.message_id || 0;
       } else await say(env, `${loudSite ? "🅱️" : "🔗"} Перешли: ${title}${tagShort}`, !loudSite);
       await save(env, key, rec);
       return done(204);
     }
 
     if (type === "close") {
-      rec.secs = Math.max(0, Math.min(Number(input.secs) || 0, 86400));
+      rec.secs = Math.max(rec.secs || 0, Math.min(Number(input.secs) || 0, 86400));
       for (const t of list(input.projects, 8)) if (!rec.p.includes(t)) rec.p = [...rec.p, t].slice(0, 8);
       await save(env, key, rec);
       if (rec.s) {
+        await editCard(env, rec);
         const gos = list(input.gos, 12);
         await say(
           env,

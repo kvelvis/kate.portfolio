@@ -92,6 +92,15 @@
     navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: "text/plain" })) ||
       fetch(ENDPOINT, { method: "POST", body, keepalive: true }).catch(() => {});
   }
+  // also every 30 s while the page is open (max 10 min): in-app browsers and swiping the app away
+  // often close the page without a "hidden" event, and then nothing above would be sent
+  let ticks = 0;
+  const ticker = setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    if (++ticks > 20) return clearInterval(ticker);
+    report();
+    since = performance.now();
+  }, 30000);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") report();
     else since = performance.now();

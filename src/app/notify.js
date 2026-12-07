@@ -193,6 +193,18 @@ function reportLeave() {
   last = { secs, n };
   send({ type: "close", secs, projects: seen.projects.slice(0, 8), gos: seen.gos.slice(0, 12) });
 }
+// While the page is open, a quiet "still here" every 30 s (max 10 min): in-app browsers (Naver,
+// KakaoTalk, Instagram) and swiping the app away often kill the page without any "hidden" event,
+// so the "closed" report above never goes out. The worker keeps the time from these instead
+// (and updates the visit card); no Telegram message is sent for a ping.
+let pings = 0;
+const pinger = setInterval(() => {
+  if (!seen.sent || off() || document.visibilityState !== "visible") return;
+  if (++pings > 20) return clearInterval(pinger);
+  const secs = Math.round((visibleMs + (visibleSince ? performance.now() - visibleSince : 0)) / 1000);
+  send({ type: "ping", secs, projects: seen.projects.slice(0, 8), gos: seen.gos.slice(0, 12) });
+}, 30000);
+
 // registered after the timer listener above, so visibleMs already includes the last stretch
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") reportLeave();
