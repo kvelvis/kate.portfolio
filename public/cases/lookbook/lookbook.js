@@ -5,7 +5,7 @@
 
   /* ---------- photos for the full-screen viewer (order = data-i in the page) ---------- */
   const PHOTOS = [
-    ...["full", "front", "sofa", "squat", "hip", "arm"].map((n, i) => ({ src: `img/studio-${n}.webp`, cap: `cS${i + 1}`, set: "studioName" })),
+    ...["full", "front", "sofa", "squat", "hip", "arm", "hand"].map((n, i) => ({ src: `img/studio-${n}.webp`, cap: `cS${i + 1}`, set: "studioName" })),
     ...["sit", "front", "back", "hands", "profile", "walk"].map((n, i) => ({ src: `img/beach-${n}.webp`, cap: `cB${i + 1}`, set: "beachName" })),
     { src: "img/model-studio.webp", cap: "mdStudio", set: "mdTitle" },
     { src: "img/model-beach.webp", cap: "mdBeach", set: "mdTitle" },
@@ -38,7 +38,7 @@
       shoot1: "화보 1", shoot2: "화보 2", studioName: "스튜디오", beachName: "해변",
       studioConcept: "흰 벽 스튜디오, 부드러운 빛. 네이비 리브 니트와 체크 팬츠.",
       beachConcept: "모래사장과 나무 선착장, 해 질 녘 따뜻한 빛. 핑크 홀터넥 탑과 데님 쇼츠.",
-      cS1: "전신", cS2: "정면", cS3: "소파", cS4: "쪼그려 앉기", cS5: "힙 디테일", cS6: "팔을 위로",
+      cS1: "전신", cS2: "정면", cS3: "소파", cS4: "쪼그려 앉기", cS5: "힙 디테일", cS6: "팔을 위로", cS7: "허리에 손",
       cB1: "모래 위에 앉기", cB2: "정면 디테일", cB3: "뒷모습", cB4: "머리 뒤로 손", cB5: "옆모습 디테일", cB6: "모래 위를 걷기",
       wearTitle: "입은 옷 · 실제 ZARA 제품",
       outfitNote: "제품 사진 © ZARA. 입력 레퍼런스로만 사용했습니다.",
@@ -110,7 +110,7 @@
       shoot1: "Shoot 1", shoot2: "Shoot 2", studioName: "Studio", beachName: "Beach",
       studioConcept: "A white-wall studio and soft light. A navy rib knit and check trousers.",
       beachConcept: "Sand and a wooden pier in warm evening light. A pink halter top and denim shorts.",
-      cS1: "Full length", cS2: "Front", cS3: "On the sofa", cS4: "Crouching", cS5: "Hip detail", cS6: "Arm up",
+      cS1: "Full length", cS2: "Front", cS3: "On the sofa", cS4: "Crouching", cS5: "Hip detail", cS6: "Arm up", cS7: "Hand on the hip",
       cB1: "Sitting on the sand", cB2: "Front detail", cB3: "From the back", cB4: "Hands behind the head", cB5: "Profile detail", cB6: "Walking on the sand",
       wearTitle: "On the model · real Zara pieces",
       top: "Top", pants: "Trousers · front and back", shorts: "Denim shorts · front and back", front: "Front", backSide: "Back", view: "View on Zara",
@@ -181,7 +181,7 @@
       shoot1: "Съёмка 1", shoot2: "Съёмка 2", studioName: "Студия", beachName: "Пляж",
       studioConcept: "Студия с белой стеной и мягким светом. Тёмно-синий трикотаж в рубчик и брюки в клетку.",
       beachConcept: "Песок и деревянный причал в тёплом вечернем свете. Розовый топ с халтером и джинсовые шорты.",
-      cS1: "В полный рост", cS2: "Анфас", cS3: "На диване", cS4: "На корточках", cS5: "Деталь бедра", cS6: "Рука вверх",
+      cS1: "В полный рост", cS2: "Анфас", cS3: "На диване", cS4: "На корточках", cS5: "Деталь бедра", cS6: "Рука вверх", cS7: "Рука на талии",
       cB1: "Сидя на песке", cB2: "Анфас, деталь", cB3: "Спиной", cB4: "Руки за головой", cB5: "Профиль, деталь", cB6: "Идёт по песку",
       wearTitle: "Что на модели · реальные вещи Zara",
       top: "Верх", pants: "Брюки · перед и спина", shorts: "Джинсовые шорты · перед и спина", front: "Перед", backSide: "Спина", view: "Открыть на Zara",

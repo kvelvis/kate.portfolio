@@ -56,6 +56,8 @@ html:lang(ko) body { word-break: keep-all; }
 .shoot__side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-right: clamp(0px, 2vw, 32px); }
 .shoot__title { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5.4vw, 96px); line-height: .95; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+/* an odd last photo sits alone in the middle, the same size as the others */
+.grid2 > .ph:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--gap) / 2); }
 .wear { display: grid; gap: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
 .wear__item { display: flex; gap: 12px; align-items: center; }
 .wear__item img { width: 52px; height: 68px; object-fit: contain; background: #fff; border-radius: 4px; }
@@ -129,6 +131,7 @@ html:lang(ko) body { word-break: keep-all; }
   .bar { grid-template-columns: 1fr 1fr; }
   .hero { padding-top: 56px; }
   .grid2 { grid-template-columns: 1fr; }
+  .grid2 > .ph:last-child:nth-child(odd) { width: 100%; }
   .lb { padding: 56px 8px 64px; }
   .lb__prev, .lb__next { top: auto; bottom: 8px; translate: none; }
 }
