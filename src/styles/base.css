@@ -195,16 +195,16 @@ ol {
   font-weight: 500;
   transition: background 0.3s var(--ease);
 }
-.pill-btn:hover {
+@media (hover: hover) { .pill-btn:hover {
   background: var(--pill-h);
-}
+} }
 .pill-btn--light {
   background: var(--ink);
   color: var(--bg);
 }
-.pill-btn--light:hover {
+@media (hover: hover) { .pill-btn--light:hover {
   background: #fff;
-}
+} }
 
 .cursor-label {
   position: fixed;

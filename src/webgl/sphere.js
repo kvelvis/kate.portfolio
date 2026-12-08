@@ -118,6 +118,7 @@ export class SphereGallery {
     this.needsRay = false;
     this._tmp = new THREE.Vector3();
     this._tagV = new THREE.Vector3();
+    this._rectV = new THREE.Vector3();
     this._qa = new THREE.Quaternion();
     this._qb = new THREE.Quaternion();
 
@@ -624,6 +625,9 @@ export class SphereGallery {
 
     const R = this.R * s;
     const circR = 240 * (this.phone ? 0.75 : 1);
+    // screen boxes of the cards and the tags to place: a tag hides when a nearer card covers it
+    const cards = [];
+    const tags = [];
     for (const p of this.planes) {
       const m = p.mesh;
       if (!m.visible) continue;
@@ -664,6 +668,14 @@ export class SphereGallery {
       }
       m.scale.set(Math.max(w, 0.01) * s, Math.max(h, 0.01) * s, 1);
       m.material.opacity = op;
+      if (op > 0.15) {
+        const pad = p.frame ? 4 : 0; // the coloured frame around a flagged card
+        const a = this._rectV.set(-w * s / 2, h * s / 2, 0).add(m.position).project(this.camera);
+        const l = ((a.x + 1) / 2) * this.W - pad, t = ((1 - a.y) / 2) * this.H - pad;
+        const b = this._rectV.set(w * s / 2, -h * s / 2, 0).add(m.position).project(this.camera);
+        const r = ((b.x + 1) / 2) * this.W + pad, btm = ((1 - b.y) / 2) * this.H + pad;
+        cards.push({ p, l, t, r, b: btm, z: this._rectV.copy(m.position).project(this.camera).z });
+      }
       if (p.frame) {
         // 4px border in screen space, gently pulsing; fades out while the project is open
         const B = 4;
@@ -675,10 +687,22 @@ export class SphereGallery {
         if (tag) {
           const v = this._tagV.set(-w * s / 2, h * s / 2, 0).add(m.position).project(this.camera);
           const show = m.visible && op > 0.3 && this.ex < 0.05 && v.z < 1;
-          tag.style.opacity = show ? Math.min(1, (op - 0.3) * 2.5) : 0;
-          if (show) tag.style.transform = `translate(${((v.x + 1) / 2) * this.W}px, ${((1 - v.y) / 2) * this.H}px) translate(-6px, -60%)`;
+          if (show) tags.push({ p, tag, x: ((v.x + 1) / 2) * this.W, y: ((1 - v.y) / 2) * this.H, alpha: Math.min(1, (op - 0.3) * 2.5), z: this._rectV.copy(m.position).project(this.camera).z });
+          else tag.style.opacity = 0;
         }
       }
+    }
+
+    // tags: hidden where a card nearer to the camera covers them (reads first, then writes)
+    for (const g of tags) {
+      g.w = g.tag.offsetWidth;
+      g.h = g.tag.offsetHeight;
+    }
+    for (const g of tags) {
+      const l = g.x - 6, t = g.y - 0.6 * g.h, r = l + g.w, b = t + g.h;
+      const covered = cards.some((c) => c.p !== g.p && c.z < g.z && c.l < r && c.r > l && c.t < b && c.b > t);
+      g.tag.style.opacity = covered ? 0 : g.alpha;
+      g.tag.style.transform = `translate(${g.x}px, ${g.y}px) translate(-6px, -60%)`;
     }
 
     // hover

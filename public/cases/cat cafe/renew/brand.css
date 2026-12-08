@@ -18,7 +18,7 @@
 .bb-top__logo { display: flex; align-items: center; gap: var(--sp-8); font-family: var(--f-display); font-size: 1.25rem; }
 .bb-top__logo img { width: 40px; }
 .bb-top__nav { display: flex; gap: var(--sp-16); margin-left: auto; font-family: var(--f-display); font-size: 1rem; }
-.bb-top__nav a:hover, .bb-top__back:hover { color: var(--red); }
+@media (hover: hover) { .bb-top__nav a:hover, .bb-top__back:hover { color: var(--red); } }
 .bb-top__back { font-weight: 700; font-size: 0.9375rem; white-space: nowrap; }
 
 /* cover */
@@ -80,7 +80,7 @@
 .bb-combo img { width: clamp(56px, 6vw, 80px); }
 
 .bb-space { position: relative; padding: var(--sp-24); outline: 1.5px dashed var(--red); }
-.bb-space img { width: 96px; outline: 1px solid rgba(22,20,18,.2); }
+.bb-space img { width: 96px; outline: 1px solid oklch(0 0 0 / 0.1); }
 .bb-space__x { position: absolute; font: 700 11px var(--f-mono); color: var(--red); font-style: normal; }
 .bb-space__x--t { top: 4px; left: 50%; translate: -50% 0; }
 .bb-space__x--b { bottom: 4px; left: 50%; translate: -50% 0; }

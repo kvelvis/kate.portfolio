@@ -35,7 +35,7 @@ body { margin: 0; background: #f7f4ee; overflow-x: hidden; }
 
 /* section chips jump to their section */
 .dano-chip { cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
-.dano-chip:hover { transform: translateY(-2px); filter: brightness(0.96); }
+@media (hover: hover) { .dano-chip:hover { transform: translateY(-2px); filter: brightness(0.96); } }
 .dano-chip:focus-visible { outline: 3px solid #1e1b1c; outline-offset: 3px; }
 
 .dano-back {
@@ -53,7 +53,7 @@ body { margin: 0; background: #f7f4ee; overflow-x: hidden; }
   -webkit-backdrop-filter: blur(8px);
   transition: background 0.2s ease;
 }
-.dano-back:hover { background: #1e1b1c; }
+@media (hover: hover) { .dano-back:hover { background: #1e1b1c; } }
 .dano-back:focus-visible { outline: 3px solid #f2b731; outline-offset: 2px; }
 
 /* the full case on Behance */
@@ -70,7 +70,7 @@ body { margin: 0; background: #f7f4ee; overflow-x: hidden; }
   text-decoration: none;
   transition: background 0.2s ease;
 }
-.dano-behance:hover { background: #0057e6; }
+@media (hover: hover) { .dano-behance:hover { background: #0057e6; } }
 .dano-behance:focus-visible { outline: 3px solid #1e1b1c; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {

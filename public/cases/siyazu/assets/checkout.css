@@ -255,7 +255,7 @@
   transition: border-color .25s, background-color .25s;
 }
 .mp-logout svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.mp-logout:hover { border-color: var(--text); background: var(--surface); }
+@media (hover: hover) { .mp-logout:hover { border-color: var(--text); background: var(--surface); } }
 
 /* summary strip: label above, number below, same font */
 .mp-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--text); }
@@ -353,7 +353,7 @@
 .mp-cardrow__act { display: flex; gap: var(--sp-8); }
 .mp-tag { padding: 2px var(--sp-8); font-size: .75rem; font-weight: 600; letter-spacing: .06em; background: var(--text); color: var(--bg); }
 .mp-mini { min-height: 32px; padding: 0 var(--sp-12); border: 1px solid var(--line-strong); font-size: .8125rem; }
-.mp-mini:hover { border-color: var(--text); }
+@media (hover: hover) { .mp-mini:hover { border-color: var(--text); } }
 .mp-mini--del { color: var(--error); }
 .mp-add > summary { list-style: none; cursor: pointer; }
 .mp-add > summary::-webkit-details-marker { display: none; }

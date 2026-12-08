@@ -378,3 +378,6 @@
   .hdr, .hero, .sticky, .booking { display: none !important; }
   .rv { opacity: 1 !important; transform: none !important; }
 }
+
+/* content photos: a 1px edge just inside, so light photos don't bleed into the page (better-ui) */
+img[src$=".jpg"] { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
