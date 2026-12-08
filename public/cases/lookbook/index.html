@@ -4,12 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Lookbook — Kate · Portfolio</title>
-<meta name="description" content="AI Lookbook: a consistent fashion shoot generated with Figma Weave and Nano Banana 2.1, in real Zara clothes. Two shoots (studio and beach), the AI-generated model, the clothes, workflow, prompt structure and problem solving.">
-<meta name="theme-color" content="#f1eee8">
+<meta name="description" content="AI Lookbook: an unofficial studio lookbook generated with Figma Weave and Nano Banana 2.1, in real ZARA clothes. The AI-generated model, the clothes with links, a second shoot and the workflow.">
+<meta name="theme-color" content="#1f1f1d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kate Portfolio">
+<meta property="og:title" content="AI Lookbook — Kate">
+<meta property="og:description" content="An unofficial AI lookbook in real ZARA clothes. The model, set and light are generated with AI.">
+<meta property="og:url" content="https://kvelvis.github.io/kate.portfolio/cases/lookbook/">
+<meta property="og:image" content="https://kvelvis.github.io/kate.portfolio/cases/lookbook/img/og-1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap">
 <link rel="preload" as="image" href="img/studio-sofa.webp">
 <link rel="stylesheet" href="lookbook.css">
 </head>
@@ -25,70 +34,80 @@
 </header>
 
 <main>
+  <!-- cover: text on the left, the sofa photo edge to edge -->
   <section class="hero">
     <div class="hero__text">
-      <h1 class="hero__title">AI <em>Look</em>book</h1>
+      <h1 class="hero__title">AI<br>Lookbook</h1>
+      <p class="eyebrow" data-t="eyebrow">Unofficial · AI-generated lookbook</p>
       <p class="hero__lead" data-t="lead"></p>
-      <p class="wip" role="note"><span class="wip__dot" aria-hidden="true"></span><span data-t="wip">Work in progress</span> · 60%</p>
     </div>
     <button class="shot hero__pic" type="button" data-i="2"><img src="img/studio-sofa.webp" width="1600" height="1986" alt="" fetchpriority="high"></button>
   </section>
 
-  <section class="shoot shoot--studio" aria-labelledby="st-t">
-    <div class="shoot__lead">
-      <div class="shoot__side reveal">
-        <h2 id="st-t" class="shoot__title" data-t="studioName"></h2>
-        <ul class="wear" id="wearStudio"></ul>
-      </div>
-      <figure class="ph reveal"><button class="shot" type="button" data-i="1"><img loading="lazy" decoding="async" src="img/studio-front.webp" width="1600" height="1986" alt=""></button></figure>
+  <!-- the studio shoot: pairs, no gaps -->
+  <section class="studio" aria-label="Studio">
+    <div class="pair">
+      <button class="shot reveal" type="button" data-i="0"><img loading="lazy" decoding="async" src="img/studio-full.webp" width="1600" height="1986" alt=""></button>
+      <button class="shot reveal" type="button" data-i="1"><img loading="lazy" decoding="async" src="img/studio-front.webp" width="1600" height="1986" alt=""></button>
     </div>
-    <div class="grid2">
-      <figure class="ph reveal"><button class="shot" type="button" data-i="0"><img loading="lazy" decoding="async" src="img/studio-full.webp" width="1600" height="1986" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="6"><img loading="lazy" decoding="async" src="img/studio-hand.webp" width="1600" height="1986" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="4"><img loading="lazy" decoding="async" src="img/studio-hip.webp" width="1600" height="1986" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="3"><img loading="lazy" decoding="async" src="img/studio-squat.webp" width="1600" height="1986" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="5"><img loading="lazy" decoding="async" src="img/studio-arm.webp" width="1600" height="1986" alt=""></button></figure>
+    <div class="pair">
+      <button class="shot reveal" type="button" data-i="4"><img loading="lazy" decoding="async" src="img/studio-hip.webp" width="1600" height="1986" alt=""></button>
+      <button class="shot reveal" type="button" data-i="3"><img loading="lazy" decoding="async" src="img/studio-squat.webp" width="1600" height="1986" alt=""></button>
+    </div>
+
+    <div class="look">
+      <button class="shot reveal" type="button" data-i="6"><img loading="lazy" decoding="async" src="img/studio-hand.webp" width="1600" height="1986" alt=""></button>
+      <div class="look__text reveal">
+        <h2 class="h2" data-t="lookTitle">The look</h2>
+        <ul class="look__list" id="lookList"></ul>
+        <p class="note" data-t="lookNote"></p>
+      </div>
+    </div>
+
+    <div class="clothes">
+      <div class="clothes__text">
+        <h2 class="h2" data-t="clothesTitle">The clothes</h2>
+        <p data-t="clothesLead"></p>
+        <p class="note" data-t="clothesCredit"></p>
+      </div>
+      <ul class="prods" id="prods"></ul>
+    </div>
+
+    <div class="solo">
+      <button class="shot reveal" type="button" data-i="5"><img loading="lazy" decoding="async" src="img/studio-arm.webp" width="1600" height="1986" alt=""></button>
     </div>
   </section>
 
-  <section class="shoot shoot--beach" aria-labelledby="bc-t">
-    <div class="shoot__lead">
-      <div class="shoot__side reveal">
-        <h2 id="bc-t" class="shoot__title" data-t="beachName"></h2>
-        <ul class="wear" id="wearBeach"></ul>
-      </div>
-      <figure class="ph reveal"><button class="shot" type="button" data-i="15"><img loading="lazy" decoding="async" src="img/beach-sit2.webp" width="928" height="1152" alt=""></button></figure>
-    </div>
-    <div class="grid2">
-      <figure class="ph reveal"><button class="shot" type="button" data-i="7"><img loading="lazy" decoding="async" src="img/beach-sit.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="8"><img loading="lazy" decoding="async" src="img/beach-front.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="9"><img loading="lazy" decoding="async" src="img/beach-back.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="10"><img loading="lazy" decoding="async" src="img/beach-hands.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="11"><img loading="lazy" decoding="async" src="img/beach-profile.webp" width="928" height="1152" alt=""></button></figure><figure class="ph reveal"><button class="shot" type="button" data-i="12"><img loading="lazy" decoding="async" src="img/beach-walk.webp" width="928" height="1152" alt=""></button></figure>
-    </div>
+  <section class="model" aria-label="The model">
+    <button class="shot reveal" type="button" data-i="7"><img loading="lazy" decoding="async" src="img/model-studio.webp" width="1376" height="768" alt=""></button>
+    <p class="note" data-t="mdLead"></p>
   </section>
 
-  <section class="model" aria-labelledby="md-t">
-    <h2 id="md-t" class="shoot__title" data-t="mdTitle">The model</h2>
-    <p class="model__note" data-t="mdLead"></p>
-    <div class="model__sheets">
-      <figure class="ph reveal"><button class="shot" type="button" data-i="13"><img loading="lazy" decoding="async" src="img/model-studio.webp" width="1376" height="768" alt=""></button></figure>
-      <figure class="ph reveal"><button class="shot" type="button" data-i="14"><img loading="lazy" decoding="async" src="img/model-beach.webp" width="1376" height="768" alt=""></button></figure>
+  <!-- a second shoot, kept small -->
+  <section class="more" aria-labelledby="more-t">
+    <h2 id="more-t" class="h2" data-t="moreTitle">More shoots</h2>
+    <p class="note" data-t="moreLead"></p>
+    <h3 class="more__name" data-t="stripesName">Stripes</h3>
+    <div class="grid5">
+      <button class="shot" type="button" data-i="8"><img loading="lazy" decoding="async" src="img/stripes-back.webp" width="928" height="1152" alt=""></button>
+      <button class="shot" type="button" data-i="9"><img loading="lazy" decoding="async" src="img/stripes-cross.webp" width="928" height="1152" alt=""></button>
+      <button class="shot" type="button" data-i="10"><img loading="lazy" decoding="async" src="img/stripes-rear.webp" width="928" height="1152" alt=""></button>
+      <button class="shot" type="button" data-i="11"><img loading="lazy" decoding="async" src="img/stripes-floor.webp" width="928" height="1152" alt=""></button>
+      <button class="shot" type="button" data-i="12"><img loading="lazy" decoding="async" src="img/stripes-full.webp" width="864" height="1242" alt=""></button>
     </div>
+    <div class="wearline"><span class="wearline__thumbs" id="stripesWear"></span><span class="note" data-t="stripesNote"></span></div>
   </section>
 
   <section class="process" aria-labelledby="pr-t">
-    <h2 id="pr-t" class="process__title" data-t="flowTitle">How it was made</h2>
-    <p class="process__lead" data-t="ovLead"></p>
+    <h2 id="pr-t" class="h2" data-t="flowTitle">How it was made</h2>
+    <p data-t="flowOne"></p>
     <ol class="steps" id="steps"></ol>
-    <details class="more">
-      <summary data-t="prTitle">Prompt structure</summary>
-      <p data-t="prLead"></p>
-      <div class="blocks" id="blocks"></div>
-      <ul class="rules" id="principles"></ul>
-    </details>
-    <details class="more">
-      <summary data-t="fixTitle">Problem solving</summary>
-      <p data-t="fixLead"></p>
-      <div class="fixes" id="fixes"></div>
-    </details>
-    <details class="more">
-      <summary data-t="lnTitle">What I learned</summary>
-      <ul class="rules" id="learnings"></ul>
-    </details>
-    <p class="note"><span data-t="outfitNote"></span> <span data-t="disclaimer"></span></p>
+  </section>
+
+  <section class="unofficial" aria-labelledby="un-t">
+    <h2 id="un-t" class="h2" data-t="unTitle">Unofficial project</h2>
+    <p data-t="disclaimer"></p>
+    <p class="credits" data-t="credits"></p>
   </section>
 </main>
 

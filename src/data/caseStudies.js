@@ -4,15 +4,15 @@ export const caseStudies = {
   lookbook: {
     title: "AI Lookbook",
     titleEn: { ko: "실제 ZARA 의상으로 만든 AI 룩북", en: "An AI lookbook in real Zara clothes", ru: "ИИ-лукбук в настоящей одежде Zara" },
-    period: { ko: "2026.12 · 진행 중 (60%)", en: "2026.12 · in progress (60%)", ru: "2026.12 · в процессе (60%)" },
+    period: { ko: "2026.12", en: "2026.12", ru: "2026.12" },
     tools: ["Figma Weave", "Nano Banana 2.1"],
     story: [
       {
         title: { ko: "목표", en: "Goal", ru: "Цель" },
         text: {
-          ko: "실제 촬영 없이 AI로 만든 룩북 화보 2개, 스튜디오와 해변. 모델도 AI로 생성했습니다. 목표는 모든 컷에서 같은 모델, 같은 의상, 같은 조명을 유지하는 것이었습니다.",
-          en: "Two lookbook shoots, studio and beach, made with AI and no real photo session; the model is AI-generated too. The goal: the same model, outfit and light in every frame.",
-          ru: "Две съёмки для лукбука, в студии и на пляже, сделанные ИИ без настоящей фотосессии; модель тоже сгенерирована. Цель — та же модель, одежда и свет во всех кадрах.",
+          ko: "실제 촬영 없이 AI로 만든 룩북 화보: 메인 스튜디오 화보와 스트라이프 화보. 모델도 AI로 생성했습니다. 목표는 모든 컷에서 같은 모델, 같은 의상, 같은 조명을 유지하는 것이었습니다.",
+          en: "Lookbook shoots made with AI and no real photo session: the main studio shoot and a second, striped look; the model is AI-generated too. The goal: the same model, outfit and light in every frame.",
+          ru: "Съёмки для лукбука, сделанные ИИ без настоящей фотосессии: главная, в студии, и вторая, в полоску; модель тоже сгенерирована. Цель — та же модель, одежда и свет во всех кадрах.",
         },
       },
       {
@@ -27,9 +27,9 @@ export const caseStudies = {
       {
         title: { ko: "의상", en: "Clothes", ru: "Одежда" },
         text: {
-          ko: "스튜디오: ZARA 리브 니트 폴로셔츠, 더블 플리츠 팬츠. 해변: 하트 네크라인 홀터넥 탑, TRF 데님 버뮤다 팬츠. 링크는 룩북 페이지에 있습니다.",
-          en: "Studio: Zara rib-knit polo shirt and double-pleated trousers. Beach: a sweetheart halter top and TRF denim Bermuda shorts. Links are on the lookbook page.",
-          ru: "Студия: поло Zara в рубчик и брюки с двойными складками. Пляж: топ с халтером и вырезом-сердечком и джинсовые бермуды TRF. Ссылки — на странице лукбука.",
+          ko: "스튜디오: ZARA 리브 니트 폴로셔츠, 더블 플리츠 팬츠, 소프트 셔링 로퍼. 스트라이프: 페이크 레이어드 헨리넥 티셔츠, TRF 스트라이프 청바지, 베어풋 가죽 스니커즈. 링크는 룩북 페이지에 있습니다.",
+          en: "Studio: a ZARA rib-knit polo shirt, double-pleated trousers and soft shirred loafers. Stripes: a faux-layered henley T-shirt, TRF striped jeans and barefoot leather sneakers. Links are on the lookbook page.",
+          ru: "Студия: поло ZARA в рубчик, брюки с двойными складками и лоферы с мягкой сборкой. Полоски: футболка-хенли с эффектом слоёв, джинсы TRF в полоску и кожаные кеды barefoot. Ссылки — на странице лукбука.",
         },
       },
       {

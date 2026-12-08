@@ -10,44 +10,13 @@ import siyazuGif from "../assets/work/siyazu.gif";
 import feevGif from "../assets/work/feev.gif";
 import danoVideo from "../assets/work/dano.mp4"; // MP4 plays like a GIF (webgl/video.js)
 import cubeGif from "../assets/work/cubehos.gif";
-import lookbookVideo from "../assets/work/lookbook.mp4"; // crossfade of the studio and beach shoots
+import lookbookVideo from "../assets/work/lookbook.mp4"; // crossfade of the studio shoot
 
 // files in public/ (the site may live in a sub-folder, e.g. GitHub Pages)
 const pub = (path) => import.meta.env.BASE_URL + path;
 
 // `hidden: true` keeps a project in the file but off the site
 const all = [
-  {
-    id: "siyazu",
-    title: { ko: "시야주", en: "Siyazu", ru: "Siyazu" },
-    category: { ko: "리디자인 · 커머스", en: "Redesign · Commerce", ru: "Редизайн · e-commerce" },
-    year: "2026",
-    image: siyazuImg,
-    gif: siyazuGif,
-    href: "/cases/siyazu/index.html",
-    caseStudy: "siyazu",
-    // marked on the sphere caption, the project panel and the list
-    flag: { ko: "구매 전 과정 구현", en: "Full purchase flow", ru: "Весь путь покупки" },
-    flagIcon: "★",
-  },
-  {
-    id: "gatto",
-    title: { ko: "묘한 커피", en: "Myohan Coffee", ru: "Myohan Coffee" },
-    category: { ko: "브랜딩 · 웹사이트", en: "Branding · Website", ru: "Брендинг · сайт" },
-    year: "2026",
-    image: catPoster,
-    gif: catGif,
-    href: "/cases/cat cafe/renew/index.html",
-    caseStudy: "gatto",
-    flag: { ko: "브랜드 아이덴티티", en: "Brand identity", ru: "Фирменный стиль" },
-    flagIcon: "♥",
-    flagTone: "heart", // pink-red mark + frame instead of the default blue
-    desc: {
-      ko: "고양이 입양 카페 브랜딩 & 웹사이트 컨셉.",
-      en: "Branding and a website concept for a cat-adoption café.",
-      ru: "Брендинг и концепт сайта для кафе, где можно взять кота из приюта.",
-    },
-  },
   {
     id: "lookbook",
     title: { ko: "AI 룩북", en: "AI Lookbook", ru: "ИИ-лукбук" },
@@ -57,13 +26,13 @@ const all = [
     gif: lookbookVideo,
     href: "",
     caseStudy: "lookbook",
-    flag: { ko: "AI 화보 · 진행 중 60%", en: "AI shoot · in progress, 60%", ru: "ИИ-съёмка · в процессе, 60%" },
+    flag: { ko: "AI 화보", en: "AI shoot", ru: "ИИ-съёмка" },
     flagIcon: "✧",
     flagTone: "sand", // camel mark + frame: its own colour, not the blue of Siyazu
     desc: {
-      ko: "실제 ZARA 의상으로 만든 AI 룩북 화보 2개, 스튜디오와 해변. 모델도 AI로 생성했습니다. 현재 60% 진행 중.",
-      en: "Two AI lookbook shoots, studio and beach, in real Zara clothes. The model is AI-generated too. Work in progress, about 60% done.",
-      ru: "Две ИИ-съёмки для лукбука, в студии и на пляже, в настоящей одежде Zara. Модель тоже сгенерирована. В процессе, готов примерно на 60%.",
+      ko: "실제 ZARA 의상으로 만든 비공식 AI 룩북. 스튜디오 화보와 스트라이프 화보, 모델도 AI로 생성했습니다.",
+      en: "An unofficial AI lookbook in real ZARA clothes: a studio shoot and a second, striped look. The model is AI-generated too.",
+      ru: "Неофициальный ИИ-лукбук в настоящей одежде ZARA: студийная съёмка и вторая, в полоску. Модель тоже сгенерирована.",
     },
   },
   {
@@ -84,6 +53,19 @@ const all = [
     },
   },
   {
+    id: "siyazu",
+    title: { ko: "시야주", en: "Siyazu", ru: "Siyazu" },
+    category: { ko: "리디자인 · 커머스", en: "Redesign · Commerce", ru: "Редизайн · e-commerce" },
+    year: "2026",
+    image: siyazuImg,
+    gif: siyazuGif,
+    href: "/cases/siyazu/index.html",
+    caseStudy: "siyazu",
+    // marked on the sphere caption, the project panel and the list
+    flag: { ko: "구매 전 과정 구현", en: "Full purchase flow", ru: "Весь путь покупки" },
+    flagIcon: "★",
+  },
+  {
     id: "feev",
     title: "FEEV",
     category: { ko: "리디자인 · 캠페인", en: "Redesign · Campaign", ru: "Редизайн · кампания" },
@@ -94,18 +76,21 @@ const all = [
     caseStudy: "feev",
   },
   {
-    id: "hanmi",
-    hidden: true, // off the site for now (not strong enough); remove this line to bring it back
-    title: { ko: "한미반도체", en: "Hanmi Semiconductor", ru: "Hanmi Semiconductor" },
-    category: { ko: "리디자인 · 기업 사이트", en: "Redesign · Corporate", ru: "Редизайн · корпоративный сайт" },
+    id: "gatto",
+    title: { ko: "묘한 커피", en: "Myohan Coffee", ru: "Myohan Coffee" },
+    category: { ko: "브랜딩 · 웹사이트", en: "Branding · Website", ru: "Брендинг · сайт" },
     year: "2026",
-    image: hanmiImg,
-    href: "/cases/hanmi/index.html",
-    caseStudy: "hanmi",
+    image: catPoster,
+    gif: catGif,
+    href: "/cases/cat cafe/renew/index.html",
+    caseStudy: "gatto",
+    flag: { ko: "브랜드 아이덴티티", en: "Brand identity", ru: "Фирменный стиль" },
+    flagIcon: "♥",
+    flagTone: "heart", // pink-red mark + frame instead of the default blue
     desc: {
-      ko: "B2B 반도체 장비 기업 사이트 리디자인. 주요 페이지 15개와 A/S 엔지니어 캐릭터.",
-      en: "A redesign of a B2B semiconductor equipment maker’s site: 15 key pages and an A/S engineer character.",
-      ru: "Редизайн сайта B2B-производителя оборудования для полупроводников: 15 ключевых страниц и персонаж — инженер сервисной службы.",
+      ko: "고양이 입양 카페 브랜딩 & 웹사이트 컨셉.",
+      en: "Branding and a website concept for a cat-adoption café.",
+      ru: "Брендинг и концепт сайта для кафе, где можно взять кота из приюта.",
     },
   },
   {
@@ -121,6 +106,21 @@ const all = [
       ko: "가상의 성형외과 웹사이트. 첫 화면에서 바로 상담 예약까지 이어지도록 설계.",
       en: "A website for a fictional plastic surgery clinic, built so visitors can book a consultation from the first screen.",
       ru: "Сайт вымышленной клиники пластической хирургии.",
+    },
+  },
+  {
+    id: "hanmi",
+    hidden: true, // off the site for now (not strong enough); remove this line to bring it back
+    title: { ko: "한미반도체", en: "Hanmi Semiconductor", ru: "Hanmi Semiconductor" },
+    category: { ko: "리디자인 · 기업 사이트", en: "Redesign · Corporate", ru: "Редизайн · корпоративный сайт" },
+    year: "2026",
+    image: hanmiImg,
+    href: "/cases/hanmi/index.html",
+    caseStudy: "hanmi",
+    desc: {
+      ko: "B2B 반도체 장비 기업 사이트 리디자인. 주요 페이지 15개와 A/S 엔지니어 캐릭터.",
+      en: "A redesign of a B2B semiconductor equipment maker’s site: 15 key pages and an A/S engineer character.",
+      ru: "Редизайн сайта B2B-производителя оборудования для полупроводников: 15 ключевых страниц и персонаж — инженер сервисной службы.",
     },
   },
 ];

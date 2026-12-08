@@ -1,4 +1,4 @@
-/* AI Lookbook — content (KO / EN / RU), outfit, process sections, lightbox, reveal on scroll */
+/* AI Lookbook — content (KO / EN / RU), clothes with ZARA links, process, lightbox, reveal on scroll */
 (() => {
   "use strict";
   document.documentElement.classList.add("js");
@@ -6,59 +6,121 @@
   /* ---------- photos for the full-screen viewer (order = data-i in the page) ---------- */
   const PHOTOS = [
     ...["full", "front", "sofa", "squat", "hip", "arm", "hand"].map((n, i) => ({ src: `img/studio-${n}.webp`, cap: `cS${i + 1}`, set: "studioName" })),
-    ...["sit", "front", "back", "hands", "profile", "walk"].map((n, i) => ({ src: `img/beach-${n}.webp`, cap: `cB${i + 1}`, set: "beachName" })),
-    { src: "img/model-studio.webp", cap: "mdStudio", set: "mdTitle" },
-    { src: "img/model-beach.webp", cap: "mdBeach", set: "mdTitle" },
-    { src: "img/beach-sit2.webp", cap: "cB1", set: "beachName" },
+    { src: "img/model-studio.webp", cap: "mdStudio", set: "studioName" },
+    ...["back", "cross", "rear", "floor", "full"].map((n, i) => ({ src: `img/stripes-${n}.webp`, cap: `cX${i + 1}`, set: "stripesName" })),
   ];
 
-  /* ---------- the clothes: real Zara pieces (links go to zara.com/kr) ---------- */
+  /* ---------- the clothes: real ZARA pieces (links go to zara.com/kr) ---------- */
   const WEAR = {
-    wearStudio: [
-      { imgs: ["img/zara-top.webp"], w: 529, h: 792, ko: "리브 니트 폴로셔츠", url: "https://www.zara.com/kr/ko/%EB%A6%AC%EB%B8%8C-%EB%8B%88%ED%8A%B8-%ED%8F%B4%EB%A1%9C%EC%85%94%EC%B8%A0-p08779748.html?v1=612283271", key: "top" },
-      { imgs: ["img/zara-trousers-front.webp", "img/zara-trousers-back.webp"], w: 529, h: 785, ko: "더블 플리츠 팬츠", url: "https://www.zara.com/kr/ko/%EB%8D%94%EB%B8%94-%ED%94%8C%EB%A6%AC%EC%B8%A0-%ED%8C%AC%EC%B8%A0-p04391552.html?v1=597241749", key: "pants" },
+    "studio": [
+      {
+        "k": "polo",
+        "imgs": [
+          "img/zara-top.webp"
+        ],
+        "url": "https://www.zara.com/kr/ko/%EB%A6%AC%EB%B8%8C-%EB%8B%88%ED%8A%B8-%ED%8F%B4%EB%A1%9C%EC%85%94%EC%B8%A0-p08779748.html?v1=612283271",
+        "name": {
+          "ko": "리브 니트 폴로셔츠",
+          "en": "Rib knit polo shirt",
+          "ru": "Поло в рубчик"
+        }
+      },
+      {
+        "k": "trousers",
+        "imgs": [
+          "img/zara-trousers-front.webp",
+          "img/zara-trousers-back.webp"
+        ],
+        "url": "https://www.zara.com/kr/ko/%EB%8D%94%EB%B8%94-%ED%94%8C%EB%A6%AC%EC%B8%A0-%ED%8C%AC%EC%B8%A0-p04391552.html?v1=597241749",
+        "name": {
+          "ko": "더블 플리츠 팬츠",
+          "en": "Double pleat trousers",
+          "ru": "Брюки с двойными складками"
+        }
+      },
+      {
+        "k": "loafers",
+        "imgs": [
+          "img/zara-loafers.webp"
+        ],
+        "url": "https://www.zara.com/kr/ko/%EC%86%8C%ED%94%84%ED%8A%B8-%EC%85%94%EB%A7%81-%EB%A1%9C%ED%8D%BC-p12515610.html?v1=618304368&v2=2419160",
+        "name": {
+          "ko": "소프트 셔링 로퍼",
+          "en": "Soft shirred loafers",
+          "ru": "Лоферы с мягкой сборкой"
+        }
+      }
     ],
-    wearBeach: [
-      { imgs: ["img/zara-halter.webp"], w: 600, h: 900, ko: "하트 네크라인 홀터넥 탑", url: "https://www.zara.com/kr/ko/%ED%95%98%ED%8A%B8-%EB%84%A4%ED%81%AC%EB%9D%BC%EC%9D%B8-%ED%99%80%ED%84%B0%EB%84%A5-%ED%83%91-p04772023.html", key: "top" },
-      { imgs: ["img/zara-shorts-front.webp", "img/zara-shorts-back.webp"], w: 600, h: 900, ko: "TRF 미드라이즈 레귤러 데님 버뮤다 팬츠", url: "https://www.zara.com/kr/ko/trf-%EB%AF%B8%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%A6%88-%EB%A0%88%EA%B7%A4%EB%9F%AC-%EB%8D%B0%EB%8B%98-%EB%B2%84%EB%AE%A4%EB%8B%A4-%ED%8C%AC%EC%B8%A0-p01934005.html", key: "shorts" },
-    ],
+    "stripes": [
+      {
+        "k": "tee",
+        "imgs": [
+          "img/zara-tee-front.webp",
+          "img/zara-tee-back.webp"
+        ],
+        "url": "https://www.zara.com/kr/ko/%ED%8E%98%EC%9D%B4%ED%81%AC-%EB%A0%88%EC%9D%B4%EC%96%B4%EB%93%9C-%ED%97%A8%EB%A6%AC%EB%84%A5-%ED%8B%B0%EC%85%94%EC%B8%A0-p00085807.html",
+        "name": {
+          "ko": "페이크 레이어드 헨리넥 티셔츠",
+          "en": "Faux-layered henley T-shirt",
+          "ru": "Футболка-хенли с эффектом слоёв"
+        }
+      },
+      {
+        "k": "jeans",
+        "imgs": [
+          "img/zara-jeans-front.webp",
+          "img/zara-jeans-back.webp"
+        ],
+        "url": "https://www.zara.com/kr/ko/%EB%AF%B8%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%A6%88-%EB%B0%B0%EA%B8%B0-%ED%95%8F-%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9D%B4%ED%94%84-trf-%EC%B2%AD%EB%B0%94%EC%A7%80-p05575216.html",
+        "name": {
+          "ko": "TRF 미드라이즈 배기 스트라이프 청바지",
+          "en": "TRF mid-rise baggy striped jeans",
+          "ru": "Джинсы TRF в полоску, baggy"
+        }
+      },
+      {
+        "k": "sneakers",
+        "imgs": [
+          "img/zara-sneakers.webp"
+        ],
+        "url": "https://www.zara.com/kr/ko/%EB%B2%A0%EC%96%B4%ED%92%8B-%EA%B0%80%EC%A3%BD-%EC%8A%A4%EB%8B%88%EC%BB%A4%EC%A6%88-p15085810.html",
+        "name": {
+          "ko": "베어풋 가죽 스니커즈",
+          "en": "Barefoot leather sneakers",
+          "ru": "Кожаные кеды barefoot"
+        }
+      }
+    ]
   };
 
   /* ---------- text ---------- */
   const T = {
     ko: {
-      back: "포트폴리오", wip: "작업 중", eyebrow: "패션 룩북 · AI 촬영",
-      lead: "실제 촬영 없이 AI로 만든 두 개의 룩북 화보, 스튜디오와 해변. 모델도 AI로 생성했고, 옷은 실제 ZARA 제품입니다.",
-      fShoots: "화보", shootsVal: "스튜디오 · 해변",
-      fTools: "도구", fModel: "이미지 모델", fClothes: "의상", fYear: "연도",
-      statement: "목표는 멋진 한 장이 아니라 <em>모든 컷</em>에서 같은 모델, 같은 의상, 같은 헤어, 같은 조명을 유지하는 것이었습니다.",
-      mdTitle: "모델", mdLead: "실존 인물이 아닌 AI로 생성한 모델입니다. 촬영마다 4앵글 시트로 얼굴과 체형을 먼저 고정했습니다.",
-      mdHow: [["레퍼런스", "분위기와 타입만 참고, 사진을 그대로 복사하지 않음"], ["새로운 인물", "에이전시 캐스팅 카드처럼 정면, 무지 배경"], ["4앵글 시트", "정면 · 측면 · 후면 · 3/4, 모든 컷의 기준이 됨"]],
-      mdStudio: "스튜디오 모델 · 4앵글", mdBeach: "해변 모델 · 4앵글",
-      shoot1: "화보 1", shoot2: "화보 2", studioName: "스튜디오", beachName: "해변",
-      studioConcept: "흰 벽 스튜디오, 부드러운 빛. 네이비 리브 니트와 체크 팬츠.",
-      beachConcept: "모래사장과 나무 선착장, 해 질 녘 따뜻한 빛. 핑크 홀터넥 탑과 데님 쇼츠.",
+      back: "포트폴리오",
+      eyebrow: "비공식 · AI로 만든 룩북",
+      lead: "실제 촬영 없이 AI로 만든 스튜디오 룩북. 사진가도, 스튜디오도, 실제 모델도 없습니다. 옷은 실제 ZARA 제품이고, 나머지는 모두 생성했습니다.",
+      studioName: "스튜디오",
       cS1: "전신", cS2: "정면", cS3: "소파", cS4: "쪼그려 앉기", cS5: "힙 디테일", cS6: "팔을 위로", cS7: "허리에 손",
-      cB1: "모래 위에 앉기", cB2: "정면 디테일", cB3: "뒷모습", cB4: "머리 뒤로 손", cB5: "옆모습 디테일", cB6: "모래 위를 걷기",
-      wearTitle: "입은 옷 · 실제 ZARA 제품",
-      outfitNote: "제품 사진 © ZARA. 입력 레퍼런스로만 사용했습니다.",
-      top: "상의", pants: "팬츠 · 앞과 뒤", shorts: "데님 쇼츠 · 앞과 뒤", front: "앞", backSide: "뒤", view: "ZARA에서 보기",
-      
+      lookTitle: "The look", lookNote: "실제 ZARA 제품을 AI로 생성한 모델에게 입혔습니다. ZARA 캠페인이 아닙니다.",
+      clothesTitle: "The clothes", clothesLead: "모든 컷의 레퍼런스가 된 실제 ZARA 제품입니다. AI는 니트의 짜임, 팬츠의 체크, 핏을 그대로 유지해야 했습니다.",
+      clothesCredit: "제품 사진 © ZARA, 레퍼런스로만 사용했습니다.",
+      view: "ZARA에서 보기",
+      mdTitle: "The model", mdLead: "실존 인물이 아닌 AI로 생성한 모델입니다. 4앵글 시트로 얼굴, 헤어, 체형을 모든 컷에서 같게 유지했습니다.", mdStudio: "모델 · 4앵글",
+      moreTitle: "More shoots", moreLead: "같은 워크플로우로 만든 또 하나의 룩북.",
+      stripesName: "스트라이프", cX1: "뒤돌아보기", cX2: "양반다리", cX3: "뒷모습", cX4: "바닥에 앉기", cX5: "전신",
+      stripesNote: "의상: ZARA 제품 사진, 레퍼런스로만 사용 — 제 디자인이 아닙니다",
+      unTitle: "Unofficial project",
+      disclaimer: "개인 포트폴리오 작업입니다. ZARA·Inditex의 공식 캠페인이 아니며 브랜드와 무관합니다. 의상은 실제 ZARA 제품이고, 모델과 배경·조명은 AI로 생성했습니다.",
+      credits: "AI 디렉션 & 디자인 — Kate · Figma Weave · Nano Banana 2.1 · 2026",
       ovTitle: "프로젝트 개요", ovLead: "Figma Weave의 노드 기반 워크플로우로, 한 번에 생성하지 않고 단계별로 만들었습니다.",
-      facts: [
-        ["도구", "Figma Weave (Weavy) — 노드 기반 워크플로우"],
-        ["이미지 모델", "Nano Banana 2.1 (이미지 편집·생성)"],
-        ["입력 자료", "모델 레퍼런스 1장, 의상 제품 사진(상의, 하의 앞·뒤), 포즈 레퍼런스(그레이스케일 depth map)"],
-        ["결과물", "모델 4앵글 시트 + 의상 착용 4앵글 시트 + 포즈별 화보 컷, 화보 2개(스튜디오 6컷, 해변 6컷)"],
-        ["화보", "스튜디오: 흰 벽, 부드러운 빛 · 해변: 모래사장과 선착장, 해 질 녘 빛"],
-      ],
+      flowOne: "Figma Weave에서 모델, 의상 4앵글, 포즈 컷 순서로 단계마다 결과를 확인하며 만들었습니다.",
       flowTitle: "작업 과정", flowLead: "단계마다 한 가지 과제만 해결하도록 나눴습니다. 각 단계의 결과를 확인한 뒤 다음 단계로 넘어갑니다.",
       steps: [
-        ["레퍼런스 정리", "캔버스를 모델, 의상, 포즈 그룹으로 나눴습니다. 포즈 레퍼런스(그레이스케일 depth map)는 34장에서 9장으로 추렸고, 각 포즈 옆에 영어 포즈 설명을 두어 언제든 복사해 쓸 수 있게 했습니다."],
-        ["모델 생성", "레퍼런스 사진을 그대로 복사하지 않고, 분위기와 타입만 참고한 새로운 인물을 만들었습니다. 결과물은 에이전시 캐스팅 카드(정면 포트레이트, 무지 배경) 형태이고, 여기서 4앵글 시트를 만들었습니다."],
-        ["룩 — 정면 기준 이미지", "모델에게 상의, 하의, 신발을 가상 피팅했습니다. 의상이 제품 사진과 똑같아질 때까지 이 단계만 반복했습니다. 상의 길이와 착용 방식도 여기서 고정했습니다: 골반뼈 위까지, 넣어 입지 않고 허리밴드 바로 위에 걸쳐지도록."],
-        ["룩 — 나머지 3앵글", "후면, 측면, 3/4 앵글을 처음부터 생성하지 않고 정면 기준 이미지에서 파생했습니다. 후면에는 하의 뒷면 제품 사진을 추가했습니다. 이렇게 하면 앵글마다 의상이 달라지지 않습니다."],
-        ["포즈 컷", "각 포즈 노드에는 그 포즈에 맞는 앵글 1~2장만 연결했습니다(정면 포즈 → 정면, 뒤돌아본 포즈 → 후면). 여기에 포즈 depth map, 하의 제품 사진, 포즈 설명, 공통 프롬프트를 더했습니다. 앉기 같은 단순한 포즈는 depth map 없이 텍스트만으로 생성했습니다."],
+        ["레퍼런스 정리", "모델, 의상, 포즈로 그룹을 나누고 포즈 레퍼런스를 34장에서 9장으로 추렸습니다."],
+        ["모델 생성", "레퍼런스를 복사하지 않은 새로운 인물을 만들고 4앵글 시트로 고정했습니다."],
+        ["룩 — 정면 기준 이미지", "의상이 제품 사진과 똑같아질 때까지 정면 이미지만 반복해서 생성했습니다."],
+        ["룩 — 나머지 3앵글", "후면, 측면, 3/4는 정면 기준 이미지에서 파생해 의상이 바뀌지 않게 했습니다."],
+        ["포즈 컷", "포즈마다 맞는 앵글 1~2장과 depth map, 공통 프롬프트만 연결했습니다."],
       ],
       prTitle: "프롬프트 구조", prLead: "프롬프트를 하나의 긴 글로 쓰지 않고, 역할별 블록(변수)으로 나눠 Prompt Concatenator로 합쳤습니다. 공통 블록을 한 번 고치면 모든 컷에 동시에 반영됩니다.",
       blockHead: ["블록", "내용", "적용 범위"],
@@ -95,41 +157,34 @@
         ["단어 하나가 결과를 바꿉니다", "“허리밴드가 보이게”, “허리밴드를 덮게” 같은 문구가 의도와 다르게 해석되었고, 길이는 cm보다 신체 기준이 정확했습니다."],
         ["재사용 가능한 구조", "의상과 포즈만 바꾸면 같은 워크플로우로 다음 룩북을 바로 만들 수 있습니다."],
       ],
-      disclaimer: "ZARA와 무관한 비공식 컨셉 작업입니다. 옷은 실제 ZARA 제품이며, 모델은 AI로 생성된 가상 인물입니다.",
       look: "Look", close: "닫기", prev: "이전", next: "다음",
     },
     en: {
-      back: "Portfolio", wip: "Work in progress", eyebrow: "Fashion lookbook · AI shoot",
-      lead: "Two lookbook shoots, studio and beach, made with AI and no real photo session. The model is AI-generated too; the clothes are real Zara pieces.",
-      fShoots: "Shoots", shootsVal: "Studio · Beach",
-      fTools: "Tools", fModel: "Image model", fClothes: "Clothes", fYear: "Year",
-      statement: "The goal wasn’t one beautiful picture. It was keeping the same model, outfit, hair and light in <em>every</em> frame.",
-      mdTitle: "The model", mdLead: "Not a real person: generated with AI. For each shoot, a 4-angle sheet locked the face and body first.",
-      mdHow: [["Reference", "Only the mood and type, never a copy of the photo"], ["A new person", "Like an agency casting card: frontal, plain background"], ["4-angle sheet", "Front · side · back · 3/4, the base for every frame"]],
-      mdStudio: "Studio model · 4 angles", mdBeach: "Beach model · 4 angles",
-      shoot1: "Shoot 1", shoot2: "Shoot 2", studioName: "Studio", beachName: "Beach",
-      studioConcept: "A white-wall studio and soft light. A navy rib knit and check trousers.",
-      beachConcept: "Sand and a wooden pier in warm evening light. A pink halter top and denim shorts.",
+      back: "Portfolio",
+      eyebrow: "Unofficial · AI-generated lookbook",
+      lead: "A studio lookbook shoot created entirely with AI — no photographer, no studio, no real model. The clothes are real ZARA pieces; everything else is generated.",
+      studioName: "Studio",
       cS1: "Full length", cS2: "Front", cS3: "On the sofa", cS4: "Crouching", cS5: "Hip detail", cS6: "Arm up", cS7: "Hand on the hip",
-      cB1: "Sitting on the sand", cB2: "Front detail", cB3: "From the back", cB4: "Hands behind the head", cB5: "Profile detail", cB6: "Walking on the sand",
-      wearTitle: "On the model · real Zara pieces",
-      top: "Top", pants: "Trousers · front and back", shorts: "Denim shorts · front and back", front: "Front", backSide: "Back", view: "View on Zara",
-      outfitNote: "Product photos © Zara, used only as input references.",
+      lookTitle: "The look", lookNote: "Real ZARA products, dressed onto an AI-generated model. Not a ZARA campaign.",
+      clothesTitle: "The clothes", clothesLead: "Real ZARA pieces, used as the reference for every shot. The AI had to keep the knit texture, the check of the trousers and the fit exactly the same.",
+      clothesCredit: "Product photos © ZARA, shown for reference only.",
+      view: "View on ZARA",
+      mdTitle: "The model", mdLead: "Not a real person: generated with AI. One 4-angle sheet keeps the face, hair and body the same in every shot.", mdStudio: "The model · 4 angles",
+      moreTitle: "More shoots", moreLead: "One more lookbook made with the same workflow.",
+      stripesName: "Stripes", cX1: "Looking back", cX2: "Cross-legged", cX3: "From the back", cX4: "On the floor", cX5: "Full length",
+      stripesNote: "Clothes: ZARA product photos, used as reference — not my design",
+      unTitle: "Unofficial project",
+      disclaimer: "A personal portfolio work. An AI-generated lookbook — not an official ZARA or Inditex campaign, not affiliated with or endorsed by ZARA. The clothing is real ZARA products; the model, set and light are generated with AI.",
+      credits: "AI direction & design — Kate · Figma Weave · Nano Banana 2.1 · 2026",
       ovTitle: "Project overview", ovLead: "A node-based workflow in Figma Weave, built step by step instead of one big generation.",
-      facts: [
-        ["Tool", "Figma Weave (Weavy) — node-based workflow"],
-        ["Image model", "Nano Banana 2.1 (image editing and generation)"],
-        ["Inputs", "One model reference, product photos of the clothes (top, bottoms front and back), pose references as greyscale depth maps"],
-        ["Output", "A 4-angle model sheet + a 4-angle outfit sheet + one editorial frame per pose; two shoots (6 studio frames, 6 beach frames)"],
-        ["Shoots", "Studio: white wall, soft light · Beach: sand and a pier, warm evening light"],
-      ],
+      flowOne: "Built step by step in Figma Weave — the model, then the outfit in 4 angles, then the poses — checking every step before the next.",
       flowTitle: "How it was made", flowLead: "Each step solves exactly one problem. I checked the result of every step before moving on.",
       steps: [
-        ["Organising references", "The canvas is split into groups: model, outfit, poses. I narrowed 34 pose references (greyscale depth maps) down to 9 and put an English pose description next to each, ready to copy."],
-        ["Creating the model", "Not a copy of the reference photo: a new person who only shares its mood and type. The output is an agency casting card — a frontal portrait on a plain background — which then became the 4-angle sheet."],
-        ["Look — front reference", "The model is virtually fitted in the top, bottoms and shoes. I repeated only this step until the clothes matched the product photos exactly, and fixed how the top is worn: down to the hip bones, untucked, resting just above the waistband."],
-        ["Look — the other 3 angles", "Back, side and 3/4 are derived from the front reference instead of being generated from scratch; the back view also gets the product photo of the bottoms’ back. That way the outfit can’t drift between angles."],
-        ["Pose frames", "Each pose node gets only the 1–2 angles that fit it (front pose → front, looking back → back), plus the pose depth map, the bottoms’ product photo, the pose description and the shared prompt. Simple poses like sitting were generated from text alone."],
+        ["Organising references", "Split the canvas into model, outfit and poses, and narrowed 34 pose references down to 9."],
+        ["Creating the model", "A new person, not a copy of the reference, locked in a 4-angle sheet."],
+        ["Look — front reference", "Regenerated only the front view until the clothes matched the product photos."],
+        ["Look — the other 3 angles", "Back, side and 3/4 were derived from the front reference, so the outfit couldn’t drift."],
+        ["Pose frames", "Each pose got only 1–2 matching angles, a depth map and the shared prompt."],
       ],
       prTitle: "Prompt structure", prLead: "Not one long prompt: role-based blocks (variables) joined with a Prompt Concatenator. Fix a shared block once and every frame gets it.",
       blockHead: ["Block", "What it says", "Applies to"],
@@ -166,41 +221,34 @@
         ["One word changes the result", "“Keep the waistband visible” and “covers the waistband” were read differently from what I meant; body landmarks beat centimetres."],
         ["A reusable structure", "Swap the clothes and poses, and the same workflow makes the next lookbook."],
       ],
-      disclaimer: "Unofficial concept, not affiliated with or commissioned by Zara. The clothes are real Zara pieces; the model is AI-generated and is not a real person.",
       look: "Look", close: "Close", prev: "Previous", next: "Next",
     },
     ru: {
-      back: "Портфолио", wip: "В процессе", eyebrow: "Модный лукбук · ИИ-съёмка",
-      lead: "Две съёмки для лукбука, в студии и на пляже, сделанные ИИ без настоящей фотосессии. Модель тоже сгенерирована, а одежда — реальные вещи Zara.",
-      fShoots: "Съёмки", shootsVal: "Студия · Пляж",
-      fTools: "Инструмент", fModel: "Модель", fClothes: "Одежда", fYear: "Год",
-      statement: "Цель была не в одном красивом кадре, а в том, чтобы во <em>всех</em> кадрах сохранить ту же модель, одежду, причёску и свет.",
-      mdTitle: "Модель", mdLead: "Не реальный человек, а генерация ИИ. Для каждой съёмки я сначала закрепила лицо и фигуру листом из 4 ракурсов.",
-      mdHow: [["Референс", "Только настроение и типаж, без копирования фото"], ["Новый человек", "Как кастинг-карта агентства: анфас, чистый фон"], ["Лист из 4 ракурсов", "Анфас · профиль · спина · 3/4 — основа для всех кадров"]],
-      mdStudio: "Модель для студии · 4 ракурса", mdBeach: "Модель для пляжа · 4 ракурса",
-      shoot1: "Съёмка 1", shoot2: "Съёмка 2", studioName: "Студия", beachName: "Пляж",
-      studioConcept: "Студия с белой стеной и мягким светом. Тёмно-синий трикотаж в рубчик и брюки в клетку.",
-      beachConcept: "Песок и деревянный причал в тёплом вечернем свете. Розовый топ с халтером и джинсовые шорты.",
+      back: "Портфолио",
+      eyebrow: "Неофициально · лукбук, созданный ИИ",
+      lead: "Студийная съёмка для лукбука, полностью сделанная ИИ: без фотографа, без студии, без настоящей модели. Одежда — реальные вещи ZARA, всё остальное сгенерировано.",
+      studioName: "Студия",
       cS1: "В полный рост", cS2: "Анфас", cS3: "На диване", cS4: "На корточках", cS5: "Деталь бедра", cS6: "Рука вверх", cS7: "Рука на талии",
-      cB1: "Сидя на песке", cB2: "Анфас, деталь", cB3: "Спиной", cB4: "Руки за головой", cB5: "Профиль, деталь", cB6: "Идёт по песку",
-      wearTitle: "Что на модели · реальные вещи Zara",
-      top: "Верх", pants: "Брюки · перед и спина", shorts: "Джинсовые шорты · перед и спина", front: "Перед", backSide: "Спина", view: "Открыть на Zara",
-      outfitNote: "Фото товаров © Zara, использованы только как исходные референсы.",
+      lookTitle: "The look", lookNote: "Реальные вещи ZARA на модели, сгенерированной ИИ. Это не кампания ZARA.",
+      clothesTitle: "The clothes", clothesLead: "Реальные вещи ZARA — референс для каждого кадра. ИИ должен был точно сохранить фактуру трикотажа, клетку брюк и посадку.",
+      clothesCredit: "Фото товаров © ZARA, только как референс.",
+      view: "Открыть на ZARA",
+      mdTitle: "The model", mdLead: "Не реальный человек, а генерация ИИ. Лист из 4 ракурсов держит лицо, волосы и фигуру одинаковыми во всех кадрах.", mdStudio: "Модель · 4 ракурса",
+      moreTitle: "More shoots", moreLead: "Ещё один лукбук, сделанный по той же схеме.",
+      stripesName: "Полоски", cX1: "Оглядывается", cX2: "Сидя по-турецки", cX3: "Спиной", cX4: "На полу", cX5: "В полный рост",
+      stripesNote: "Одежда: фото товаров ZARA, только как референс — это не мой дизайн",
+      unTitle: "Unofficial project",
+      disclaimer: "Личная работа для портфолио. Лукбук, созданный ИИ, — не официальная кампания ZARA или Inditex, не связан с ZARA и не одобрен ею. Одежда — реальные вещи ZARA; модель, фон и свет сгенерированы ИИ.",
+      credits: "ИИ-режиссура и дизайн — Kate · Figma Weave · Nano Banana 2.1 · 2026",
       ovTitle: "О проекте", ovLead: "Нодовый процесс в Figma Weave: не одна большая генерация, а работа по шагам.",
-      facts: [
-        ["Инструмент", "Figma Weave (Weavy) — нодовый процесс"],
-        ["Модель изображений", "Nano Banana 2.1 (редактирование и генерация)"],
-        ["Исходники", "Один референс модели, фото товаров (верх, низ спереди и сзади), референсы поз в виде серых карт глубины (depth map)"],
-        ["Результат", "Лист модели в 4 ракурсах + лист образа в 4 ракурсах + по кадру на каждую позу; две съёмки (6 кадров в студии, 6 на пляже)"],
-        ["Съёмки", "Студия: белая стена, мягкий свет · Пляж: песок и причал, тёплый вечерний свет"],
-      ],
+      flowOne: "Сделано по шагам в Figma Weave — модель, затем образ в 4 ракурсах, затем позы — с проверкой каждого шага.",
       flowTitle: "Как я это делала", flowLead: "Каждый шаг решает одну задачу. Результат каждого шага я проверяла, прежде чем идти дальше.",
       steps: [
-        ["Референсы", "Холст разделён на группы: модель, одежда, позы. Из 34 референсов поз (серые depth map) я оставила 9 и рядом с каждой положила описание позы на английском, чтобы его можно было скопировать."],
-        ["Модель", "Не копия референса, а новый человек, похожий на него только настроением и типажом. Результат — кастинг-карта агентства: портрет анфас на чистом фоне, из которого потом сделан лист из 4 ракурсов."],
-        ["Образ — эталон анфас", "Модель виртуально «одета» в верх, низ и обувь. Только этот шаг я повторяла, пока одежда не совпала с фото товаров. Здесь же зафиксировала, как носится верх: длина до тазовых косточек, не заправлен, лежит прямо над поясом."],
-        ["Образ — ещё 3 ракурса", "Спина, профиль и 3/4 не генерировались с нуля, а выводились из эталона анфас; для спины добавлялось фото низа сзади. Так одежда не меняется от ракурса к ракурсу."],
-        ["Кадры с позами", "К каждой ноде позы подключены только 1–2 подходящих ракурса (поза анфас → анфас, взгляд назад → спина), плюс depth map позы, фото низа, описание позы и общий промпт. Простые позы, например сидя, делались только по тексту."],
+        ["Референсы", "Разделила холст на модель, одежду и позы и сократила референсы поз с 34 до 9."],
+        ["Модель", "Новый человек, а не копия референса, закреплённый листом из 4 ракурсов."],
+        ["Образ — эталон анфас", "Перегенерировала только анфас, пока одежда не совпала с фото товаров."],
+        ["Образ — ещё 3 ракурса", "Спина, профиль и 3/4 выводились из эталона, чтобы одежда не менялась."],
+        ["Кадры с позами", "Каждой позе — только 1–2 подходящих ракурса, depth map и общий промпт."],
       ],
       prTitle: "Структура промпта", prLead: "Не один длинный текст, а блоки-переменные по ролям, собранные через Prompt Concatenator. Поправила общий блок один раз — изменение попало во все кадры.",
       blockHead: ["Блок", "Содержание", "Где действует"],
@@ -237,7 +285,6 @@
         ["Одно слово меняет результат", "«Чтобы был виден пояс» и «закрывает пояс» понимались не так, как я имела в виду; ориентиры на теле точнее сантиметров."],
         ["Схему можно переиспользовать", "Меняешь одежду и позы — и тот же процесс делает следующий лукбук."],
       ],
-      disclaimer: "Неофициальный концепт, не связан с Zara и сделан не по её заказу. Одежда — реальные вещи Zara; модель сгенерирована ИИ и не существует.",
       look: "Look", close: "Закрыть", prev: "Назад", next: "Вперёд",
     },
   };
@@ -252,19 +299,18 @@
 
   function render(l) {
     const t = T[l];
-    for (const [id, list] of Object.entries(WEAR)) $(id).innerHTML = list.map((o) => `
-      <li class="wear__item">
-        <img loading="lazy" decoding="async" src="${o.imgs[0]}" width="${o.w}" height="${o.h}" alt="ZARA ${esc(o.ko)}">
-        <div>
-          <p class="wear__name" lang="ko">ZARA · ${esc(o.ko)}</p>
-          <a href="${o.url}" target="_blank" rel="noopener noreferrer" data-go="Lookbook · Zara: ${esc(o.ko)}">${esc(t.view)} <span aria-hidden="true">↗</span></a>
-        </div>
-      </li>`).join("");
+    const go = (o) => `href="${o.url}" target="_blank" rel="noopener noreferrer" data-go="Lookbook · ZARA: ${esc(o.name.ko)}"`;
+    // The look: names with links
     $("steps").innerHTML = t.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
-    $("blocks").innerHTML = t.blocks.map(([a, b, c]) => `<p><b>${esc(a)}</b> ${esc(b)} <em>(${esc(c)})</em></p>`).join("");
-    $("principles").innerHTML = t.rules.map(([h, p]) => `<li><b>${esc(h)}.</b> ${esc(p)}</li>`).join("");
-    $("fixes").innerHTML = t.fixes.map(([a, b, c]) => `<p><b>${esc(a)}.</b> ${esc(b)}. <span>→ ${esc(c)}</span></p>`).join("");
-    $("learnings").innerHTML = t.learnings.map(([h, p]) => `<li><b>${esc(h)}.</b> ${esc(p)}</li>`).join("");
+    $("lookList").innerHTML = WEAR.studio.map((o) => `<li><a ${go(o)}>ZARA · ${esc(o.name[l])} <span aria-hidden="true">↗</span></a></li>`).join("");
+    // The clothes: product photos (front of each piece, plus the back of the trousers)
+    const tiles = [];
+    WEAR.studio.forEach((o) => o.imgs.forEach((src, i) => tiles.push(`
+      <li><a class="prod" ${go(o)}><img loading="lazy" decoding="async" src="${src}" width="600" height="900" alt="ZARA ${esc(o.name[l])}${i ? " · back" : ""}"></a>
+        <p>${esc(o.name[l])}${i ? ` <span>· ${l === "ko" ? "뒤" : l === "ru" ? "сзади" : "back"}</span>` : ""}</p></li>`)));
+    $("prods").innerHTML = tiles.join("");
+    // second shoot: tiny thumbnails, each a link
+    $("stripesWear").innerHTML = WEAR.stripes.map((o) => o.imgs.map((src) => `<a class="thumb" ${go(o)} title="ZARA · ${esc(o.name[l])}"><img loading="lazy" decoding="async" src="${src}" width="600" height="900" alt="ZARA ${esc(o.name[l])}"></a>`).join("")).join("");
   }
 
   function applyLang(l) {
