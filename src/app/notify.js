@@ -14,8 +14,9 @@
     (and in total for the tag, if the worker has the STATS store, see worker/notify.js).
   - Also reported: opening a project, clicking a site / brand book / prototype / case /
     Figma / contact link ([data-go] attribute), and closing the portfolio (time spent + what was seen).
-  - The worker sends a visit right away only once the visitor clicks a link; visits without a click
-    are summed up in one message a day at 20:00 KST (see worker/notify.js).
+  - Every visit is one quiet Telegram message that the worker keeps editing while the visitor is
+    here: time on the site, how far they scrolled, which sections they reached, projects opened.
+    A link click also comes as a short audible reply to it; a summary of the day comes at 20:00 KST.
   - Case pages report what was looked at there through public/track.js.
   - Open the site once with ?me=1 on your own devices to stop notifications from them
     (?me=0 turns them back on).
@@ -66,8 +67,35 @@ const vid = (() => {
 })();
 const touch = () => store(localStorage, "notify-vid", JSON.stringify({ id: vid, t: Date.now() }));
 
-// what this visit did, for the "closed" message
-const seen = { projects: [], gos: [], sent: false };
+// what this visit did: projects opened, links clicked, how far down the page, sections reached
+const seen = { projects: [], gos: [], sent: false, depth: 0, sections: [] };
+const measure = () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  seen.depth = Math.max(seen.depth, h > 0 ? Math.min(100, Math.round((scrollY / h) * 100)) : 100);
+};
+addEventListener("scroll", measure, { passive: true });
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (en) => en.forEach((x) => {
+      if (!x.isIntersecting || seen.sections.includes(x.target.id)) return;
+      seen.sections.push(x.target.id);
+      io.unobserve(x.target);
+    }),
+    { threshold: 0.25 },
+  );
+  const watch = () => document.querySelectorAll("section[id]").forEach((el) => io.observe(el));
+  document.readyState === "complete" ? watch() : addEventListener("load", watch);
+}
+const progress = () => {
+  measure();
+  return {
+    secs: Math.round((visibleMs + (visibleSince ? performance.now() - visibleSince : 0)) / 1000),
+    depth: seen.depth,
+    sections: seen.sections.slice(0, 8),
+    projects: seen.projects.slice(0, 8),
+    gos: seen.gos.slice(0, 12),
+  };
+};
 let visibleMs = 0;
 let visibleSince = document.visibilityState === "visible" ? performance.now() : 0;
 document.addEventListener("visibilitychange", () => {
@@ -186,23 +214,21 @@ addEventListener("auxclick", onGo, true);
 let last = null;
 function reportLeave() {
   if (!seen.sent || off()) return;
-  const ms = visibleMs + (visibleSince ? performance.now() - visibleSince : 0);
-  const secs = Math.round(ms / 1000);
-  const n = seen.projects.length + seen.gos.length;
-  if (last && secs - last.secs < 20 && n === last.n) return;
-  last = { secs, n };
-  send({ type: "close", secs, projects: seen.projects.slice(0, 8), gos: seen.gos.slice(0, 12) });
+  const now = progress();
+  const n = now.projects.length + now.gos.length + now.sections.length;
+  if (last && now.secs - last.secs < 20 && n === last.n && now.depth - last.depth < 10) return;
+  last = { secs: now.secs, n, depth: now.depth };
+  send({ type: "close", ...now });
 }
 // While the page is open, a quiet "still here" every 30 s (max 10 min): in-app browsers (Naver,
 // KakaoTalk, Instagram) and swiping the app away often kill the page without any "hidden" event,
-// so the "closed" report above never goes out. The worker keeps the time from these instead
-// (and updates the visit card); no Telegram message is sent for a ping.
+// so the "closed" report above never goes out. Each ping updates the visit message (time, scroll,
+// sections); no new Telegram message is sent for it.
 let pings = 0;
 const pinger = setInterval(() => {
   if (!seen.sent || off() || document.visibilityState !== "visible") return;
   if (++pings > 20) return clearInterval(pinger);
-  const secs = Math.round((visibleMs + (visibleSince ? performance.now() - visibleSince : 0)) / 1000);
-  send({ type: "ping", secs, projects: seen.projects.slice(0, 8), gos: seen.gos.slice(0, 12) });
+  send({ type: "ping", ...progress() });
 }, 30000);
 
 // registered after the timer listener above, so visibleMs already includes the last stretch

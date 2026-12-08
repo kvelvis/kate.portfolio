@@ -3,16 +3,16 @@
   Replaces public/notify.php, which can't run on GitHub Pages.
 
   What comes when:
-    • someone only opened the portfolio and left (no link clicked) → nothing right away;
-      these visits are collected and sent as ONE summary every day at 20:00 KST:
-      how many, how long on average, where they came from, countries, devices, projects opened;
-    • someone clicked a link (a case page, a site, Behance, Figma, contacts) → right away:
-      the full visit card (where from, country, device…), then 📂 / 🔗 / 🚪 as before (silent);
+    • every visit → right away, ONE quiet message (where from, country, device…) that keeps
+      updating while the visitor is here: time on the site, how far they scrolled, which sections
+      they reached, projects opened, links clicked, and "left" when the tab is closed or hidden;
+    • a link click (a case page, a site, Behance, Figma, contacts) → also an audible reply to it;
+    • once a day at 20:00 KST → a summary: how many, how long and how far on average, from where;
     • on a case page (public/track.js) → one message per project that keeps updating:
       pages seen, time, how far they scrolled, sections reached, what they clicked;
     • ❤️ like → right away.
-  An open portfolio tab also sends a quiet "ping" every 30 s (no message): in-app browsers often
-  close without a "closed" event, so the time on the site is kept from these and shown on the card.
+  An open portfolio tab sends a "ping" every 30 s (max 10 min) that updates the message: in-app
+  browsers often close without a "closed" event, so the time is kept from these.
 
   Setup (dash.cloudflare.com → Workers & Pages → the worker):
     1. paste this file as the worker code, Deploy;
@@ -169,18 +169,28 @@ function card(rec, head) {
     .join("\n");
 }
 
-// the card of a visit with a link clicked, with the time so far (edited as pings / close come in)
+// the visit message, edited as pings / projects / links / close come in
+const SECTIONS = { top: "начало", work: "работы", profile: "профиль", about: "обо мне", contact: "контакты" };
 const cardText = (rec) =>
   [
-    card({ ...rec, p: [] }, `👀 Портфолио открыли и перешли по ссылке${rec.r ? ` · ${rec.r}` : ""}`),
-    rec.g ? `🔗 Перешли: ${rec.g}` : "",
-    rec.p?.length ? `📂 Смотрели проекты: ${rec.p.join(" · ")}` : "",
-    rec.secs ? `⏱ На сайте: ${dur(rec.secs)}` : "",
+    card({ ...rec, p: [] }, `👀 Портфолио открыли${rec.s ? " и перешли по ссылке" : ""}${rec.r ? ` · ${rec.r}` : ""}`),
+    rec.gl?.length ? `🔗 Перешли: ${rec.gl.join(" · ")}` : "",
+    rec.p?.length ? `📂 Открывали проекты: ${rec.p.join(" · ")}` : "",
+    rec.d ? `📜 Долистали до ${rec.d}%${rec.h?.length ? ` · разделы: ${rec.h.map((x) => SECTIONS[x] || x).join(", ")}` : ""}` : "",
+    rec.secs ? `⏱ На сайте: ${dur(rec.secs)}${rec.left ? " · 🚪 закрыли или свернули" : " · ещё на сайте"}` : "",
   ]
     .filter(Boolean)
     .join("\n");
 async function editCard(env, rec) {
-  if (rec.s && rec.m) await tg(env, "editMessageText", { message_id: rec.m, text: cardText(rec) });
+  if (rec.m) await tg(env, "editMessageText", { message_id: rec.m, text: cardText(rec) });
+}
+// progress fields sent by the page with ping and close
+function progress(rec, input) {
+  rec.secs = Math.max(rec.secs || 0, Math.min(Number(input.secs) || 0, 86400));
+  rec.d = Math.max(rec.d || 0, Math.min(Number(input.depth) || 0, 100));
+  for (const t of list(input.sections, 6, 12)) if (!(rec.h || []).includes(t)) rec.h = [...(rec.h || []), t].slice(0, 6);
+  for (const t of list(input.projects, 8)) if (!rec.p.includes(t)) rec.p = [...rec.p, t].slice(0, 8);
+  for (const t of list(input.gos, 12)) if (!(rec.gl || []).includes(t)) rec.gl = [...(rec.gl || []), t].slice(0, 5);
 }
 
 // ---------- the daily summary (cron 0 11 * * * = 20:00 KST) ----------
@@ -208,16 +218,19 @@ async function digest(env) {
   const timed = quiet.filter((r) => r.secs > 0);
   const avg = timed.length ? timed.reduce((a, r) => a + r.secs, 0) / timed.length : 0;
   const short = timed.filter((r) => r.secs < 15).length;
+  const scrolled = recs.filter((r) => r.d > 0);
+  const avgD = scrolled.length ? Math.round(scrolled.reduce((a, r) => a + r.d, 0) / scrolled.length) : 0;
 
   const text = [
     `🌙 Итог дня (до 20:00 KST, ${day.slice(8, 10)}.${day.slice(5, 7)})`,
     `Открыли и закрыли без переходов: ${quiet.length}`,
     timed.length ? `В среднем пробыли: ${dur(avg)}${short ? ` (меньше 15 с: ${short})` : ""}` : "",
+    scrolled.length ? `📜 В среднем долистали до ${avgD}%` : "",
     quiet.length ? `🧭 Откуда: ${fmt(count(quiet, (r) => r.src || "не видно"))}` : "",
     quiet.length ? `🌍 Страны: ${fmt(count(quiet, (r) => (r.cc ? `${flag(r.cc)} ${countryName(r.cc)}` : "?")))}` : "",
     quiet.length ? `Устройства: ${fmt(count(quiet, (r) => DEVICE[r.dev] || "?"))}` : "",
     count(quiet, (r) => r.p).length ? `📂 Открывали проекты: ${fmt(count(quiet, (r) => r.p), 8)}` : "",
-    loud ? `🔗 С переходами по ссылкам (уже приходили отдельно): ${loud}` : "",
+    loud ? `🔗 С переходами по ссылкам: ${loud}` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -264,9 +277,9 @@ export default {
       if (!env.STATS || !pvid) return done(204);
       const rec = await load(env, `v:${pvid}`);
       const secs = Math.max(0, Math.min(Number(input.secs) || 0, 86400));
-      if (!rec || secs <= (rec.secs || 0)) return done(204);
-      rec.secs = secs;
-      for (const t of list(input.projects, 8)) if (!rec.p.includes(t)) rec.p = [...rec.p, t].slice(0, 8);
+      if (!rec || (secs <= (rec.secs || 0) && (Number(input.depth) || 0) <= (rec.d || 0))) return done(204);
+      progress(rec, input);
+      rec.left = 0;
       await save(env, `v:${pvid}`, rec);
       await editCard(env, rec);
       return done(204);
@@ -388,8 +401,9 @@ export default {
         tz: clean(input.tz, 40),
         lang: clean(input.lang, 12),
       };
+      rec.m = (await say(env, cardText(rec), true))?.result?.message_id || 0;
       await save(env, key, rec);
-      return done(204); // quiet until they click a link; otherwise it goes into the 20:00 summary
+      return done(204);
     }
 
     if (type === "like") {
@@ -401,42 +415,31 @@ export default {
       const title = clean(input.title, 40);
       if (title && !rec.p.includes(title)) rec.p = [...rec.p, title].slice(0, 8);
       await save(env, key, rec);
-      if (rec.s) await say(env, `📂 Открыли проект: ${title}${tagShort}`, true);
+      await editCard(env, rec);
       return done(204);
     }
 
     if (type === "site") {
       const title = clean(input.title);
       const loudSite = /behance/i.test(title);
-      if (!rec.s) {
-        rec.s = 1;
-        rec.g = clean(title, 40);
-        rec.m = (await say(env, cardText(rec)))?.result?.message_id || 0;
-      } else await say(env, `${loudSite ? "🅱️" : "🔗"} Перешли: ${title}${tagShort}`, !loudSite);
+      const first = !rec.s;
+      rec.s = 1;
+      const t40 = clean(title, 40);
+      if (t40 && !(rec.gl || []).includes(t40)) rec.gl = [...(rec.gl || []), t40].slice(0, 5);
+      if (rec.m) {
+        await editCard(env, rec);
+        // the first click (and Behance) rings; later clicks are quiet replies to the visit message
+        await tg(env, "sendMessage", { text: `${loudSite ? "🅱️" : "🔗"} Перешли: ${title}${tagShort}`, reply_to_message_id: rec.m, allow_sending_without_reply: true, disable_notification: !(first || loudSite) });
+      } else rec.m = (await say(env, cardText(rec)))?.result?.message_id || 0; // a visit from before this version
       await save(env, key, rec);
       return done(204);
     }
 
     if (type === "close") {
-      rec.secs = Math.max(rec.secs || 0, Math.min(Number(input.secs) || 0, 86400));
-      for (const t of list(input.projects, 8)) if (!rec.p.includes(t)) rec.p = [...rec.p, t].slice(0, 8);
+      progress(rec, input);
+      rec.left = 1;
       await save(env, key, rec);
-      if (rec.s) {
-        await editCard(env, rec);
-        const gos = list(input.gos, 12);
-        await say(
-          env,
-          [
-            `🚪 Портфолио закрыли или свернули${tagShort}`,
-            `Пробыли: ${dur(rec.secs)}`,
-            rec.p.length ? `Смотрели: ${rec.p.join(" · ")}` : "Проекты не открывали",
-            gos.length ? `Переходы: ${gos.join(" · ")}` : "",
-          ]
-            .filter(Boolean)
-            .join("\n"),
-          true,
-        );
-      }
+      await editCard(env, rec);
       return done(204);
     }
 
