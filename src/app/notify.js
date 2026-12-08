@@ -73,7 +73,9 @@ const measure = () => {
   const h = document.documentElement.scrollHeight - innerHeight;
   seen.depth = Math.max(seen.depth, h > 0 ? Math.min(100, Math.round((scrollY / h) * 100)) : 100);
 };
-addEventListener("scroll", measure, { passive: true });
+// sampled once a second rather than on every scroll event: reading the page height forces a layout,
+// and doing that on each scroll frame makes the page's animations (the badge, the sphere) stutter
+setInterval(() => { if (document.visibilityState === "visible" && seen.sent) measure(); }, 1000);
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(
     (en) => en.forEach((x) => {

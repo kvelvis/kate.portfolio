@@ -32,38 +32,27 @@
 
 .hdr__nav {
   display: flex;
-  gap: var(--sp-4);
-  padding: var(--sp-4);
-  border-radius: 10px;
-  background: rgba(28, 28, 30, 0.66);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  gap: clamp(var(--sp-16), 2.4vw, var(--sp-32));
 }
 .hdr__nav a {
   display: flex;
-  align-items: baseline;
-  gap: var(--sp-4);
-  padding: var(--sp-8) var(--sp-8);
-  border-radius: 6px;
+  align-items: center;
+  min-height: 40px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--soft);
+  color: var(--mute);
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 6px;
   transition:
-    background 0.3s var(--ease),
-    color 0.3s var(--ease);
+    color 0.3s var(--ease),
+    text-decoration-color 0.3s var(--ease);
 }
 @media (hover: hover) { .hdr__nav a:hover {
-  background: rgba(255, 255, 255, 0.06);
   color: var(--ink);
 } }
 .hdr__nav a.is-current {
-  background: rgba(255, 255, 255, 0.1);
   color: var(--ink);
-}
-.hdr__nav sup {
-  font-size: 0.5625rem;
-  color: var(--mute);
+  text-decoration-color: currentColor;
 }
 
 .hdr__right {
@@ -71,73 +60,6 @@
   display: flex;
   align-items: center;
   gap: var(--sp-16);
-}
-/* Behance profile: always in sight */
-.hdr__behance {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-8);
-  height: 32px;
-  padding: 0 calc(var(--sp-12) - 1px) 0 calc(var(--sp-8) - 1px);
-  border-radius: 999px;
-  border: 1px solid transparent; /* forced-colors mode drops box-shadow and paints this */
-  background: rgba(23, 105, 255, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(23, 105, 255, 0.45);
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background 0.3s var(--ease);
-}
-@media (hover: hover) { .hdr__behance:hover {
-  background: #1769ff;
-  color: #fff;
-} }
-.hdr__behance:focus-visible {
-  outline: 2px solid var(--blue-ink);
-  outline-offset: 2px;
-}
-@media (max-width: 640px) {
-  .hdr__behance {
-    padding: 0 var(--sp-8);
-  }
-  .hdr__behance span {
-    display: none;
-  }
-}
-/* phones: the header has no room left; the hero and the work section carry the link */
-@media (max-width: 480px) {
-  .hdr__behance {
-    display: none;
-  }
-}
-.hdr__status {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-8);
-  font-size: 0.875rem;
-  color: var(--soft);
-  white-space: nowrap;
-}
-/* the Russian status is long: drop it a bit earlier (the hero repeats it) */
-@media (max-width: 1000px) {
-  html[lang="ru"] .hdr__status {
-    display: none;
-  }
-}
-.hdr__status i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
-  animation: ping 2.4s var(--ease) infinite;
-}
-@keyframes ping {
-  70%,
-  100% {
-    box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
-  }
 }
 .hdr__lang {
   display: flex;
@@ -220,11 +142,6 @@
   color: var(--ink);
 } }
 
-@media (max-width: 900px) {
-  .hdr__status {
-    display: none;
-  }
-}
 @media (max-width: 640px) {
   .hdr {
     grid-template-columns: auto minmax(0, 1fr) auto; /* the menu may shrink; long Russian labels never widen the page */
@@ -249,27 +166,22 @@
   .hdr__nav {
     justify-self: center;
     max-width: 100%;
-    padding: var(--sp-4);
+    gap: var(--sp-16);
     overflow-x: auto;
     scrollbar-width: none;
   }
   .hdr__nav a {
-    display: inline-flex;
-    align-items: center;
     min-height: 44px;
-    padding: 0 var(--sp-8);
-    font-size: 0.75rem;
-  }
-  .hdr__nav sup {
-    display: none;
+    font-size: 0.8125rem;
   }
 }
 @media (max-width: 420px) {
-  .hdr__nav a {
-    padding-inline: var(--sp-4);
+  .hdr__nav {
+    gap: var(--sp-12);
   }
 }
-@media (max-width: 380px) {
+/* phones: three links fit next to the wordmark and the language button; Profile is one scroll away */
+@media (max-width: 430px) {
   .hdr__nav a:nth-child(2) {
     display: none;
   }

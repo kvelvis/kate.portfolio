@@ -20,39 +20,6 @@
   pointer-events: none;
   transition: opacity 0.5s var(--ease);
 }
-.work__behance {
-  pointer-events: auto;
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-8);
-  height: 40px;
-  margin-top: var(--sp-8);
-  padding: 0 var(--sp-16) 0 var(--sp-8);
-  border-radius: 999px;
-  background: #1769ff;
-  color: #fff;
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
-}
-@media (hover: hover) { .work__behance:hover {
-  background: #0057e6;
-  transform: translateY(-1px);
-} }
-.work__behance:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-.work__behance .behance-icon rect {
-  fill: #fff;
-}
-.work__behance .behance-icon text {
-  fill: #1769ff;
-}
-.work.is-zoomed .work__behance {
-  pointer-events: none;
-}
 .work__head h2 {
   font-family: var(--f-serif);
   font-weight: 300;
@@ -846,7 +813,6 @@
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
-  transition: opacity 0.2s ease-out; /* fades out when a nearer card covers it */
 }
 
 /* an open project holds the page (Work.jsx) */

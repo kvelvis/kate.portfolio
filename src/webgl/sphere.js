@@ -119,6 +119,15 @@ export class SphereGallery {
     this._tmp = new THREE.Vector3();
     this._tagV = new THREE.Vector3();
     this._rectV = new THREE.Vector3();
+    // tag sizes, kept up to date by a ResizeObserver: reading offsetWidth every frame would force a
+    // layout 60 times a second and make everything else on the page (the badge) stutter
+    this._tagSize = new Map();
+    this._tagRO = typeof ResizeObserver === "function"
+      ? new ResizeObserver((en) => en.forEach((e) => {
+          const b = e.borderBoxSize?.[0];
+          this._tagSize.set(e.target, b ? [b.inlineSize, b.blockSize] : [e.target.offsetWidth, e.target.offsetHeight]);
+        }))
+      : null;
     this._qa = new THREE.Quaternion();
     this._qb = new THREE.Quaternion();
 
@@ -688,21 +697,34 @@ export class SphereGallery {
           const v = this._tagV.set(-w * s / 2, h * s / 2, 0).add(m.position).project(this.camera);
           const show = m.visible && op > 0.3 && this.ex < 0.05 && v.z < 1;
           if (show) tags.push({ p, tag, x: ((v.x + 1) / 2) * this.W, y: ((1 - v.y) / 2) * this.H, alpha: Math.min(1, (op - 0.3) * 2.5), z: this._rectV.copy(m.position).project(this.camera).z });
-          else tag.style.opacity = 0;
+          else if (tag._opW !== 0) tag.style.opacity = tag._op = tag._opW = 0;
         }
       }
     }
 
-    // tags: hidden where a card nearer to the camera covers them (reads first, then writes)
+    // tags: hidden where a card nearer to the camera covers them (sizes from the ResizeObserver cache)
     for (const g of tags) {
-      g.w = g.tag.offsetWidth;
-      g.h = g.tag.offsetHeight;
-    }
-    for (const g of tags) {
+      const size = this._tagSize.get(g.tag);
+      if (!size && !g.tag._sizeWatched) {
+        g.tag._sizeWatched = true;
+        this._tagRO?.observe(g.tag);
+      }
+      [g.w, g.h] = size || [140, 26];
       const l = g.x - 6, t = g.y - 0.6 * g.h, r = l + g.w, b = t + g.h;
       const covered = cards.some((c) => c.p !== g.p && c.z < g.z && c.l < r && c.r > l && c.t < b && c.b > t);
-      g.tag.style.opacity = covered ? 0 : g.alpha;
-      g.tag.style.transform = `translate(${g.x}px, ${g.y}px) translate(-6px, -60%)`;
+      // fade towards the target here instead of a CSS transition (restarting one every frame is costly),
+      // and touch the DOM only when something visibly changed
+      const target = covered ? 0 : g.alpha;
+      const cur = g.tag._op ?? target;
+      const next = Math.abs(target - cur) < 0.02 ? target : cur + (target - cur) * 0.25;
+      if (Math.abs(next - (g.tag._opW ?? -1)) > 0.01) g.tag.style.opacity = g.tag._opW = next;
+      g.tag._op = next;
+      const tx = Math.round(g.x * 2) / 2, ty = Math.round(g.y * 2) / 2;
+      if (tx !== g.tag._x || ty !== g.tag._y) {
+        g.tag._x = tx;
+        g.tag._y = ty;
+        g.tag.style.transform = `translate(${tx}px, ${ty}px) translate(-6px, -60%)`;
+      }
     }
 
     // hover
@@ -743,6 +765,7 @@ export class SphereGallery {
   destroy() {
     this.destroyed = true;
     this.stop();
+    this._tagRO?.disconnect();
     clearInterval(this.videoTimer);
     const c = this.renderer.domElement;
     c.removeEventListener("pointerdown", this.h.down);

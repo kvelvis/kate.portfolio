@@ -7,7 +7,6 @@ import { useLang } from "../../app/I18n";
 import { useInView } from "../../hooks/useInView";
 import { notifyProject } from "../../app/notify";
 import BehanceIcon from "../../components/BehanceIcon";
-import { links } from "../../data/profile";
 import "./Work.css";
 
 // project sites open in the device viewer (public/preview.html)
@@ -273,10 +272,6 @@ export default function Work() {
         <h2 id="work-title">
           {t(countTitle(work.length))} <em>{t({ ko: "하나의 구", en: "one sphere", ru: "одна сфера" })}</em>
         </h2>
-        <a className="work__behance" href={links.behance} target="_blank" rel="noopener noreferrer" data-go="Behance · профиль (проекты)">
-          <BehanceIcon />
-          {t({ ko: "Behance에서 더 보기", en: "More on Behance", ru: "Больше проектов на Behance" })} <span aria-hidden="true">↗</span>
-        </a>
       </div>
 
       <div ref={host} className="gl work__gl" />

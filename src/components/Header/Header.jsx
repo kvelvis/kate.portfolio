@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "../../app/I18n";
-import { links } from "../../data/profile";
-import BehanceIcon from "../BehanceIcon";
 import "./Header.css";
 
 const NAV = [
@@ -64,24 +62,13 @@ export default function Header() {
         kate<span>.</span>
       </a>
       <nav className="hdr__nav" aria-label={t({ ko: "주요 메뉴", en: "Main", ru: "Главное меню" })}>
-        {NAV.map((n, i) => (
+        {NAV.map((n) => (
           <a key={n.id} href={`#${n.id}`} className={current === n.id ? "is-current" : ""} aria-current={current === n.id ? "true" : undefined}>
-            <sup>0{i + 1}</sup>
             {t(n.label)}
           </a>
         ))}
       </nav>
       <div className="hdr__right">
-        {links.behance && (
-          <a className="hdr__behance" href={links.behance} target="_blank" rel="noopener noreferrer" data-go="Behance · профиль (шапка)" aria-label="Behance">
-            <BehanceIcon size="18" />
-            <span>Behance</span>
-          </a>
-        )}
-        <span className="hdr__status">
-          <i aria-hidden="true" />
-          {t({ ko: "구직 중", en: "Open to work", ru: "Открыта к предложениям" })}
-        </span>
         <div className="hdr__lang" role="group" aria-label="Language">
           {LANG_LIST.map((l) => (
             <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} lang={l} title={LANG_NAME[l]}>
