@@ -8,8 +8,8 @@ const NAV = [
   { id: "about", label: { ko: "소개", en: "About", ru: "О себе" } },
   { id: "contact", label: { ko: "연락", en: "Contact", ru: "Контакты" } },
 ];
-const LANG_LIST = ["ko", "en", "ru"];
-const LANG_NAME = { ko: "한국어", en: "English", ru: "Русский" };
+const LANG_LIST = ["ko", "en"];
+const LANG_NAME = { ko: "한국어", en: "English" };
 
 /** Fixed top bar: wordmark, section links (current one is highlighted), language switch. */
 export default function Header() {

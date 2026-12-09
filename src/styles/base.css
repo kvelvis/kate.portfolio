@@ -140,9 +140,6 @@ ol {
   letter-spacing: -0.015em;
   word-break: keep-all;
 }
-.section-head h2 em {
-  font-style: italic;
-}
 .section-head p {
   justify-self: end;
   max-width: 34ch;
@@ -173,12 +170,11 @@ ol {
 }
 
 /* small shared bits */
+/* small label: plain text, no caps (Hero adds caps to its own) */
 .kicker {
   font-family: var(--f-sans);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
   color: var(--mute);
 }
 

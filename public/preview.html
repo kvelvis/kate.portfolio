@@ -173,7 +173,7 @@
       var params = new URLSearchParams(location.search);
       var lang = params.get("lang");
       try { lang = lang || localStorage.getItem("lang"); } catch (e) {}
-      if (!T[lang]) lang = "ko";
+      if (!T[lang] || lang === "ru") lang = "ko";
       document.documentElement.lang = lang;
       document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = T[lang][el.dataset.t]; });
 

@@ -604,9 +604,7 @@
   padding: clamp(var(--sp-24), 3vw, var(--sp-32)) clamp(var(--sp-24), 3.4vw, var(--sp-40));
   border: 1px solid #2a2a2d;
   border-radius: 24px;
-  background:
-    radial-gradient(80% 120% at 0% 50%, rgba(22, 33, 255, 0.14), transparent 70%),
-    #141416;
+  background: #141416;
 }
 .work-ai__title {
   font-family: var(--f-serif);
@@ -669,6 +667,7 @@
   justify-content: flex-end;
 }
 .work-list__row {
+  cursor: pointer; /* the whole row opens the details (Work.jsx) */
   transition: background-color 0.3s;
 }
 @media (hover: hover) {
@@ -771,24 +770,20 @@
   line-height: 1.3;
   vertical-align: middle;
   white-space: nowrap;
-  box-shadow: 0 6px 20px -6px var(--blue-glow);
 }
 /* heart variant: brand-identity projects */
 .work-flag--heart {
   background: #e0194f; /* white text 4.75:1 (the sphere frame keeps the brighter pink) */
-  box-shadow: 0 6px 20px -6px rgba(255, 59, 107, 0.55);
 }
 /* own-project variant: Dano yellow, dark text */
 .work-flag--own {
   background: #f2b731;
   color: #1e1b1c;
-  box-shadow: 0 6px 20px -6px rgba(242, 183, 49, 0.6);
 }
 /* sand variant: AI Lookbook, dark text */
 .work-flag--sand {
   background: #d9b48c;
   color: #1e1b1c;
-  box-shadow: 0 6px 20px -6px rgba(217, 180, 140, 0.6);
 }
 .work-flag--panel {
   align-self: flex-start;

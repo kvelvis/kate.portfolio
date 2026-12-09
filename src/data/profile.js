@@ -20,7 +20,7 @@ export const profile = {
   nickname: "케이트",
   year: YEAR,
   roles: ["Web Designer", "Web Publisher"],
-  route: ["Busan", "Seoul"],
+  route: ["Russia", "Busan", "Seoul"],
   intro: {
     ko: `안녕하세요. 한국에서 ${yearsInKorea}년째 살고 있는 웹디자이너이자 웹퍼블리셔 케이트입니다.`,
     en: `Hi, I’m Kate. I’m a web designer and web publisher, living in Korea for ${yearsInKorea} years.`,
@@ -40,42 +40,42 @@ export const profile = {
   ].filter((r) => r.href),
 };
 
-// level: 3 = daily use, 2 = working knowledge, 1 = familiar
-
+// Skills by group. `note`: where I used it (optional, keep it short).
 export const skillGroups = [
   {
     group: "Web",
     items: [
-      { name: { ko: "HTML5 · 웹표준", en: "HTML5 · Web standards", ru: "HTML5 · веб-стандарты" }, level: 3 },
-      { name: "CSS / SCSS", level: 3 },
-      { name: "JavaScript (ES6+)", level: 2 },
-      { name: "React", level: 2 },
-      { name: "GSAP · Lenis", level: 2 },
-      { name: "jQuery", level: 2 },
-      { name: "Git / GitHub", level: 2 },
+      { name: { ko: "HTML5 · 웹표준", en: "HTML5 · Web standards", ru: "HTML5 · веб-стандарты" } },
+      { name: "CSS / SCSS" },
+      { name: "JavaScript (ES6+)", note: { ko: "시야주 장바구니, 사이즈 추천", en: "Siyazu cart and size picker", ru: "корзина и подбор размера в Siyazu" } },
+      { name: "React", note: { ko: "지금 보시는 이 사이트", en: "this site", ru: "этот сайт" } },
+      { name: "Svelte", note: { ko: "얀소프트 대시보드", en: "dashboard at Yansoft", ru: "дашборд в Yansoft" } },
+      { name: "GSAP · Lenis", note: { ko: "묘한 커피 사이트 애니메이션", en: "animations on the Myohan Coffee site", ru: "анимации на сайте Myohan Coffee" } },
+      { name: "jQuery" },
+      { name: "Git / GitHub", note: { ko: "이 사이트는 GitHub Pages에 올려요", en: "this site lives on GitHub Pages", ru: "этот сайт живёт на GitHub Pages" } },
     ],
   },
   {
     group: "Publishing",
     items: [
-      { name: "Responsive (PC · Tablet · Mobile)", level: 3 },
-      { name: "Web accessibility (KWCAG · WCAG 2.1)", level: 2 },
-      { name: "Cross-browser", level: 2 },
+      { name: "Responsive (PC · Tablet · Mobile)" },
+      { name: "Web accessibility (KWCAG · WCAG 2.1)" },
+      { name: "Cross-browser" },
     ],
   },
   {
     group: "Design",
     items: [
-      { name: "Figma · Design systems", level: 3 },
-      { name: "Photoshop", level: 3 },
-      { name: "Illustrator", level: 3 },
+      { name: "Figma · Design systems" },
+      { name: "Photoshop", note: { ko: "1C-Rarus SNS 배너", en: "social banners for 1C-Rarus", ru: "баннеры для соцсетей 1С-Рарус" } },
+      { name: "Illustrator", note: { ko: "묘한 커피 로고와 브랜드북", en: "Myohan Coffee logo and brand book", ru: "логотип и брендбук Myohan Coffee" } },
     ],
   },
   {
     group: "AI workflow",
     items: [
-      { name: "AI-assisted coding", level: 2 },
-      { name: "AI image generation", level: 2 },
+      { name: "AI-assisted coding", note: { ko: "포트폴리오 프로젝트 리디자인", en: "redesigns of the projects here", ru: "редизайн проектов в портфолио" } },
+      { name: "AI image generation", note: { ko: "AI 룩북, 단어 (Weavy, Kling)", en: "AI Lookbook, Dano (Weavy, Kling)", ru: "ИИ-лукбук, Dano (Weavy, Kling)" } },
     ],
   },
 ];
@@ -112,7 +112,7 @@ export const experience = [
     tools: ["Svelte", "Figma", "HTML", "CSS"],
   },
   {
-    company: { ko: "1S-Rarus", en: "1S-Rarus", ru: "1С-Рарус" },
+    company: { ko: "1C-Rarus", en: "1C-Rarus", ru: "1С-Рарус" },
     role: { ko: "콘텐츠 디자이너", en: "Content designer", ru: "Контент-дизайнер" },
     period: { ko: "1년 9개월~", en: "1 year 9 months+", ru: "1 год 9 месяцев+" },
     dates: { ko: "2025.03–현재", en: "2025.03–present", ru: "2025.03–сейчас" },
@@ -194,9 +194,9 @@ export const timeline = [
     note: { ko: "회사 경영 악화로 프로젝트 중단, 이후 폐업", en: "Projects stopped as the company struggled; it later closed", ru: "Проекты остановили из-за трудностей компании, позже она закрылась" },
   },
   {
-    when: jobDates("1S-Rarus"),
+    when: jobDates("1C-Rarus"),
     kind: "free",
-    title: { ko: "프리랜서 · 1S-Rarus (러시아) 콘텐츠 디자인 · 숨고·크몽 번역 (한→러)", en: "Freelance · content design for 1S-Rarus (Russia) · KO→RU translation via Soomgo and Kmong", ru: "Фриланс · контент-дизайн для 1С-Рарус (Россия) · переводы KO→RU через Soomgo и Kmong" },
+    title: { ko: "프리랜서 · 1C-Rarus (러시아) 콘텐츠 디자인 · 숨고·크몽 번역 (한→러)", en: "Freelance · content design for 1C-Rarus (Russia) · KO→RU translation via Soomgo and Kmong", ru: "Фриланс · контент-дизайн для 1С-Рарус (Россия) · переводы KO→RU через Soomgo и Kmong" },
     note: { ko: "진행 중", en: "Ongoing", ru: "Сейчас" },
   },
   {

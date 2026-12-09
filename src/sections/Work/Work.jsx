@@ -46,15 +46,12 @@ const go = (item, what) => (item ? { "data-go": `${titleKo(item)} · ${what}` } 
 
 const metaOf = (item, t) => [t(item.category), item.year].filter(Boolean).join(", ");
 
-// "여덟 개의 프로젝트, 하나의 구" / "Eight projects, one sphere": the number follows data/work.js
-const EN_NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
-const KO_NUM = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "열한", "열두", "열세", "열네", "열다섯", "열여섯", "열일곱", "열여덟", "열아홉", "스무"];
-const RU_NUM = ["Ноль", "Один", "Два", "Три", "Четыре", "Пять", "Шесть", "Семь", "Восемь", "Девять", "Десять", "Одиннадцать", "Двенадцать", "Тринадцать", "Четырнадцать", "Пятнадцать", "Шестнадцать", "Семнадцать", "Восемнадцать", "Девятнадцать", "Двадцать"];
+// "프로젝트 6개" / "6 projects": the number follows data/work.js
 const ruProjects = (n) => (n % 10 === 1 && n % 100 !== 11 ? "проект" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "проекта" : "проектов");
 const countTitle = (n) => ({
-  ko: `${KO_NUM[n] || n} 개의 프로젝트,`,
-  en: `${EN_NUM[n] || n} project${n === 1 ? "" : "s"},`,
-  ru: `${RU_NUM[n] || n} ${ruProjects(n)},`,
+  ko: `프로젝트 ${n}개`,
+  en: `${n} project${n === 1 ? "" : "s"}`,
+  ru: `${n} ${ruProjects(n)}`,
 });
 
 /** Project sphere. Plays its intro the first time it scrolls into view. */
@@ -109,6 +106,9 @@ export default function Work() {
       const id = setTimeout(() => panelTitle.current?.focus({ preventScroll: true }), 450);
       return () => clearTimeout(id);
     }
+    // opened from the project list: go back to that row, so the next project is one click away
+    const row = lastTrigger.current?.closest?.(".work-list__row");
+    if (row) row.scrollIntoView({ block: "center", behavior: "instant" });
     lastTrigger.current?.focus({ preventScroll: true });
     lastTrigger.current = null;
   }, [zoomed]);
@@ -228,7 +228,7 @@ export default function Work() {
         flagTags: r.flagTags.current,
         setCaption: (item) => {
           r.captionTitle.current.textContent = tRef.current(item.title);
-          r.captionCat.current.textContent = (item.flag ? `${item.flagIcon || "★"} ${tRef.current(item.flag)} · ` : "") + metaOf(item, tRef.current);
+          r.captionCat.current.textContent = (item.flag ? `${tRef.current(item.flag)} · ` : "") + metaOf(item, tRef.current);
         },
       },
       onZoom: setZoomed,
@@ -268,10 +268,7 @@ export default function Work() {
     <>
     <section ref={root} id="work" className={`work${zoomed ? " is-zoomed" : ""}`} aria-labelledby="work-title">
       <div className="work__head container">
-        <p className="kicker">{t({ ko: "작업", en: "Selected work", ru: "Работы" })}</p>
-        <h2 id="work-title">
-          {t(countTitle(work.length))} <em>{t({ ko: "하나의 구", en: "one sphere", ru: "одна сфера" })}</em>
-        </h2>
+        <h2 id="work-title">{t(countTitle(work.length))}</h2>
       </div>
 
       <div ref={host} className="gl work__gl" />
@@ -303,10 +300,10 @@ export default function Work() {
 
       <div ref={r.cursor} className="cursor-label" aria-hidden="true" />
 
-      {/* "★ Full purchase flow" / "♥ Brand identity" tags that follow the flagged cards on the sphere (sphere.js) */}
+      {/* project tags that follow the flagged cards on the sphere (sphere.js) */}
       {flagged.map((f) => (
         <div key={f.id} ref={(el) => { r.flagTags.current[f.id] = el; }} className={`${flagCls(f)} work-flag--sphere`} aria-hidden="true">
-          {f.flagIcon || "★"} {t(f.flag)}
+          {t(f.flag)}
         </div>
       ))}
 
@@ -380,12 +377,12 @@ export default function Work() {
             </h3>
             {zoomed.flag && (
               <p className={`${flagCls(zoomed)} work-flag--panel`}>
-                <span aria-hidden="true">{zoomed.flagIcon || "★"}</span> {t(zoomed.flag)}
+                {t(zoomed.flag)}
               </p>
             )}
             {zoomed.desc && <p className="overview__desc">{t(zoomed.desc)}</p>}
             <div className="overview__body" tabIndex={cs?.story?.length ? 0 : undefined}>
-              {cs && (cs.period || cs.role || cs.tools?.length > 0 || cs.credits?.length > 0) && (
+              {cs && (cs.period || cs.role || cs.tools?.length > 0 || cs.credits?.length > 0 || cs.lighthouse) && (
                 <dl className="overview__facts">
                   {cs.period && (
                     <div>
@@ -403,6 +400,17 @@ export default function Work() {
                     <div>
                       <dt>{t({ ko: "도구", en: "Tools", ru: "Инструменты" })}</dt>
                       <dd>{cs.tools.map(t).join(" · ")}</dd>
+                    </div>
+                  )}
+                  {cs.lighthouse && (
+                    <div>
+                      <dt>{t({ ko: "검수", en: "Checks" })}</dt>
+                      <dd>
+                        {t({
+                          ko: `Lighthouse (PC) 성능 ${cs.lighthouse} · 접근성 100 · SEO 100 · HTML 오류 없음`,
+                          en: `Lighthouse (desktop): performance ${cs.lighthouse}, accessibility 100, SEO 100 · HTML with no errors`,
+                        })}
+                      </dd>
                     </div>
                   )}
                   {cs.credits?.map((c) => (
@@ -553,6 +561,12 @@ export default function Work() {
           <li
             key={item.id}
             className="work-list__row"
+            onClick={(e) => {
+              // a click anywhere on the row opens the details; its own links and buttons keep working
+              if (e.target.closest("a, button")) return;
+              hidePeek();
+              openFromList(i, { currentTarget: e.currentTarget.querySelector(".work-list__actions button") });
+            }}
             onPointerEnter={(e) => e.pointerType === "mouse" && showPeek(item, e)}
             onPointerMove={(e) => e.pointerType === "mouse" && movePeek(e)}
             onPointerLeave={hidePeek}
@@ -562,7 +576,7 @@ export default function Work() {
               {t(item.title)}
               {item.flag && (
                 <span className={flagCls(item)}>
-                  <span aria-hidden="true">{item.flagIcon || "★"}</span> {t(item.flag)}
+                  {t(item.flag)}
                 </span>
               )}
             </span>

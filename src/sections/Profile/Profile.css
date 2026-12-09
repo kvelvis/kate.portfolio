@@ -10,55 +10,25 @@
 .prof__group-name {
   margin-bottom: var(--sp-8);
   font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1.375rem;
   color: var(--ink);
 }
 .prof__group li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--sp-16);
+  display: grid;
+  gap: 2px;
   padding: var(--sp-8) 0;
   border-bottom: 1px solid var(--line);
   font-size: 1rem;
   color: var(--soft);
 }
-.prof__lvl {
-  display: inline-flex;
-  flex: none;
-  gap: var(--sp-4);
-}
-.prof__lvl i,
-.prof__legend i {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--line);
-}
-.prof__lvl i.on,
-.prof__legend i.on {
-  background: var(--blue-ink);
-}
-.prof__legend {
-  margin-top: var(--sp-20);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-16);
-  font-size: 0.875rem;
+/* where I used it */
+.prof__group li small {
+  font-size: 0.8125rem;
+  line-height: 1.4;
   color: var(--mute);
+  word-break: keep-all;
 }
-.prof__legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-4);
-}
-.prof__legend span i:last-of-type {
-  margin-right: var(--sp-4);
-}
-
 /* skills (4 groups) + certificates as their own column on the right */
 .prof__layout {
   display: grid;
@@ -70,7 +40,6 @@
   padding: var(--sp-20);
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(143, 149, 255, 0.07), transparent 70%);
 }
 .prof__certs ul {
   display: grid;
@@ -216,7 +185,6 @@
 .tl__item--next .tl__dot {
   border-color: var(--blue-ink);
   background: var(--blue-ink);
-  box-shadow: 0 0 0 5px rgba(143, 149, 255, 0.18);
 }
 .tl__when {
   font-family: var(--f-mono);
@@ -239,9 +207,9 @@
 /* "now": the point of the whole timeline, so it gets its own card */
 .tl__item--next {
   padding: var(--sp-16) var(--sp-20) var(--sp-20);
-  border: 1px solid rgba(72, 81, 253, 0.55);
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: linear-gradient(160deg, rgba(22, 33, 255, 0.22), rgba(143, 149, 255, 0.08));
+  background: #141416;
 }
 .tl__item--next .tl__dot,
 .tl__item--next::after {

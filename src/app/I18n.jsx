@@ -1,15 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
-// Content can be a plain string (same in every language) or { ko, en, ru }.
-// Use t(value) to pick the current language; a missing ru falls back to en, then ko.
+// Content can be a plain string (same in every language) or { ko, en }.
+// Use t(value) to pick the current language. The site is in Korean and English only;
+// old `ru` texts may still sit in the data files, they are never shown.
 
-const LANGS = ["ko", "en", "ru"];
+const LANGS = ["ko", "en"];
 const CHOICE_KEY = "lang-choice"; // set only when the visitor picks a language
-const RU_LIKE = ["ru", "be", "kk", "ky"]; // Russian-speaking browsers
 const TITLES = {
   ko: "케이트 Kate (Ekaterina Vlasova) — 웹퍼블리셔 · 웹디자이너 포트폴리오",
   en: "Kate (Ekaterina Vlasova) — Web Publisher · Web Designer Portfolio",
-  ru: "Катя (Екатерина Власова) — портфолио веб-дизайнера и верстальщика",
 };
 
 function initialLang() {
@@ -24,13 +23,12 @@ function initialLang() {
   return browserLang();
 }
 
-// First visit: follow the browser's language. Korean → ko, Russian → ru, anything else → en.
+// First visit: follow the browser's language. Korean → ko, anything else → en.
 function browserLang() {
   const list = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
   for (const tag of list) {
     const base = String(tag).toLowerCase().split("-")[0];
     if (base === "ko") return "ko";
-    if (RU_LIKE.includes(base)) return "ru";
     if (base === "en") return "en";
   }
   return "en";
@@ -38,7 +36,7 @@ function browserLang() {
 
 const translate = (lang) => (value) =>
   value && typeof value === "object" && !Array.isArray(value) && "ko" in value
-    ? value[lang] ?? (lang === "ru" ? value.en : undefined) ?? value.ko
+    ? value[lang] ?? value.ko
     : value;
 
 const LangContext = createContext({ lang: "ko", setLang: () => {}, t: translate("ko") });

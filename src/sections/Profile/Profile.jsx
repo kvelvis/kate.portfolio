@@ -4,8 +4,6 @@ import { useLang } from "../../app/I18n";
 import { useReveal } from "../../hooks/useInView";
 import "./Profile.css";
 
-const LEVEL = { ko: { 3: "매일", 2: "실무", 1: "기초" }, en: { 3: "daily", 2: "working", 1: "familiar" }, ru: { 3: "каждый день", 2: "в работе", 1: "базово" } };
-
 /** Skills by group, certificates beside them, timeline below. */
 export default function Profile() {
   const { t, lang } = useLang();
@@ -16,9 +14,8 @@ export default function Profile() {
     <section ref={root} id="profile" className="section prof" aria-labelledby="prof-title">
       <div className="container">
         <div className="section-head">
-          <p className="kicker rv">{t({ ko: "프로필", en: "Profile", ru: "Профиль" })}</p>
-          <h2 id="prof-title" className="rv" style={{ "--i": 1 }}>
-            {t({ ko: "스킬과 자격증으로 보는", en: "Kate’s skills", ru: "Мои навыки" })} <em>{t({ ko: "케이트", en: "& certificates", ru: "и квалификации" })}</em>
+          <h2 id="prof-title" className="rv">
+            {t({ ko: "스킬과 자격증", en: "Skills & certificates", ru: "Навыки и квалификации" })}
           </h2>
         </div>
 
@@ -31,12 +28,7 @@ export default function Profile() {
                   {g.items.map((it) => (
                     <li key={t(it.name)}>
                       <span>{t(it.name)}</span>
-                      <span className="prof__lvl" title={LEVEL[lang][it.level]}>
-                        {[1, 2, 3].map((d) => (
-                          <i key={d} className={d <= it.level ? "on" : ""} />
-                        ))}
-                        <em className="visually-hidden">{LEVEL[lang][it.level]}</em>
-                      </span>
+                      {it.note && <small>{t(it.note)}</small>}
                     </li>
                   ))}
                 </ul>
@@ -67,16 +59,6 @@ export default function Profile() {
             </ul>
           </aside>
         </div>
-        <p className="prof__legend" aria-hidden="true">
-          {[3, 2, 1].map((l) => (
-            <span key={l}>
-              {[1, 2, 3].map((d) => (
-                <i key={d} className={d <= l ? "on" : ""} />
-              ))}
-              {LEVEL[lang][l]}
-            </span>
-          ))}
-        </p>
 
         <div className="prof__path rv" aria-labelledby="prof-path">
           <h3 id="prof-path" className="prof__group-name">{t({ ko: "걸어온 길", en: "My path", ru: "Мой путь" })}</h3>

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { profile, experience, education, languages, licenses } from "../../data/profile";
+import { experience, education, languages, licenses } from "../../data/profile";
 import { useLang } from "../../app/I18n";
 import { useReveal } from "../../hooks/useInView";
 import "./About.css";
@@ -14,13 +14,9 @@ export default function About() {
     <section ref={root} id="about" className="section about" aria-labelledby="about-title">
       <div className="container">
         <div className="section-head">
-          <p className="kicker rv">{t({ ko: "소개", en: "About", ru: "Обо мне" })}</p>
-          <h2 id="about-title" className="rv" style={{ "--i": 1 }}>
+          <h2 id="about-title" className="rv">
             {t({ ko: "경력과 학력", en: "Experience & education", ru: "Опыт и образование" })}
           </h2>
-          <p className="rv" style={{ "--i": 2 }}>
-            {profile.route.join(" → ")}
-          </p>
         </div>
 
         <div className="about__exp">

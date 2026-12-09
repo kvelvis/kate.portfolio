@@ -16,8 +16,7 @@ export default function Contact() {
   return (
     <section ref={root} id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container">
-        <p className="kicker rv">{t({ ko: "연락", en: "Contact", ru: "Контакты" })}</p>
-        <h2 id="contact-title" className="contact__title rv" style={{ "--i": 1 }}>
+        <h2 id="contact-title" className="contact__title rv">
           {main ? (
             <a data-go={`контакт: ${main.label}`} href={main.href} target={main.external === false ? undefined : "_blank"} rel="noopener noreferrer">
               <em>{t({ ko: "편하게 연락 주세요", en: "Let’s talk", ru: "Напишите мне" })}</em>

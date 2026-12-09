@@ -153,7 +153,6 @@ export default function Hero() {
         <p>
           {mail ? (
             <a href={mail}>
-              <i className="hero__dot" aria-hidden="true" />
               {t(STATUS)}
             </a>
           ) : (

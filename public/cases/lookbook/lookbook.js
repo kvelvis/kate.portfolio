@@ -157,7 +157,7 @@
         ["단어 하나가 결과를 바꿉니다", "“허리밴드가 보이게”, “허리밴드를 덮게” 같은 문구가 의도와 다르게 해석되었고, 길이는 cm보다 신체 기준이 정확했습니다."],
         ["재사용 가능한 구조", "의상과 포즈만 바꾸면 같은 워크플로우로 다음 룩북을 바로 만들 수 있습니다."],
       ],
-      look: "Look", close: "닫기", prev: "이전", next: "다음",
+      look: "Look", open: "사진 크게 보기", close: "닫기", prev: "이전", next: "다음",
     },
     en: {
       back: "Portfolio",
@@ -221,7 +221,7 @@
         ["One word changes the result", "“Keep the waistband visible” and “covers the waistband” were read differently from what I meant; body landmarks beat centimetres."],
         ["A reusable structure", "Swap the clothes and poses, and the same workflow makes the next lookbook."],
       ],
-      look: "Look", close: "Close", prev: "Previous", next: "Next",
+      look: "Look", open: "Open photo", close: "Close", prev: "Previous", next: "Next",
     },
     ru: {
       back: "Портфолио",
@@ -293,7 +293,7 @@
   const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
   const fromUrl = new URLSearchParams(location.search).get("lang");
-  let lang = [fromUrl, read("lang"), (navigator.language || "").slice(0, 2), "en"].find((l) => l && T[l]);
+  let lang = [fromUrl, read("lang"), (navigator.language || "").slice(0, 2), "en"].find((l) => l && l !== "ru" && T[l]); // Korean and English only
   const $ = (id) => document.getElementById(id);
   const lb = $("lb");
 
@@ -319,6 +319,7 @@
     document.querySelectorAll("[data-t]").forEach((el) => { const v = T[l][el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
     document.querySelectorAll(".bar__lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
     render(l);
+    document.querySelectorAll(".shot[data-i]").forEach((b) => b.setAttribute("aria-label", T[l].open));
     lb.querySelector(".lb__close").ariaLabel = T[l].close;
     lb.querySelector(".lb__prev").ariaLabel = T[l].prev;
     lb.querySelector(".lb__next").ariaLabel = T[l].next;

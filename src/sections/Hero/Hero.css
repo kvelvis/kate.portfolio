@@ -45,8 +45,12 @@
 .hero__copy > * {
   pointer-events: auto;
 }
+/* the only caps label on the site */
 .hero__meta {
   margin-bottom: var(--sp-24);
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 .hero__hello {
   font-family: var(--f-serif);
@@ -166,13 +170,6 @@
 @media (hover: hover) { .hero__foot a:hover {
   opacity: 0.6;
 } }
-.hero__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
-}
 .hero__how {
   justify-self: end;
   width: 48%;

@@ -6,6 +6,7 @@ export const caseStudies = {
     titleEn: { ko: "실제 ZARA 의상으로 만든 AI 룩북", en: "An AI lookbook in real Zara clothes", ru: "ИИ-лукбук в настоящей одежде Zara" },
     period: { ko: "2026.12", en: "2026.12", ru: "2026.12" },
     tools: ["Figma Weave", "Nano Banana 2.1"],
+    lighthouse: 94, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     story: [
       {
         title: { ko: "목표", en: "Goal", ru: "Цель" },
@@ -52,6 +53,7 @@ export const caseStudies = {
     titleEn: { ko: "알림으로 배우는 한국어 단어 앱", en: "Learn Korean words from your notifications", ru: "Учите корейские слова по уведомлениям" },
     period: "2026.11",
     tools: ["Figma", "Weavy"],
+    lighthouse: 96, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     fontCss: ["https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800&display=swap"],
     story: [
       {
@@ -147,6 +149,7 @@ export const caseStudies = {
     titleEn: "Myohan Coffee",
     period: "2026.11",
     tools: ["Figma", "Illustrator", "Weavy", "Kling", "HTML · CSS · JS", "GSAP", "Lenis"],
+    lighthouse: 99, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     links: { brandbook: "/cases/cat cafe/renew/brand.html" },
     story: [
       {
@@ -233,6 +236,7 @@ export const caseStudies = {
     titleEn: "",
     period: "2026.11",
     tools: ["Figma", "Three.js", "Weavy", "Claude (AI)"],
+    lighthouse: 96, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     story: [
       {
         title: { ko: "출발점: 사이트와 광고의 온도 차이", en: "Starting point: the site and the ads felt different", ru: "Отправная точка: сайт и реклама ощущались по-разному" },
@@ -282,6 +286,7 @@ export const caseStudies = {
     titleEn: { ko: "웹사이트 리디자인", en: "Website redesign", ru: "Редизайн сайта" },
     period: "2026.11",
     tools: ["Figma", "HTML", "CSS", "JavaScript", "Bootstrap 5"],
+    lighthouse: 96, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     credits: [{ label: { ko: "원본 사이트", en: "Original site", ru: "Оригинальный сайт" }, value: "siyazu.co.kr", href: "https://m.siyazu.co.kr/" }],
     story: [
       {
@@ -520,6 +525,7 @@ export const caseStudies = {
     titleEn: { ko: "큐브성형외과 · 가상 브랜드 웹사이트", en: "Cube Plastic Surgery · fictional clinic website", ru: "Cube Plastic Surgery · сайт вымышленной клиники" },
     period: { ko: "2026.11", en: "2026.11" },
     tools: ["HTML", "CSS", "JavaScript", "Weavy"],
+    lighthouse: 100, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     credits: [{ label: { ko: "참고한 병원 사이트", en: "Reference clinic site", ru: "Сайт клиники-референса" }, value: "https://www.cubeps.com/", href: "https://www.cubeps.com/" }],
     story: [
       {
