@@ -26,7 +26,7 @@ const all = [
     gif: lookbookVideo,
     href: "",
     caseStudy: "lookbook",
-    flag: { ko: "카메라 없이 찍은 화보", en: "Shot without a camera", ru: "Съёмка без камеры" },
+    flag: { ko: "AI 이미지", en: "AI imagery", ru: "ИИ-изображения" },
     flagTone: "sand", // camel mark + frame: its own colour, not the blue of Siyazu
     desc: {
       ko: "실제 ZARA 의상으로 만든 비공식 AI 룩북. 스튜디오 화보와 스트라이프 화보, 모델도 AI로 생성했습니다.",
@@ -42,7 +42,7 @@ const all = [
     gif: danoVideo,
     href: "",
     caseStudy: "dano",
-    flag: { ko: "아이디어부터 디자인까지 직접", en: "My own idea, start to finish", ru: "Сама придумала и сделала" },
+    flag: { ko: "개인 프로젝트", en: "Personal project", ru: "Личный проект" },
     flagTone: "own", // Dano yellow mark + frame: idea, research and design are all mine
     desc: {
       ko: "알림으로 배우는 한국어 단어 앱 · 개인 프로젝트.",
@@ -60,7 +60,7 @@ const all = [
     href: "/cases/siyazu/index.html",
     caseStudy: "siyazu",
     // marked on the sphere caption, the project panel and the list
-    flag: { ko: "결제 단계까지 실제로 동작", en: "Works all the way to checkout", ru: "Работает до самой оплаты" },
+    flag: { ko: "결제까지 구현", en: "Checkout included", ru: "С оформлением заказа" },
   },
   {
     id: "feev",
@@ -81,7 +81,7 @@ const all = [
     gif: catGif,
     href: "/cases/cat cafe/renew/index.html",
     caseStudy: "gatto",
-    flag: { ko: "로고와 브랜드도 직접", en: "Logo and brand are mine too", ru: "Логотип и стиль тоже мои" },
+    flag: { ko: "로고 · 브랜딩", en: "Logo & branding", ru: "Логотип и брендинг" },
     flagTone: "heart", // pink-red mark + frame instead of the default blue
     desc: {
       ko: "고양이 입양 카페 브랜딩 & 웹사이트 컨셉.",
