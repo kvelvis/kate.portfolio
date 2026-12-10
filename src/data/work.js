@@ -99,8 +99,8 @@ const all = [
     href: "/cases/cubehospital/index.html",
     caseStudy: "cube",
     desc: {
-      ko: "가상의 성형외과 웹사이트. 첫 화면에서 바로 상담 예약까지 이어지도록 설계.",
-      en: "A website for a fictional plastic surgery clinic, built so visitors can book a consultation from the first screen.",
+      ko: "가상의 성형외과 웹사이트. 첫 화면에서 바로 상담 예약까지 이어지도록 설계. 디자인 시스템(토큰·컴포넌트)으로 치과 버전까지 확장.",
+      en: "A website for a fictional plastic surgery clinic, built so visitors can book a consultation from the first screen. A design system (tokens and components) extends it to a dental clinic.",
       ru: "Сайт вымышленной клиники пластической хирургии.",
     },
   },

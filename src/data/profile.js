@@ -19,12 +19,12 @@ export const profile = {
   lastName: "Vlasova",
   nickname: "케이트",
   year: YEAR,
-  roles: ["Web Designer", "Web Publisher"],
+  roles: ["UI/UX Designer", "Web Publisher"],
   route: ["Russia", "Busan", "Seoul"],
   intro: {
-    ko: `안녕하세요. 한국에서 ${yearsInKorea}년째 살고 있는 웹디자이너이자 웹퍼블리셔 케이트입니다.`,
-    en: `Hi, I’m Kate. I’m a web designer and web publisher, living in Korea for ${yearsInKorea} years.`,
-    ru: `Привет, я Катя. Я веб-дизайнер и верстальщик, живу в Корее уже ${yearsInKorea} лет.`,
+    ko: `안녕하세요. 한국에서 ${yearsInKorea}년째 살고 있는 UI/UX 디자이너이자 웹퍼블리셔 케이트입니다.`,
+    en: `Hi, I’m Kate. I’m a UI/UX designer and web publisher, living in Korea for ${yearsInKorea} years.`,
+    ru: `Привет, я Катя. Я UI/UX-дизайнер и верстальщик, живу в Корее уже ${yearsInKorea} лет.`,
   },
   contacts: [
     links.email && { label: "Email", value: links.email, href: `mailto:${links.email}`, external: false },

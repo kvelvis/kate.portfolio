@@ -48,9 +48,9 @@ export default function Contact() {
           </ul>
           <p className="contact__note rv" style={{ "--i": 3 }}>
             {t({
-              ko: "웹디자인, 퍼블리싱 포지션을 찾고 있습니다.",
-              en: "I’m looking for web design and publishing roles.",
-              ru: "Рассматриваю вакансии веб-дизайнера и верстальщика.",
+              ko: "UI/UX 디자인, 퍼블리싱 포지션을 찾고 있습니다.",
+              en: "I’m looking for UI/UX design and web publishing roles.",
+              ru: "Рассматриваю вакансии UI/UX-дизайнера и верстальщика.",
             })}
           </p>
         </div>

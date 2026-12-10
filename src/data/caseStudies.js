@@ -524,7 +524,7 @@ export const caseStudies = {
     title: "Cube Clinic",
     titleEn: { ko: "큐브성형외과 · 가상 브랜드 웹사이트", en: "Cube Plastic Surgery · fictional clinic website", ru: "Cube Plastic Surgery · сайт вымышленной клиники" },
     period: { ko: "2026.11", en: "2026.11" },
-    tools: ["HTML", "CSS", "JavaScript", "Weavy"],
+    tools: ["HTML", "CSS", "JavaScript", "Weavy", "Figma"],
     lighthouse: 100, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     credits: [{ label: { ko: "참고한 병원 사이트", en: "Reference clinic site", ru: "Сайт клиники-референса" }, value: "https://www.cubeps.com/", href: "https://www.cubeps.com/" }],
     story: [
@@ -544,6 +544,17 @@ export const caseStudies = {
           ru: "Удобный и красивый сайт, где посетитель сразу понимает, что можно сделать. Записаться на консультацию или позвонить — всегда в один шаг.",
         },
       },
+      {
+        title: { ko: "디자인 시스템", en: "Design system", ru: "Дизайн-система" },
+        text: {
+          ko: "완성된 사이트를 Figma로 옮겨 토큰·컴포넌트로 정리했습니다. 색·글꼴·모서리를 Brand 모드로 묶어, 같은 구조와 컴포넌트에 모드만 바꿔 가상의 치과(온유치과) 사이트도 만들었습니다.",
+          en: "I moved the finished site into Figma and organised it as tokens and components. Colour, type and corner radius live in a Brand mode, so the same structure and components also make a fictional dental clinic (ONYU) by switching the mode.",
+          ru: "Готовый сайт я перенесла в Figma и разложила на токены и компоненты. Цвета, шрифты и радиусы собраны в режим Brand: на тех же компонентах, просто сменив режим, получился сайт вымышленной стоматологии (ONYU).",
+        },
+      },
     ],
+    links: {
+      figma: "https://www.figma.com/design/IjAFYLyug2kmbARN4lkj9C/CUBE-%EC%84%B1%ED%98%95%EC%99%B8%EA%B3%BC---%EC%98%A8%EC%9C%A0%EC%B9%98%EA%B3%BC?node-id=1-2572&t=f3RU4OdXW18FoLDY-1",
+    },
   },
 };

@@ -78,15 +78,6 @@ export default function Work() {
     flagTags: useRef({}), // id → sphere tag element
   };
   const [zoomed, setZoomed] = useState(null);
-  // Figma files open only for signed-in users: a dialog says so before leaving
-  const figmaDlg = useRef(null);
-  const [figmaFor, setFigmaFor] = useState(null); // { url, casePage }
-  const openFigma = (e, links) => {
-    e.preventDefault();
-    setFigmaFor({ url: links.figma, casePage: links.casePage });
-    figmaDlg.current?.showModal();
-  };
-  const closeFigma = () => figmaDlg.current?.close();
   const xHint = useRef(null);
   const panelTitle = useRef(null);
   const lastTrigger = useRef(null);
@@ -330,7 +321,7 @@ export default function Work() {
           </a>
         )}
         {cs?.links?.casePage && cs?.links?.figma && (
-          <a {...go(zoomed, "Figma · окно входа")} className="work__go work__go--ghost" href={cs.links.figma} target="_blank" rel="noopener noreferrer" onClick={(e) => openFigma(e, cs.links)}>
+          <a {...go(zoomed, "Figma")} className="work__go work__go--ghost" href={cs.links.figma} target="_blank" rel="noopener noreferrer">
             Figma <span aria-hidden="true">↗</span>
           </a>
         )}
@@ -507,7 +498,7 @@ export default function Work() {
                 </a>
               )}
               {cs?.links?.figma && (
-                <a {...go(zoomed, "Figma · окно входа")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={cs.links.figma} target="_blank" rel="noopener noreferrer" onClick={(e) => openFigma(e, cs.links)}>
+                <a {...go(zoomed, "Figma")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={cs.links.figma} target="_blank" rel="noopener noreferrer">
                   {t({ ko: "Figma 파일", en: "Figma file", ru: "Файл Figma" })} ↗
                 </a>
               )}
@@ -612,7 +603,7 @@ export default function Work() {
                 </a>
               )}
               {!item.href && !caseStudies[item.caseStudy]?.links?.prototype && caseStudies[item.caseStudy]?.links?.figma && (
-                <a {...go(item, "Figma · окно входа")} className="pill-btn" href={caseStudies[item.caseStudy].links.figma} target="_blank" rel="noopener noreferrer" onClick={(e) => openFigma(e, caseStudies[item.caseStudy].links)}>
+                <a {...go(item, "Figma")} className="pill-btn" href={caseStudies[item.caseStudy].links.figma} target="_blank" rel="noopener noreferrer">
                   Figma <span aria-hidden="true">↗</span>
                 </a>
               )}
@@ -621,39 +612,6 @@ export default function Work() {
         ))}
       </ol>
       {/* the hovered project's GIF follows the cursor (mouse only) */}
-      {/* Figma needs a signed-in account: say so before sending people there */}
-      <dialog ref={figmaDlg} className="figma-dlg" aria-labelledby="figma-dlg-title" onClick={(e) => e.target === e.currentTarget && closeFigma()}>
-        <div className="figma-dlg__in">
-          <p className="figma-dlg__icon" aria-hidden="true">🔒</p>
-          <h3 id="figma-dlg-title">{t({ ko: "Figma 로그인이 필요해요", en: "You’ll need to sign in to Figma", ru: "Нужно войти в Figma" })}</h3>
-          <p>
-            {t({
-              ko: "Figma 파일은 로그인한 사용자만 볼 수 있어요. Google 계정으로 바로 로그인할 수 있습니다.",
-              en: "The Figma file opens only for signed-in users. You can sign in with your Google account in one click.",
-              ru: "Файл Figma открывается только после входа в аккаунт. Войти можно через Google в один клик.",
-            })}
-          </p>
-          {figmaFor?.casePage && (
-            <p className="figma-dlg__alt">
-              {t({ ko: "로그인 없이 보려면 ", en: "To look without signing in, open the ", ru: "Без входа можно открыть " })}
-              <a href={`${import.meta.env.BASE_URL}${figmaFor.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer" data-go="Figma-окно · кейс" onClick={closeFigma}>
-                {t({ ko: "케이스 스터디 페이지", en: "case study page", ru: "страницу кейса" })} ↗
-              </a>
-              {t({ ko: "를 열어 보세요.", en: ".", ru: "." })}
-            </p>
-          )}
-          <div className="figma-dlg__actions">
-            <button type="button" className="pill-btn" onClick={closeFigma}>
-              {t({ ko: "취소", en: "Cancel", ru: "Отмена" })}
-            </button>
-{figmaFor?.url && (
-            <a className="pill-btn pill-btn--light" href={figmaFor.url} target="_blank" rel="noopener noreferrer" data-go="Figma-окно · открыть Figma" onClick={closeFigma}>
-              {t({ ko: "로그인하고 Figma 열기", en: "Sign in & open Figma", ru: "Войти и открыть Figma" })} <span aria-hidden="true">↗</span>
-            </a>
-            )}
-          </div>
-        </div>
-      </dialog>
 
       <div ref={peek} className="work-peek" aria-hidden="true">
         <img ref={peekImg} alt="" decoding="async" />

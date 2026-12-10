@@ -133,7 +133,7 @@ export default function Hero() {
     <section ref={root} id="top" className="hero" aria-labelledby="hero-title">
       <div className="hero__copy container" key={lang}>
         <p className="hero__meta kicker">
-          {profile.firstName} {profile.lastName} · {t({ ko: "웹디자이너 · 웹퍼블리셔", en: "Web Designer & Web Publisher", ru: "Веб-дизайнер и верстальщик" })}
+          {profile.firstName} {profile.lastName} · {t({ ko: "UI/UX 디자이너 · 웹퍼블리셔", en: "UI/UX Designer & Web Publisher", ru: "UI/UX-дизайнер и верстальщик" })}
         </p>
         <h1 id="hero-title" className="hero__hello">
           {words(hello)}
