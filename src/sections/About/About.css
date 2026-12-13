@@ -77,17 +77,26 @@
   word-break: keep-all;
 }
 .about__link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
   width: max-content;
-  margin-top: var(--sp-8);
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--line);
+  height: 36px;
+  margin-top: var(--sp-12);
+  padding: 0 var(--sp-16);
+  border-radius: 5px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.3s var(--ease);
 }
-.about__link:hover,
+@media (hover: hover) { .about__link:hover {
+  background: var(--blue-ink);
+} }
 .about__link:focus-visible {
-  text-decoration-color: currentColor;
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 3px;
 }
 .about__tools {
   display: flex;
