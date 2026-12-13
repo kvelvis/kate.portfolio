@@ -7,8 +7,8 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 const LANGS = ["ko", "en"];
 const CHOICE_KEY = "lang-choice"; // set only when the visitor picks a language
 const TITLES = {
-  ko: "케이트 Kate (Ekaterina Vlasova) — UI/UX 디자이너 · 웹퍼블리셔 포트폴리오",
-  en: "Kate (Ekaterina Vlasova) — UI/UX Designer · Web Publisher Portfolio",
+  ko: "케이트 Kate (Ekaterina Vlasova) — 웹디자이너 · 웹퍼블리셔 포트폴리오",
+  en: "Kate (Ekaterina Vlasova) — Web Designer · Web Publisher Portfolio",
 };
 
 function initialLang() {

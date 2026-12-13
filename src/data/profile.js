@@ -19,12 +19,12 @@ export const profile = {
   lastName: "Vlasova",
   nickname: "케이트",
   year: YEAR,
-  roles: ["UI/UX Designer", "Web Publisher"],
+  roles: ["Web Designer", "Web Publisher"],
   route: ["Russia", "Busan", "Seoul"],
   intro: {
-    ko: `안녕하세요. 한국에서 ${yearsInKorea}년째 살고 있는 UI/UX 디자이너이자 웹퍼블리셔 케이트입니다.`,
-    en: `Hi, I’m Kate. I’m a UI/UX designer and web publisher, living in Korea for ${yearsInKorea} years.`,
-    ru: `Привет, я Катя. Я UI/UX-дизайнер и верстальщик, живу в Корее уже ${yearsInKorea} лет.`,
+    ko: `안녕하세요. 한국에서 ${yearsInKorea}년째 살고 있는 웹디자이너이자 웹퍼블리셔 케이트입니다.`,
+    en: `Hi, I’m Kate. I’m a web designer and web publisher, living in Korea for ${yearsInKorea} years.`,
+    ru: `Привет, я Катя. Я веб-дизайнер и верстальщик, живу в Корее уже ${yearsInKorea} лет.`,
   },
   contacts: [
     links.email && { label: "Email", value: links.email, href: `mailto:${links.email}`, external: false },
@@ -124,6 +124,10 @@ export const experience = [
       ru: "Как контент-дизайнер делаю обучающие и промо-материалы для сотрудников и баннеры для соцсетей по брендбуку.",
     },
     tools: ["Figma", "Photoshop", "Illustrator"],
+    link: {
+      href: "https://www.figma.com/design/uZMlFa49MTMyrx9ZORTYXf/%D1%80%D0%B0%D1%80%D1%83%D1%81-%D0%BF%D0%BE%D1%80%D1%84%D0%BE%D0%BB%D0%B8%D0%BE?node-id=0-1&t=8fyKHx0ygyJV6vvi-1",
+      label: { ko: "작업 모음 · Figma", en: "Work samples · Figma", ru: "Подборка работ · Figma" },
+    },
   },
   {
     company: { ko: "숨고 · 크몽", en: "Soomgo · Kmong", ru: "Soomgo · Kmong" },

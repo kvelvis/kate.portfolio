@@ -76,6 +76,19 @@
   color: var(--soft);
   word-break: keep-all;
 }
+.about__link {
+  display: block;
+  width: max-content;
+  margin-top: var(--sp-8);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+}
+.about__link:hover,
+.about__link:focus-visible {
+  text-decoration-color: currentColor;
+}
 .about__tools {
   display: flex;
   flex-wrap: wrap;

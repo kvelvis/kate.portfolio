@@ -41,7 +41,14 @@ export default function About() {
                     </span>
                   )}
                 </p>
-                <p className="about__duty">{t(x.duty)}</p>
+                <p className="about__duty">
+                  {t(x.duty)}
+                  {x.link && (
+                    <a className="about__link" href={x.link.href} target="_blank" rel="noopener noreferrer">
+                      {t(x.link.label)} ↗
+                    </a>
+                  )}
+                </p>
                 {x.tools.length > 0 && (
                   <ul className="about__tools">
                     {x.tools.map((tool) => (
