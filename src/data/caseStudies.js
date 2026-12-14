@@ -1,6 +1,43 @@
 // Project panel content, keyed by work.js → caseStudy. Text: a string or { ko, en }.
 
 export const caseStudies = {
+  axisy: {
+    title: "AXIS-Y Campaign",
+    titleEn: { ko: "AXIS-Y TXA 3% 세럼 콘셉트 캠페인 「Drop of Sun」", en: "“Drop of Sun”: a concept campaign for the AXIS-Y TXA 3% serum", ru: "«Капля солнца»: концепт-кампания сыворотки AXIS-Y TXA 3%" },
+    period: "2026.12",
+    role: { ko: "1인 작업", en: "Solo project", ru: "Всё сама" },
+    tools: ["Figma", { ko: "AI 이미지 생성", en: "AI image generation", ru: "Генерация изображений ИИ" }, { ko: "3D 렌더", en: "3D render", ru: "3D-рендер" }],
+    story: [
+      {
+        title: { ko: "맡은 일", en: "What I did", ru: "Что я делала" },
+        items: [
+          { term: { ko: "기획", en: "Planning", ru: "Идея" }, text: { ko: "캠페인 콘셉트, 핵심 메시지와 슬로건", en: "Campaign concept, key message and slogans", ru: "Концепция кампании, ключевое сообщение и слоганы" } },
+          { term: { ko: "아트 디렉션", en: "Art direction", ru: "Арт-дирекшн" }, text: { ko: "AI 비주얼 생성·보정, 비주얼 톤 설정", en: "Generating and retouching AI visuals, setting the visual tone", ru: "Генерация и ретушь ИИ-визуалов, визуальный тон" } },
+          { term: { ko: "디자인", en: "Design", ru: "Дизайн" }, text: { ko: "상세페이지·랜딩, 마켓플레이스 카드, SNS 영상·스토리 키트, 오프라인 포토존(3D 렌더), 인쇄물", en: "Product and landing pages, marketplace cards, social video and story kit, an in-store photo zone (3D render), print", ru: "Лендинг и страница товара, карточки маркетплейсов, видео и сторис-кит для соцсетей, фотозона в магазине (3D-рендер), полиграфия" } },
+        ],
+      },
+      {
+        title: { ko: "콘셉트", en: "Concept", ru: "Концепция" },
+        text: {
+          ko: "한 방울의 세럼이 작은 태양이 된다. 아직 많이 알려지지 않은 제품을 골라, 러시아 시장(Ozon·Wildberries, VK·Yandex 광고)의 규칙에 맞춰 처음부터 이미지를 만들었습니다.",
+          en: "A drop of serum becomes a small sun. I picked a product that is not well known yet and built its image from scratch, following the rules of the Russian market (Ozon and Wildberries, VK and Yandex ads).",
+          ru: "Капля сыворотки становится маленьким солнцем. Я выбрала ещё малоизвестный продукт и построила его образ с нуля по правилам российского рынка (Ozon и Wildberries, реклама VK и Яндекса).",
+        },
+      },
+      {
+        title: { ko: "안내", en: "Note", ru: "Примечание" },
+        text: {
+          ko: "AXIS-Y와 무관한 포트폴리오용 비공식 콘셉트입니다. 비주얼은 AI로 생성하고 Figma에서 보정했으며, 카드 예시의 공식 제품 이미지는 블러 처리했습니다.",
+          en: "An unofficial portfolio concept, not affiliated with AXIS-Y. The visuals are AI-generated and retouched in Figma; official product images in the card examples are blurred.",
+          ru: "Неофициальный концепт для портфолио, не связан с AXIS-Y. Визуалы сгенерированы ИИ и доработаны в Figma; официальные фото продукта в примерах карточек размыты.",
+        },
+      },
+    ],
+    links: {
+      casePage: "/cases/axis-y/AXIS-Y_Drop-of-Sun_Vlasova.pdf",
+      casePageLabel: { ko: "PDF 포트폴리오 보기", en: "View PDF", ru: "Смотреть PDF" },
+    },
+  },
   lookbook: {
     title: "AI Lookbook",
     titleEn: { ko: "실제 ZARA 의상으로 만든 AI 룩북", en: "An AI lookbook in real Zara clothes", ru: "ИИ-лукбук в настоящей одежде Zara" },

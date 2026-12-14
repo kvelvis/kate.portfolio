@@ -785,6 +785,11 @@
   background: #d9b48c;
   color: #1e1b1c;
 }
+/* green variant: AXIS-Y 360° campaign, dark text */
+.work-flag--green {
+  background: #34c26e;
+  color: #1e1b1c;
+}
 .work-flag--panel {
   align-self: flex-start;
   width: max-content;

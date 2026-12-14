@@ -18,6 +18,22 @@ const pub = (path) => import.meta.env.BASE_URL + path;
 // `hidden: true` keeps a project in the file but off the site
 const all = [
   {
+    id: "axisy",
+    title: { ko: "AXIS-Y 캠페인", en: "AXIS-Y Campaign", ru: "Кампания AXIS-Y" },
+    category: { ko: "캠페인 · 뷰티", en: "Campaign · Beauty", ru: "Кампания · бьюти" },
+    year: "2026",
+    image: pub("cases/axis-y/cover-1376.jpg"),
+    href: "",
+    caseStudy: "axisy",
+    flag: { ko: "360° 캠페인", en: "360° campaign", ru: "360°-кампания" },
+    flagTone: "green", // green mark + frame, its own colour
+    desc: {
+      ko: "AXIS-Y TXA 3% 세럼의 러시아 시장용 비공식 콘셉트 캠페인 「Drop of Sun」. 기획부터 온라인·오프라인 디자인까지 1인 작업.",
+      en: "“Drop of Sun”, an unofficial concept campaign for the AXIS-Y TXA 3% serum in the Russian market. Concept to online and offline design, done solo.",
+      ru: "«Капля солнца» — неофициальная концепт-кампания сыворотки AXIS-Y TXA 3% для российского рынка. От идеи до онлайн- и офлайн-дизайна, в одиночку.",
+    },
+  },
+  {
     id: "lookbook",
     title: { ko: "AI 룩북", en: "AI Lookbook", ru: "ИИ-лукбук" },
     category: { ko: "AI 비주얼 · 패션", en: "AI visuals · Fashion", ru: "ИИ-визуал · мода" },

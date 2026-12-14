@@ -76,7 +76,7 @@ export class SphereGallery {
       if (item.flag) {
         frame = new THREE.Mesh(
           new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({ color: raw({ heart: 0xff3b6b, own: 0xf2b731, sand: 0xd9b48c }[item.flagTone] ?? 0x1621ff), transparent: true, side: THREE.DoubleSide, depthWrite: false }),
+          new THREE.MeshBasicMaterial({ color: raw({ heart: 0xff3b6b, own: 0xf2b731, sand: 0xd9b48c, green: 0x34c26e }[item.flagTone] ?? 0x1621ff), transparent: true, side: THREE.DoubleSide, depthWrite: false }),
         );
         frame.position.z = -0.002;
         frame.renderOrder = 0;
@@ -110,6 +110,8 @@ export class SphereGallery {
         fromO: 0,
       };
     });
+    // the first project in work.js starts facing the viewer
+    if (this.planes.length) this.q.setFromUnitVectors(this.planes[0].base.clone().normalize(), new THREE.Vector3(0, 0, 1));
     this.meshes = this.planes.map((p) => p.mesh);
 
     this.ray = new THREE.Raycaster();
