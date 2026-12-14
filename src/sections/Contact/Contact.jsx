@@ -4,6 +4,7 @@ import { useLang } from "../../app/I18n";
 import { useReveal } from "../../hooks/useInView";
 import BehanceIcon from "../../components/BehanceIcon";
 import GitHubIcon from "../../components/GitHubIcon";
+import { HireButton } from "./HireDialog";
 import "./Contact.css";
 
 /** Contact + footer. Every contact comes from data/profile.js — empty ones stay hidden. */
@@ -11,20 +12,12 @@ export default function Contact() {
   const { t, lang } = useLang();
   const root = useRef(null);
   useReveal(root, [lang]);
-  const main = profile.contacts[0];
 
   return (
     <section ref={root} id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container">
         <h2 id="contact-title" className="contact__title rv">
-          {main ? (
-            <a data-go={`контакт: ${main.label}`} href={main.href} target={main.external === false ? undefined : "_blank"} rel="noopener noreferrer">
-              <em>{t({ ko: "편하게 연락 주세요", en: "Let’s talk", ru: "Напишите мне" })}</em>
-              <span aria-hidden="true">↗</span>
-            </a>
-          ) : (
-            <em>{t({ ko: "편하게 연락 주세요", en: "Let’s talk", ru: "Напишите мне" })}</em>
-          )}
+          <em>{t({ ko: "편하게 연락 주세요", en: "Let’s talk", ru: "Напишите мне" })}</em>
         </h2>
 
         <div className="contact__row">
@@ -46,13 +39,16 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-          <p className="contact__note rv" style={{ "--i": 3 }}>
-            {t({
-              ko: "웹디자인, 퍼블리싱 포지션을 찾고 있습니다.",
-              en: "I’m looking for web design and web publishing roles.",
-              ru: "Рассматриваю вакансии веб-дизайнера и верстальщика.",
-            })}
-          </p>
+          <div className="contact__side rv" style={{ "--i": 3 }}>
+            <p className="contact__note">
+              {t({
+                ko: "웹디자인, 퍼블리싱 포지션을 찾고 있습니다.",
+                en: "I’m looking for web design and web publishing roles.",
+                ru: "Рассматриваю вакансии веб-дизайнера и верстальщика.",
+              })}
+            </p>
+            <HireButton />
+          </div>
         </div>
       </div>
 

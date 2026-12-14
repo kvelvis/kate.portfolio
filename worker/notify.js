@@ -10,7 +10,8 @@
     • once a day at 20:00 KST → a summary: how many, how long and how far on average, from where;
     • on a case page (public/track.js) → one message per project that keeps updating:
       pages seen, time, how far they scrolled, sections reached, what they clicked;
-    • ❤️ like → right away.
+    • ❤️ like → right away;
+    • the "채용 문의" form → right away, with sound: company, how to reach them, their message.
   An open portfolio tab sends a "ping" every 30 s (max 10 min) that updates the message: in-app
   browsers often close without a "closed" event, so the time is kept from these.
 
@@ -82,6 +83,7 @@ const source = (host, ua) => {
 
 const recent = new Map(); // visitor+kind → time
 let hour = { key: "", count: 0 };
+let hireHour = { key: "", count: 0 }; // the "채용 문의" form: at most 10 an hour
 
 const cors = (origin) => ({
   "Access-Control-Allow-Origin": ORIGINS.includes(origin) ? origin : ORIGINS[0],
@@ -293,9 +295,15 @@ export default {
     recent.set(who, now);
     if (recent.size > 500) for (const [k, t] of recent) if (now - t > 20000) recent.delete(k);
 
+    // the hiring form has its own hourly cap, so spam there never silences visit messages
     const hourKey = new Date(now).toISOString().slice(0, 13);
-    if (hour.key !== hourKey) hour = { key: hourKey, count: 0 };
-    if (++hour.count > 60) return done(429);
+    if (type === "hire") {
+      if (hireHour.key !== hourKey) hireHour = { key: hourKey, count: 0 };
+      if (++hireHour.count > 10) return done(429);
+    } else {
+      if (hour.key !== hourKey) hour = { key: hourKey, count: 0 };
+      if (++hour.count > 60) return done(429);
+    }
 
     // ---- who is it ----
     const r = clean(input.r, 30);
@@ -306,6 +314,29 @@ export default {
     const vid = /^[a-z0-9]{6,24}$/.test(input.vid || "") ? input.vid : "";
     const kv = env.STATS && vid;
     const key = `v:${vid}`;
+
+    // ---- "채용 문의" form: a loud message with the company, how to reach them and their note ----
+    // 200 only when Telegram took it, so the form can tell the visitor it was sent
+    if (type === "hire") {
+      if (clean(input.hp)) return done(204); // the hidden field: only bots fill it
+      const text = (v, max) =>
+        (typeof v === "string" ? v : "")
+          .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim()
+          .slice(0, max);
+      const company = text(input.company, 80);
+      const contact = text(input.contact, 120);
+      const message = text(input.message, 1500);
+      if (!company || !contact) return done(400);
+      const rec = kv ? await load(env, key) : null;
+      const msg = `💼 Запрос по работе (채용 문의)${tagShort}\n\nКомпания: ${company}\nКак связаться: ${contact}${message ? `\n\n${message}` : ""}${where ? `\n\n${where}` : ""}`;
+      const res = await tg(env, "sendMessage", {
+        text: msg,
+        ...(rec?.m ? { reply_to_message_id: rec.m, allow_sending_without_reply: true } : {}),
+      });
+      return done(res?.ok ? 200 : 502);
+    }
 
     // ---- a case page: one message per project, edited as the visitor moves on ----
     if (type === "case") {

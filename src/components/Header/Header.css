@@ -80,6 +80,32 @@
   color: var(--ink);
 }
 
+/* "채용 문의": quiet outline button, the blue one lives in Contact */
+.hdr__hire {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--sp-12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background: var(--bg); /* the badge lanyard passes behind it on phones */
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+@media (hover: hover) { .hdr__hire:hover {
+  border-color: var(--ink);
+  background: var(--pill);
+} }
+.hdr__hire:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 2px;
+}
+
 /* phones: one compact language button with a small menu */
 .hdr__lang-mini {
   position: relative;
@@ -160,6 +186,14 @@
   .hdr__lang-mini {
     display: block;
   }
+  .hdr__right {
+    gap: var(--sp-8);
+  }
+  .hdr__hire {
+    min-height: 36px;
+    padding: 0 var(--sp-8);
+    font-size: 0.75rem;
+  }
   .hdr__nav a {
     white-space: nowrap;
   }
@@ -180,9 +214,11 @@
     gap: var(--sp-12);
   }
 }
-/* phones: three links fit next to the wordmark and the language button; Profile is one scroll away */
+/* phones: two links fit next to the wordmark, 채용 문의 and the language button;
+   Profile and Contact are a scroll away (채용 문의 covers getting in touch) */
 @media (max-width: 430px) {
-  .hdr__nav a:nth-child(2) {
+  .hdr__nav a:nth-child(2),
+  .hdr__nav a:nth-child(4) {
     display: none;
   }
 }

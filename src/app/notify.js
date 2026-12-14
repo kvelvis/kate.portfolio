@@ -244,3 +244,20 @@ export function notifyLike() {
   if (off()) return;
   send({ type: "like" });
 }
+
+/**
+  The "채용 문의" form. Unlike the rest it ignores ?me=1 (so it can be tested) and waits for the
+  worker's answer: true only when the message reached Telegram.
+*/
+export async function sendHire({ company, contact, message, hp }) {
+  if (!ENDPOINT) return false;
+  try {
+    const r = await fetch(ENDPOINT, {
+      method: "POST",
+      body: JSON.stringify({ type: "hire", company, contact, message, hp, vid, r: ref }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}

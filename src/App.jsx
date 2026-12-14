@@ -7,6 +7,7 @@ import Profile from "./sections/Profile/Profile";
 import Work from "./sections/Work/Work";
 import About from "./sections/About/About";
 import Contact from "./sections/Contact/Contact";
+import HireDialog from "./sections/Contact/HireDialog";
 import { notifyVisit } from "./app/notify";
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
         <About />
         <Contact />
       </main>
+      <HireDialog />
     </>
   );
 }

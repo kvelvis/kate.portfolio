@@ -11,28 +11,9 @@
   line-height: 1;
   letter-spacing: -0.025em;
 }
-.contact__title a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.15em;
-}
 .contact__title em {
   font-style: italic;
-  background: linear-gradient(var(--blue-ink), var(--blue-ink)) 0 92% / 0 2px no-repeat;
-  transition: background-size 0.8s var(--ease);
 }
-@media (hover: hover) { .contact__title a:hover em {
-  background-size: 100% 2px;
-} }
-.contact__title a span {
-  font-family: var(--f-sans);
-  font-size: 0.4em;
-  color: var(--blue-ink);
-  transition: transform 0.6s var(--ease);
-}
-@media (hover: hover) { .contact__title a:hover span {
-  transform: translate(6px, -6px);
-} }
 
 .contact__row {
   display: grid;
@@ -59,9 +40,11 @@
 @media (hover: hover) { .contact__list a:hover {
   color: var(--blue-ink);
 } }
-.contact__note {
-  max-width: 40ch;
+.contact__side {
   justify-self: end;
+  max-width: 40ch;
+}
+.contact__note {
   font-family: var(--f-serif);
   font-size: 1.1875rem;
   line-height: 1.4;
@@ -93,11 +76,169 @@
   .contact__row {
     grid-template-columns: 1fr;
   }
-  .contact__note {
+  .contact__side {
     justify-self: start;
   }
   .foot__mid {
     order: 3;
     width: 100%;
   }
+}
+
+/* "채용 문의" button and form */
+.hire__open,
+.hire__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 var(--sp-24);
+  border: 0;
+  border-radius: 5px;
+  background: var(--blue);
+  color: #fff;
+  font: 500 0.9375rem var(--f-sans);
+  cursor: pointer;
+  transition: background 0.3s var(--ease);
+}
+.hire__open {
+  margin-top: var(--sp-20);
+}
+@media (hover: hover) {
+  .hire__open:hover,
+  .hire__send:hover:not(:disabled) {
+    background: var(--blue-ink);
+  }
+}
+.hire__open:focus-visible,
+.hire__send:focus-visible,
+.hire__x:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 3px;
+}
+.hire__send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.hire {
+  width: min(480px, calc(100% - 2 * var(--sp-16)));
+  max-height: calc(100dvh - 2 * var(--sp-16));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.hire::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+.hire[open] {
+  animation: hire-in 0.28s var(--ease);
+}
+@keyframes hire-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hire[open] {
+    animation: none;
+  }
+}
+.hire__in {
+  position: relative;
+  padding: var(--sp-32) var(--sp-24) var(--sp-24);
+}
+.hire__x {
+  position: absolute;
+  top: var(--sp-8);
+  right: var(--sp-8);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--mute);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+@media (hover: hover) { .hire__x:hover {
+  color: var(--ink);
+} }
+.hire h3 {
+  margin-bottom: var(--sp-8);
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 1.75rem;
+}
+.hire__lead,
+.hire__done p {
+  margin-bottom: var(--sp-20);
+  color: var(--soft);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.hire label {
+  display: block;
+  margin-bottom: var(--sp-16);
+}
+.hire label span {
+  display: block;
+  margin-bottom: var(--sp-8);
+  font-size: 0.875rem;
+  color: var(--mute);
+}
+.hire input,
+.hire textarea {
+  width: 100%;
+  padding: var(--sp-12);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--pill);
+  color: var(--ink);
+  font: 1rem/1.4 var(--f-sans);
+}
+.hire textarea {
+  resize: vertical;
+}
+.hire input::placeholder,
+.hire textarea::placeholder {
+  color: var(--mute);
+}
+.hire input:focus-visible,
+.hire textarea:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.hire__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.hire__err {
+  margin-bottom: var(--sp-16);
+  color: #ff8a8a;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.hire__err a {
+  text-decoration: underline;
+}
+.hire__send {
+  width: 100%;
+}
+.hire__privacy {
+  margin-bottom: var(--sp-16);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--mute);
+  word-break: keep-all;
 }

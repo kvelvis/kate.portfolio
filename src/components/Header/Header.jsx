@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "../../app/I18n";
+import { HireButton } from "../../sections/Contact/HireDialog";
 import "./Header.css";
 
 const NAV = [
@@ -69,6 +70,7 @@ export default function Header() {
         ))}
       </nav>
       <div className="hdr__right">
+        <HireButton className="hdr__hire" />
         <div className="hdr__lang" role="group" aria-label="Language">
           {LANG_LIST.map((l) => (
             <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} lang={l} title={LANG_NAME[l]}>
