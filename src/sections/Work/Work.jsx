@@ -26,6 +26,17 @@ const protoLabel = { ko: "프로토타입", en: "Prototype", ru: "Прототи
 const compareUrl = (path, lang) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}?lang=${lang}`;
 const COMPARE = { ko: "전후 비교", en: "Before / after", ru: "Было → стало" };
 
+// the project's own page, shown live (scroll and click) next to the panel on wide screens:
+// the site (work.js → href), else an HTML case page; PDFs and Figma keep the still image
+const BASE = import.meta.env.BASE_URL;
+const liveUrl = (item) => {
+  if (!item) return null;
+  if (item.href) return BASE + item.href.replace(/^\//, "");
+  const page = caseStudies[item.caseStudy]?.links?.casePage;
+  return page && /\.html$/.test(page) ? BASE + page.replace(/^\//, "") : null;
+};
+const wideScreen = () => typeof matchMedia === "function" && matchMedia("(min-width: 901px)").matches;
+
 const previewUrl = (href, lang) => (href ? `${import.meta.env.BASE_URL}preview.html?url=${encodeURIComponent(href)}&lang=${lang}` : undefined);
 
 // font specimens in a project story need that project's fonts — load each stylesheet once
@@ -75,6 +86,7 @@ export default function Work() {
     overview: useRef(null),
     go: useRef(null),
     phone: useRef(null),
+    site: useRef(null),
     flagTags: useRef({}), // id → sphere tag element
   };
   const [zoomed, setZoomed] = useState(null);
@@ -87,6 +99,8 @@ export default function Work() {
   const seen = useInView(root, "0px 0px -35% 0px");
 
   const cs = zoomed?.caseStudy && caseStudies[zoomed.caseStudy];
+  // live page next to the panel: wide screens only, and not for the phone prototype
+  const live = zoomed && !zoomed.phone && wideScreen() ? liveUrl(zoomed) : null;
   const flagged = work.filter((w) => w.flag);
   const flagCls = (item) => `work-flag${item.flagTone ? ` work-flag--${item.flagTone}` : ""}`;
   useEffect(() => cs?.fontCss?.forEach(loadCss), [cs]);
@@ -216,6 +230,8 @@ export default function Work() {
         overview: r.overview.current,
         go: r.go.current,
         phone: r.phone.current,
+        site: r.site.current,
+        isLive: (item) => !item?.phone && !!liveUrl(item) && wideScreen(),
         flagTags: r.flagTags.current,
         setCaption: (item) => {
           r.captionTitle.current.textContent = tRef.current(item.title);
@@ -308,6 +324,16 @@ export default function Work() {
         )}
       </div>
 
+      {/* the project's live page, placed over the zoomed media by sphere.js (wide screens) */}
+      <div
+        ref={r.site}
+        className="work__site"
+        hidden={!live}
+        style={live && zoomed?.image ? { backgroundImage: `url("${zoomed.image}")` } : undefined}
+      >
+        {live && <iframe key={live} src={live} title={`${t(zoomed.title)} — ${t({ ko: "사이트 미리보기", en: "Live preview", ru: "Живой просмотр" })}`} />}
+      </div>
+
       {/* floating buttons under the zoomed media (sphere.js moves the wrapper) */}
       <div ref={r.go} className="work__gos" hidden={!zoomed?.href && !cs?.links?.prototype && !cs?.links?.casePage}>
         {cs?.links?.compare && (
@@ -359,18 +385,16 @@ export default function Work() {
       <div ref={r.overview} className="overview" role="dialog" aria-label={zoomed ? t(zoomed.title) : undefined} hidden={!zoomed}>
         {zoomed && (
           <div className={`overview__in${cs?.story?.length ? " has-story" : ""}`}>
-            <p className="kicker">
-              {String(work.indexOf(zoomed) + 1).padStart(2, "0")} / {String(work.length).padStart(2, "0")} · {metaOf(zoomed, t)}
-            </p>
-            <h3 ref={panelTitle} tabIndex={-1} className="overview__title">
-              {t(zoomed.title)}
-              {cs?.titleEn && t(cs.titleEn) !== t(zoomed.title) && <small>{t(cs.titleEn)}</small>}
-            </h3>
-            {zoomed.flag && (
-              <p className={`${flagCls(zoomed)} work-flag--panel`}>
-                {t(zoomed.flag)}
-              </p>
-            )}
+            <div className="overview__head">
+              <h3 ref={panelTitle} tabIndex={-1} className="overview__title">
+                {t(zoomed.title)}
+              </h3>
+              {zoomed.flag && (
+                <p className={`${flagCls(zoomed)} work-flag--panel`}>
+                  {t(zoomed.flag)}
+                </p>
+              )}
+            </div>
             {zoomed.desc && <p className="overview__desc">{t(zoomed.desc)}</p>}
             <div className="overview__body" tabIndex={cs?.story?.length ? 0 : undefined}>
               {cs && (cs.period || cs.role || cs.tools?.length > 0 || cs.credits?.length > 0 || cs.lighthouse) && (
@@ -488,7 +512,7 @@ export default function Work() {
                 </a>
               )}
               {cs?.links?.brandbook && (
-                <a {...go(zoomed, "брендбук")} className="pill-btn" href={`${import.meta.env.BASE_URL}${cs.links.brandbook.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
+                <a {...go(zoomed, "брендбук")} className="pill-btn pill-btn--light overview__go overview__go--inline" href={`${import.meta.env.BASE_URL}${cs.links.brandbook.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
                   {t({ ko: "브랜드북", en: "Brand book", ru: "Брендбук" })} <span aria-hidden="true">↗</span>
                 </a>
               )}

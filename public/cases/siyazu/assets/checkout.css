@@ -247,7 +247,6 @@
 .mp-grade { padding: var(--sp-4) var(--sp-8) var(--sp-4); font-size: .75rem; font-weight: 600; letter-spacing: .1em; line-height: 1.4; color: var(--bg); background: var(--cognac); }
 .mp-grade--silver { background: #5E6670; }
 .mp-grade--gold { background: #8A6A1F; }
-@media (prefers-color-scheme: dark) { .mp-grade { color: var(--bg); } .mp-grade--silver { background: #B9C0C8; } .mp-grade--gold { background: #D9B65E; } }
 .mp-head__who .muted { font-size: var(--fs-small); }
 .mp-logout {
   display: inline-flex; align-items: center; gap: var(--sp-8); min-height: 40px; padding: 0 var(--sp-16);

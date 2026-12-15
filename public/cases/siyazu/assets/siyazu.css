@@ -25,7 +25,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #FAF9F6;          /* warm off-white */
   --surface: #F2EEE7;
   --text: #1A1A1A;        /* 16.5:1 on bg */
@@ -76,16 +76,6 @@
   --bs-border-radius: 0; --bs-border-radius-sm: 0; --bs-border-radius-lg: 0;
   --bs-border-radius-xl: 0; --bs-border-radius-xxl: 0; --bs-border-radius-pill: 0;
   --bs-box-shadow: none; --bs-box-shadow-sm: none; --bs-box-shadow-lg: none; --bs-box-shadow-inset: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17120E; --surface: #211A15; --text: #EDE6DC; --muted: #A69C90;
-    --line: rgb(237 230 220 / .14); --line-strong: #7D7268; --cognac: #C99A72;
-    --solid: #EDE6DC; --on-solid: #17120E; --error: #E8907F; --focus: #C99A72;
-    --img-blend: normal; --img-bg: #EFEBE4; --trail-blend: screen;
-    --mask-bg: #17120E; --mask-ink: #fff; --mask-blend: darken; /* white letters reveal the film, dark field stays flat */
-    --bs-link-color-rgb: 237, 230, 220; --bs-link-hover-color-rgb: 237, 230, 220;
-  }
 }
 
 /* ── Base (after Bootstrap Reboot) ── */
@@ -654,7 +644,6 @@ dialog::backdrop { background: rgb(23 18 14 / .4); }
 }
 .pcard__wish .heart { width: 22px; height: 22px; stroke-width: 1.5; }
 .pcard__wish[aria-pressed="true"] { color: var(--espresso); }
-@media (prefers-color-scheme: dark) { .pcard__wish, .pcard__wish[aria-pressed="true"] { color: var(--cognac); } }
 /* mouse: the heart shows on hover / keyboard focus; hearts already chosen always stay */
 @media (hover: hover) {
   .pcard__wish[aria-pressed="false"] { opacity: 0; }

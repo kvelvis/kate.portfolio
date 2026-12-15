@@ -25,10 +25,11 @@ export class SphereGallery {
     this.host = host;
     this.ui = ui;
     // the pointer leaves the page into the prototype iframe: hide the "close" cursor label
-    this.ui.phone?.addEventListener("pointerenter", () => {
-      this.overUi = true;
-      this.label(null);
-    });
+    for (const el of [this.ui.phone, this.ui.site])
+      el?.addEventListener("pointerenter", () => {
+        this.overUi = true;
+        this.label(null);
+      });
     this.onZoom = onZoom;
     this.reduced = reducedMotion();
     this.touch = isTouch();
@@ -71,7 +72,7 @@ export class SphereGallery {
       mesh.visible = false;
       mesh.renderOrder = 1;
       this.scene.add(mesh);
-      // flagged projects (work.js → flag) get a glowing blue frame behind the image
+      // flagged projects (work.js → flag) get a coloured frame behind the image (shown on hover)
       let frame = null;
       if (item.flag) {
         frame = new THREE.Mesh(
@@ -91,6 +92,7 @@ export class SphereGallery {
         item,
         mesh,
         frame,
+        hv: 0, // hover 0→1: the frame and the flag tag show only on the hovered card (always on touch)
         base: new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr),
         world: new THREE.Vector3(),
         aspect: 16 / 9,
@@ -571,9 +573,11 @@ export class SphereGallery {
     let zy = 0;
     // projects with a phone prototype (work.js → phone) show an HTML iPhone there instead of the image
     const phone = split && z?.item?.phone;
+    // projects with their own page show it live there (Work.jsx → isLive): a taller window
+    const live = split && !phone && !!z && !!this.ui.isLive?.(z.item);
     if (z && split) {
-      const za = phone || z.aspect;
-      zh = (phone ? 0.7 : 0.66) * this.H;
+      const za = phone || (live ? 0.8 : z.aspect);
+      zh = (phone ? 0.7 : live ? 0.72 : 0.66) * this.H;
       zw = zh * za;
       // text panel takes the left ~56%, the media the right ~44%
       const maxW = this.W * 0.44 - 64;
@@ -614,6 +618,23 @@ export class SphereGallery {
       } else if (ph.style.visibility !== "hidden") {
         ph.style.visibility = "hidden";
         ph.style.pointerEvents = "none";
+      }
+    }
+
+    // the live page sits exactly on the zoomed media rect
+    const st = this.ui.site;
+    if (st) {
+      const k = live ? this.ex * this.ovf : 0;
+      if (k > 0.01) {
+        st.style.width = zw + "px";
+        st.style.height = zh + "px";
+        st.style.transform = `translate(${this.W / 2 + zx - zw / 2}px, ${this.H / 2 - zy - zh / 2 + 16 * (1 - k)}px)`;
+        st.style.opacity = k;
+        st.style.visibility = "visible";
+        st.style.pointerEvents = k > 0.6 ? "auto" : "none";
+      } else if (st.style.visibility !== "hidden") {
+        st.style.visibility = "hidden";
+        st.style.pointerEvents = "none";
       }
     }
 
@@ -671,7 +692,7 @@ export class SphereGallery {
           w = lerp(w, zw, this.ex);
           h = lerp(h, zh, this.ex);
           // the image fades out under the phone overlay
-          op = lerp(op, phone ? 0 : 1, this.ex);
+          op = lerp(op, phone || live ? 0 : 1, this.ex);
         } else {
           m.position.multiplyScalar(lerp(1, 1.8, this.ex));
           op *= lerp(1, 0.1 - 0.08 * this.ovf, this.ex);
@@ -688,17 +709,20 @@ export class SphereGallery {
         cards.push({ p, l, t, r, b: btm, z: this._rectV.copy(m.position).project(this.camera).z });
       }
       if (p.frame) {
-        // 4px border in screen space, gently pulsing; fades out while the project is open
+        // 4px border in screen space; with a mouse it fades in only on hover (touch screens have no
+        // hover, so there it stays on and gently pulses); fades out while the project is open
         const B = 4;
         p.frame.scale.set(1 + (2 * B) / Math.max(w, 1), 1 + (2 * B) / Math.max(h, 1), 1);
-        const pulse = this.reduced ? 1 : 0.7 + 0.3 * Math.sin(performance.now() / 600);
-        p.frame.material.opacity = op * pulse * (1 - this.ex);
+        const want = this.touch || this.hovered === p ? 1 : 0;
+        p.hv = this.reduced || Math.abs(want - p.hv) < 0.01 ? want : p.hv + (want - p.hv) * Math.min(1, 0.2 * f);
+        const pulse = this.reduced || !this.touch ? 1 : 0.7 + 0.3 * Math.sin(performance.now() / 600);
+        p.frame.material.opacity = op * pulse * p.hv * (1 - this.ex);
         // the HTML "★ …" tag sits on the card's top-left corner (projected to the screen)
         const tag = this.ui.flagTags?.[p.item.id];
         if (tag) {
           const v = this._tagV.set(-w * s / 2, h * s / 2, 0).add(m.position).project(this.camera);
-          const show = m.visible && op > 0.3 && this.ex < 0.05 && v.z < 1;
-          if (show) tags.push({ p, tag, x: ((v.x + 1) / 2) * this.W, y: ((1 - v.y) / 2) * this.H, alpha: Math.min(1, (op - 0.3) * 2.5), z: this._rectV.copy(m.position).project(this.camera).z });
+          const show = m.visible && op > 0.3 && this.ex < 0.05 && v.z < 1 && p.hv > 0.01;
+          if (show) tags.push({ p, tag, x: ((v.x + 1) / 2) * this.W, y: ((1 - v.y) / 2) * this.H, alpha: Math.min(1, (op - 0.3) * 2.5) * p.hv, z: this._rectV.copy(m.position).project(this.camera).z });
           else if (tag._opW !== 0) tag.style.opacity = tag._op = tag._opW = 0;
         }
       }

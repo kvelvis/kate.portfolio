@@ -61,9 +61,9 @@ const all = [
     flag: { ko: "개인 프로젝트", en: "Personal project", ru: "Личный проект" },
     flagTone: "own", // Dano yellow mark + frame: idea, research and design are all mine
     desc: {
-      ko: "알림으로 배우는 한국어 단어 앱 · 개인 프로젝트.",
-      en: "A Korean vocabulary app you learn from your notifications · personal project.",
-      ru: "Приложение для изучения корейских слов по уведомлениям · личный проект.",
+      ko: "알림으로 배우는 한국어 단어 앱 컨셉 · 기획부터 UI 디자인까지.",
+      en: "A concept for a Korean vocabulary app that teaches through notifications: planning to UI design.",
+      ru: "Концепт приложения для изучения корейских слов по уведомлениям: от идеи до UI-дизайна.",
     },
   },
   {
