@@ -9,31 +9,16 @@ export const caseStudies = {
     tools: ["Figma", { ko: "AI 이미지 생성", en: "AI image generation", ru: "Генерация изображений ИИ" }, { ko: "3D 렌더", en: "3D render", ru: "3D-рендер" }],
     story: [
       {
-        title: { ko: "맡은 일", en: "What I did", ru: "Что я делала" },
-        items: [
-          { term: { ko: "기획", en: "Planning", ru: "Идея" }, text: { ko: "캠페인 콘셉트, 핵심 메시지와 슬로건", en: "Campaign concept, key message and slogans", ru: "Концепция кампании, ключевое сообщение и слоганы" } },
-          { term: { ko: "아트 디렉션", en: "Art direction", ru: "Арт-дирекшн" }, text: { ko: "AI 비주얼 생성·보정, 비주얼 톤 설정", en: "Generating and retouching AI visuals, setting the visual tone", ru: "Генерация и ретушь ИИ-визуалов, визуальный тон" } },
-          { term: { ko: "디자인", en: "Design", ru: "Дизайн" }, text: { ko: "상세페이지·랜딩, 마켓플레이스 카드, SNS 영상·스토리 키트, 오프라인 포토존(3D 렌더), 인쇄물", en: "Product and landing pages, marketplace cards, social video and story kit, an in-store photo zone (3D render), print", ru: "Лендинг и страница товара, карточки маркетплейсов, видео и сторис-кит для соцсетей, фотозона в магазине (3D-рендер), полиграфия" } },
-        ],
-      },
-      {
-        title: { ko: "콘셉트", en: "Concept", ru: "Концепция" },
+        title: { ko: "컨셉", en: "Concept", ru: "Концепция" },
         text: {
-          ko: "한 방울의 세럼이 작은 태양이 된다. 아직 많이 알려지지 않은 제품을 골라, 러시아 시장(Ozon·Wildberries, VK·Yandex 광고)의 규칙에 맞춰 처음부터 이미지를 만들었습니다.",
-          en: "A drop of serum becomes a small sun. I picked a product that is not well known yet and built its image from scratch, following the rules of the Russian market (Ozon and Wildberries, VK and Yandex ads).",
-          ru: "Капля сыворотки становится маленьким солнцем. Я выбрала ещё малоизвестный продукт и построила его образ с нуля по правилам российского рынка (Ozon и Wildberries, реклама VK и Яндекса).",
-        },
-      },
-      {
-        title: { ko: "안내", en: "Note", ru: "Примечание" },
-        text: {
-          ko: "AXIS-Y와 무관한 포트폴리오용 비공식 콘셉트입니다. 비주얼은 AI로 생성하고 Figma에서 보정했으며, 카드 예시의 공식 제품 이미지는 블러 처리했습니다.",
-          en: "An unofficial portfolio concept, not affiliated with AXIS-Y. The visuals are AI-generated and retouched in Figma; official product images in the card examples are blurred.",
-          ru: "Неофициальный концепт для портфолио, не связан с AXIS-Y. Визуалы сгенерированы ИИ и доработаны в Figma; официальные фото продукта в примерах карточек размыты.",
+          ko: "‘한 방울의 세럼이 작은 태양이 된다’는 콘셉트로, 아직 덜 알려진 AXIS-Y 세럼의 러시아 시장용 캠페인을 처음부터 만들었습니다. 슬로건과 AI 비주얼부터 랜딩, Ozon·Wildberries 카드, SNS 영상·스토리 키트, 3D 포토존, 인쇄물까지 혼자 작업했습니다. AXIS-Y와 무관한 비공식 콘셉트입니다.",
+          en: "Built around “a drop of serum becomes a small sun”, a campaign made from scratch for a lesser-known AXIS-Y serum in the Russian market. I did it all myself: slogans and AI visuals, the landing page, Ozon and Wildberries cards, a social video and story kit, a 3D photo zone and print. An unofficial concept, not affiliated with AXIS-Y.",
+          ru: "Идея «капля сыворотки становится маленьким солнцем»: кампания с нуля для малоизвестной сыворотки AXIS-Y на российском рынке. Всё сделала сама: слоганы и ИИ-визуалы, лендинг, карточки Ozon и Wildberries, видео и сторис-кит для соцсетей, 3D-фотозону и полиграфию. Неофициальный концепт, не связан с AXIS-Y.",
         },
       },
     ],
     links: {
+      livePage: "/cases/axis-y/index.html", // the PDF's slides as one scrolling page, shown in the live window
       casePage: "/cases/axis-y/AXIS-Y_Drop-of-Sun_Vlasova.pdf",
       casePageLabel: { ko: "PDF 포트폴리오 보기", en: "View PDF", ru: "Смотреть PDF" },
     },
@@ -46,27 +31,11 @@ export const caseStudies = {
     lighthouse: 94, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     story: [
       {
-        title: { ko: "목표", en: "Goal", ru: "Цель" },
+        title: { ko: "컨셉", en: "Concept", ru: "Концепция" },
         text: {
-          ko: "실제 촬영 없이 AI로 만든 룩북 화보: 메인 스튜디오 화보와 스트라이프 화보. 모델도 AI로 생성했습니다. 목표는 모든 컷에서 같은 모델, 같은 의상, 같은 조명을 유지하는 것이었습니다.",
-          en: "Lookbook shoots made with AI and no real photo session: the main studio shoot and a second, striped look; the model is AI-generated too. The goal: the same model, outfit and light in every frame.",
-          ru: "Съёмки для лукбука, сделанные ИИ без настоящей фотосессии: главная, в студии, и вторая, в полоску; модель тоже сгенерирована. Цель — та же модель, одежда и свет во всех кадрах.",
-        },
-      },
-      {
-        title: { ko: "의상", en: "Clothes", ru: "Одежда" },
-        text: {
-          ko: "스튜디오: ZARA 리브 니트 폴로셔츠, 더블 플리츠 팬츠, 소프트 셔링 로퍼. 스트라이프: 페이크 레이어드 헨리넥 티셔츠, TRF 스트라이프 청바지, 베어풋 가죽 스니커즈. 링크는 룩북 페이지에 있습니다.",
-          en: "Studio: a ZARA rib-knit polo shirt, double-pleated trousers and soft shirred loafers. Stripes: a faux-layered henley T-shirt, TRF striped jeans and barefoot leather sneakers. Links are on the lookbook page.",
-          ru: "Студия: поло ZARA в рубчик, брюки с двойными складками и лоферы с мягкой сборкой. Полоски: футболка-хенли с эффектом слоёв, джинсы TRF в полоску и кожаные кеды barefoot. Ссылки — на странице лукбука.",
-        },
-      },
-      {
-        title: { ko: "안내", en: "Note", ru: "Примечание" },
-        text: {
-          ko: "ZARA와 무관한 비공식 컨셉 작업입니다. 옷은 실제 ZARA 제품이며, 모델은 AI로 생성된 가상 인물입니다.",
-          en: "Unofficial concept, not affiliated with Zara. The clothes are real Zara pieces; the model is AI-generated and is not a real person.",
-          ru: "Неофициальный концепт, не связан с Zara. Одежда — реальные вещи Zara; модель сгенерирована ИИ и не существует.",
+          ko: "실제 촬영 없이 AI로 만든 ZARA 룩북입니다. 모델도 AI로 생성했고, 모든 컷에서 같은 얼굴·의상·조명이 유지되도록 하는 것이 목표였습니다. 옷은 실제 ZARA 제품이며, ZARA와 무관한 비공식 작업입니다.",
+          en: "A ZARA lookbook made with AI, without a real photo shoot. The model is AI-generated too; the goal was the same face, outfit and light in every frame. The clothes are real ZARA pieces; this is an unofficial project, not affiliated with ZARA.",
+          ru: "Лукбук ZARA, сделанный ИИ без настоящей съёмки. Модель тоже сгенерирована; цель — одно и то же лицо, одежда и свет во всех кадрах. Одежда — реальные вещи ZARA; работа неофициальная и не связана с ZARA.",
         },
       },
     ],
@@ -145,19 +114,11 @@ export const caseStudies = {
     credits: [{ label: { ko: "원본 사이트", en: "Original site", ru: "Оригинальный сайт" }, value: "siyazu.co.kr", href: "https://m.siyazu.co.kr/" }],
     story: [
       {
-        title: { ko: "출발점", en: "Starting point", ru: "С чего началось" },
+        title: { ko: "컨셉", en: "Concept", ru: "Концепция" },
         text: {
-          ko: "SIYAZU는 플랫폼에서 인기 있는 패션 브랜드지만, 자사몰은 모바일 위주로 만들어져 PC에서 쇼핑하기 불편했습니다. 아이콘과 영문·국문이 섞인 메뉴, 브랜드 무드와 맞지 않는 ‘○○명이 주문 중’ 팝업, 품번이 섞인 상품명, 필터가 전혀 없는 목록이 가장 큰 문제였습니다.",
-          en: "SIYAZU is a popular fashion brand on the marketplaces, but its own store was built mainly for mobile and was awkward to shop on a computer. The biggest problems: a menu of icons mixing English and Korean, “○○ people are ordering” pop-ups that clashed with the minimal mood, product names cluttered with codes, and no filters at all.",
-          ru: "SIYAZU — популярный бренд одежды на маркетплейсах, но его собственный магазин сделан в основном под телефон, и с компьютера покупать неудобно. Главные проблемы: меню из иконок вперемешку на английском и корейском, всплывающие «○○ человек сейчас заказывают», которые спорят с минималистичным стилем, артикулы в названиях товаров и полное отсутствие фильтров.",
-        },
-      },
-      {
-        title: { ko: "리디자인", en: "The redesign", ru: "Что я сделала" },
-        text: {
-          ko: "첫 화면에서는 로고 글자 안으로 캠페인 영상이 흐르고, 메뉴는 신상품·쇼핑·브랜드·저널 네 개로 정리했습니다. 필터·정렬과 퀵뷰로 옷을 빠르게 찾고 비교할 수 있게 했고, 사이즈 추천, 재입고 알림, 비회원 주문, 배송 조회와 교환·반품, 마이페이지까지 실제 쇼핑몰처럼 주문의 처음부터 끝까지 동작합니다. 브랜드다운 미니멀함은 지키면서, 무엇보다 편하게 쇼핑할 수 있는 사이트를 목표로 했습니다.",
-          en: "The first screen plays the campaign film inside the logo letters, and the menu is down to four Korean items. Filters, sorting and quick view make it easy to find and compare clothes, and the whole order works like a real store: size advice, restock alerts, guest checkout, delivery tracking, exchanges and returns, and an account page. The aim was to keep the brand’s minimal look while making shopping easy first of all.",
-          ru: "На первом экране кампанийное видео идёт внутри букв логотипа, а меню сокращено до четырёх пунктов на корейском. Фильтры, сортировка и быстрый просмотр помогают быстро найти и сравнить вещи, а весь путь заказа работает как в настоящем магазине: подбор размера, уведомление о поступлении, заказ без регистрации, отслеживание доставки, обмен и возврат, личный кабинет. Цель — сохранить минимализм бренда, но в первую очередь сделать покупки удобными.",
+          ko: "플랫폼에서 인기 있는 패션 브랜드지만 자사몰은 모바일 위주라 PC에서 쇼핑하기 불편했습니다. 메뉴를 네 개로 정리하고 필터·퀵뷰를 더했으며, 사이즈 추천부터 비회원 주문, 배송 조회까지 실제 쇼핑몰처럼 동작하도록 만들었습니다.",
+          en: "A popular fashion brand on the marketplaces whose own store was built for phones and awkward on a computer. I cut the menu to four items, added filters and quick view, and made the whole order work like a real store, from size advice to guest checkout and delivery tracking.",
+          ru: "Популярный бренд одежды на маркетплейсах, но его собственный магазин сделан под телефон и неудобен с компьютера. Я сократила меню до четырёх пунктов, добавила фильтры и быстрый просмотр и сделала весь путь заказа рабочим, как в настоящем магазине: от подбора размера до заказа без регистрации и отслеживания доставки.",
         },
       },
     ],
@@ -275,25 +236,9 @@ export const caseStudies = {
       {
         title: { ko: "컨셉", en: "Concept", ru: "Концепция" },
         text: {
-          ko: "가상의 성형외과 웹사이트입니다. 구직 중에 성형외과 웹디자인 채용이 특히 많아서, 이 분야에서 실제로 필요한 사이트를 만들어 보고 싶었습니다. 실제 병원 사이트의 구조를 참고했고, 사진은 모두 AI로 새로 만들었습니다.",
-          en: "A website for a fictional plastic surgery clinic. While job hunting I saw many web design openings at clinics, so I wanted to build the kind of site that field actually needs. The structure follows a real clinic site; every photo was remade with AI.",
-          ru: "Сайт вымышленной клиники пластической хирургии. Пока я искала работу, видела много вакансий веб-дизайнера в клиниках и захотела сделать именно такой сайт, какой нужен этой сфере. Структура повторяет сайт настоящей клиники, все фото пересозданы с помощью ИИ.",
-        },
-      },
-      {
-        title: { ko: "집중한 점", en: "What I focused on", ru: "На чём я сосредоточилась" },
-        text: {
-          ko: "편하고 예쁜 사이트, 그리고 무엇보다 방문자가 바로 무엇을 할 수 있는지 보이게 하는 것. 상담 예약과 전화 상담을 어디서든 바로 할 수 있게 배치했습니다.",
-          en: "A comfortable, good-looking site where visitors see right away what they can do. Booking a consultation or calling is always one step away.",
-          ru: "Удобный и красивый сайт, где посетитель сразу понимает, что можно сделать. Записаться на консультацию или позвонить — всегда в один шаг.",
-        },
-      },
-      {
-        title: { ko: "디자인 시스템", en: "Design system", ru: "Дизайн-система" },
-        text: {
-          ko: "완성된 사이트를 Figma로 옮겨 토큰·컴포넌트로 정리했습니다. 색·글꼴·모서리를 Brand 모드로 묶어, 같은 구조와 컴포넌트에 모드만 바꿔 가상의 치과(온유치과) 사이트도 만들었습니다.",
-          en: "I moved the finished site into Figma and organised it as tokens and components. Colour, type and corner radius live in a Brand mode, so the same structure and components also make a fictional dental clinic (ONYU) by switching the mode.",
-          ru: "Готовый сайт я перенесла в Figma и разложила на токены и компоненты. Цвета, шрифты и радиусы собраны в режим Brand: на тех же компонентах, просто сменив режим, получился сайт вымышленной стоматологии (ONYU).",
+          ko: "성형외과 웹디자인 채용이 많아, 이 분야에 실제로 필요한 사이트를 직접 만들었습니다. 어느 화면에서든 상담 예약과 전화가 바로 보이게 했고, 사진은 모두 AI로 새로 만들었습니다. 완성 후 Figma에서 토큰·컴포넌트로 정리해, 모드만 바꿔 치과 버전까지 확장했습니다.",
+          en: "Plastic surgery clinics hire a lot of web designers, so I built the kind of site they actually need. Booking and calling are visible on every screen, and every photo is newly made with AI. Afterwards I organised it in Figma as tokens and components, so switching one mode turns it into a dental clinic site.",
+          ru: "Клиники пластической хирургии часто ищут веб-дизайнеров, поэтому я сделала такой сайт, какой им действительно нужен. Запись и звонок видны на любом экране, все фото заново сделаны ИИ. Потом я разложила сайт в Figma на токены и компоненты: сменив один режим, получаем сайт стоматологии.",
         },
       },
     ],

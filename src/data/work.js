@@ -28,9 +28,9 @@ const all = [
     flag: { ko: "360° 캠페인", en: "360° campaign", ru: "360°-кампания" },
     flagTone: "green", // green mark + frame, its own colour
     desc: {
-      ko: "AXIS-Y TXA 3% 세럼의 러시아 시장용 비공식 콘셉트 캠페인 「Drop of Sun」. 기획부터 온라인·오프라인 디자인까지 1인 작업.",
-      en: "“Drop of Sun”, an unofficial concept campaign for the AXIS-Y TXA 3% serum in the Russian market. Concept to online and offline design, done solo.",
-      ru: "«Капля солнца» — неофициальная концепт-кампания сыворотки AXIS-Y TXA 3% для российского рынка. От идеи до онлайн- и офлайн-дизайна, в одиночку.",
+      ko: "AXIS-Y 세럼의 러시아 시장용 360° 캠페인 콘셉트 · 기획부터 디자인까지 1인 작업.",
+      en: "A 360° campaign concept for an AXIS-Y serum in Russia · from idea to design, solo.",
+      ru: "Концепт 360°-кампании сыворотки AXIS-Y для России · от идеи до дизайна, в одиночку.",
     },
   },
   {
@@ -45,9 +45,9 @@ const all = [
     flag: { ko: "AI 이미지", en: "AI imagery", ru: "ИИ-изображения" },
     flagTone: "sand", // camel mark + frame: its own colour, not the blue of Siyazu
     desc: {
-      ko: "실제 ZARA 의상으로 만든 비공식 AI 룩북. 스튜디오 화보와 스트라이프 화보, 모델도 AI로 생성했습니다.",
-      en: "An unofficial AI lookbook in real ZARA clothes: a studio shoot and a second, striped look. The model is AI-generated too.",
-      ru: "Неофициальный ИИ-лукбук в настоящей одежде ZARA: студийная съёмка и вторая, в полоску. Модель тоже сгенерирована.",
+      ko: "실제 ZARA 의상을 입힌 AI 룩북 · 촬영 없이 만든 패션 화보.",
+      en: "An AI lookbook in real ZARA clothes · a fashion shoot with no camera.",
+      ru: "ИИ-лукбук в настоящей одежде ZARA · фотосъёмка без камеры.",
     },
   },
   {
@@ -62,8 +62,8 @@ const all = [
     flagTone: "own", // Dano yellow mark + frame: idea, research and design are all mine
     desc: {
       ko: "알림으로 배우는 한국어 단어 앱 컨셉 · 기획부터 UI 디자인까지.",
-      en: "A concept for a Korean vocabulary app that teaches through notifications: planning to UI design.",
-      ru: "Концепт приложения для изучения корейских слов по уведомлениям: от идеи до UI-дизайна.",
+      en: "A concept for a Korean vocabulary app that teaches through notifications · planning to UI design.",
+      ru: "Концепт приложения для изучения корейских слов по уведомлениям · от идеи до UI-дизайна.",
     },
   },
   {
@@ -77,6 +77,11 @@ const all = [
     caseStudy: "siyazu",
     // marked on the sphere caption, the project panel and the list
     flag: { ko: "결제까지 구현", en: "Checkout included", ru: "С оформлением заказа" },
+    desc: {
+      ko: "패션 브랜드 쇼핑몰 리디자인 · PC에서도 편하게 찾고 주문까지.",
+      en: "A fashion store redesign · easy to browse and order on a computer too.",
+      ru: "Редизайн магазина модного бренда · удобно искать и заказывать и с компьютера.",
+    },
   },
   {
     id: "feev",
@@ -87,6 +92,11 @@ const all = [
     gif: feevGif,
     href: "/cases/feev/index.html",
     caseStudy: "feev",
+    desc: {
+      ko: "립 글로스 캠페인 사이트 리디자인 · 광고의 에너지를 사이트로.",
+      en: "A lip-gloss campaign site redesign · bringing the ads’ energy to the site.",
+      ru: "Редизайн сайта кампании блеска для губ · энергия рекламы на сайте.",
+    },
   },
   {
     id: "gatto",
@@ -100,9 +110,9 @@ const all = [
     flag: { ko: "로고 · 브랜딩", en: "Logo & branding", ru: "Логотип и брендинг" },
     flagTone: "heart", // pink-red mark + frame instead of the default blue
     desc: {
-      ko: "고양이 입양 카페 브랜딩 & 웹사이트 컨셉.",
-      en: "Branding and a website concept for a cat-adoption café.",
-      ru: "Брендинг и концепт сайта для кафе, где можно взять кота из приюта.",
+      ko: "고양이 입양 카페 브랜딩 & 웹사이트 · 고양이를 보고 바로 만남 예약.",
+      en: "Branding and a website for a cat-adoption café · see a cat, book a visit.",
+      ru: "Брендинг и сайт кафе, где берут котов из приюта · посмотреть кота и записаться на встречу.",
     },
   },
   {
@@ -115,9 +125,9 @@ const all = [
     href: "/cases/cubehospital/index.html",
     caseStudy: "cube",
     desc: {
-      ko: "가상의 성형외과 웹사이트. 첫 화면에서 바로 상담 예약까지 이어지도록 설계. 디자인 시스템(토큰·컴포넌트)으로 치과 버전까지 확장.",
-      en: "A website for a fictional plastic surgery clinic, built so visitors can book a consultation from the first screen. A design system (tokens and components) extends it to a dental clinic.",
-      ru: "Сайт вымышленной клиники пластической хирургии.",
+      ko: "가상의 성형외과 웹사이트 · 첫 화면에서 바로 상담 예약.",
+      en: "A website for a fictional plastic surgery clinic · book a consultation from the first screen.",
+      ru: "Сайт вымышленной клиники пластической хирургии · запись на консультацию с первого экрана.",
     },
   },
   {

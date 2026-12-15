@@ -27,12 +27,14 @@ const compareUrl = (path, lang) => `${import.meta.env.BASE_URL}${path.replace(/^
 const COMPARE = { ko: "전후 비교", en: "Before / after", ru: "Было → стало" };
 
 // the project's own page, shown live (scroll and click) next to the panel on wide screens:
-// the site (work.js → href), else an HTML case page; PDFs and Figma keep the still image
+// the site (work.js → href), else links.livePage, else an HTML case page; Figma keeps the still image
 const BASE = import.meta.env.BASE_URL;
 const liveUrl = (item) => {
   if (!item) return null;
   if (item.href) return BASE + item.href.replace(/^\//, "");
-  const page = caseStudies[item.caseStudy]?.links?.casePage;
+  const links = caseStudies[item.caseStudy]?.links;
+  if (links?.livePage) return BASE + links.livePage.replace(/^\//, ""); // e.g. a PDF shown as a page of slides
+  const page = links?.casePage;
   return page && /\.html$/.test(page) ? BASE + page.replace(/^\//, "") : null;
 };
 const wideScreen = () => typeof matchMedia === "function" && matchMedia("(min-width: 901px)").matches;
@@ -55,7 +57,6 @@ const titleKo = (item) => (typeof item.title === "string" ? item.title : item.ti
 // label for the Telegram "went to …" message (app/notify.js listens for clicks on [data-go])
 const go = (item, what) => (item ? { "data-go": `${titleKo(item)} · ${what}` } : {});
 
-const metaOf = (item, t) => [t(item.category), item.year].filter(Boolean).join(", ");
 
 // "프로젝트 6개" / "6 projects": the number follows data/work.js
 const ruProjects = (n) => (n % 10 === 1 && n % 100 !== 11 ? "проект" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "проекта" : "проектов");
@@ -283,7 +284,8 @@ export default function Work() {
         flagTags: r.flagTags.current,
         setCaption: (item) => {
           r.captionTitle.current.textContent = tRef.current(item.title);
-          r.captionCat.current.textContent = (item.flag ? `${tRef.current(item.flag)} · ` : "") + metaOf(item, tRef.current);
+          // just the category: the flag shows on the card itself, and every project is from 2026
+          r.captionCat.current.textContent = tRef.current(item.category);
         },
       },
       onZoom: setZoomed,
