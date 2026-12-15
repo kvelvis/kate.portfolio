@@ -787,15 +787,14 @@
 }
 .work-list__row {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 1fr) 100px 310px; /* fixed last column keeps rows aligned; fits 3 buttons */
+  grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 1fr) 170px; /* fixed last column keeps rows aligned */
   align-items: center;
   gap: var(--sp-16);
   padding: var(--sp-16) 0;
   border-bottom: 1px solid var(--line);
   font-size: 1rem;
 }
-.work-list__no,
-.work-list__year {
+.work-list__no {
   font-family: var(--f-mono);
   font-size: 0.875rem;
   color: var(--mute);
@@ -869,8 +868,7 @@
     grid-template-columns: 32px 1fr auto;
     row-gap: var(--sp-8);
   }
-  .work-list__cat,
-  .work-list__year {
+  .work-list__cat {
     grid-column: 2;
   }
   .work-list__actions {

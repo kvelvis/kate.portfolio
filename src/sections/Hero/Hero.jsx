@@ -103,7 +103,7 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       gsap.fromTo(".hero__copy .w > span", { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.018, delay: 0.15 });
       gsap.fromTo(".hero__name", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.9, ease: "power2.inOut", delay: 1.1 });
-      gsap.fromTo(".hero__meta, .hero__cta, .hero__foot > *", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out", stagger: 0.08, delay: 0.7 });
+      gsap.fromTo(".hero__foot > *", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out", stagger: 0.08, delay: 0.7 });
     }, root);
     return () => ctx.revert();
   }, [lang]);
@@ -132,18 +132,10 @@ export default function Hero() {
   return (
     <section ref={root} id="top" className="hero" aria-labelledby="hero-title">
       <div className="hero__copy container" key={lang}>
-        <p className="hero__meta kicker">
-          {profile.firstName} {profile.lastName} · {t({ ko: "웹디자이너 · 웹퍼블리셔", en: "Web Designer & Web Publisher", ru: "Веб-дизайнер и верстальщик" })}
-        </p>
         <h1 id="hero-title" className="hero__hello">
           {words(hello)}
         </h1>
         <p className="hero__lead">{words(rest)}</p>
-        <div className="hero__ctas">
-          <a className="hero__cta" href="#work">
-            {t({ ko: "작업 보기", en: "See my work", ru: "Смотреть работы" })} <span aria-hidden="true">↓</span>
-          </a>
-        </div>
       </div>
 
       <div ref={gl} className="gl hero__gl" aria-hidden="true" />

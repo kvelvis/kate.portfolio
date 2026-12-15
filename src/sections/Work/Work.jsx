@@ -41,6 +41,18 @@ const wideScreen = () => typeof matchMedia === "function" && matchMedia("(min-wi
 
 const previewUrl = (href, lang) => (href ? `${import.meta.env.BASE_URL}preview.html?url=${encodeURIComponent(href)}&lang=${lang}` : undefined);
 
+// the project list shows one link per project: the site, else its page/case, prototype, Figma or brand book
+function mainLink(item, lang, protoLabel) {
+  const l = caseStudies[item.caseStudy]?.links || {};
+  const local = (u) => `${import.meta.env.BASE_URL}${u.replace(/^\//, "")}`;
+  if (item.href) return { href: previewUrl(item.href, lang), label: { ko: "사이트", en: "Site", ru: "Сайт" }, go: "сайт" };
+  if (l.casePage) return { href: local(l.casePage), label: l.casePageLabel || { ko: "케이스", en: "Case", ru: "Кейс" }, go: "кейс" };
+  if (l.prototype) return { href: l.prototype, label: protoLabel, go: "прототип" };
+  if (l.figma) return { href: l.figma, label: { ko: "Figma", en: "Figma", ru: "Figma" }, go: "Figma" };
+  if (l.brandbook) return { href: local(l.brandbook), label: { ko: "브랜드북", en: "Brand book", ru: "Брендбук" }, go: "брендбук" };
+  return null;
+}
+
 // font specimens in a project story need that project's fonts — load each stylesheet once
 const loadedCss = new Set();
 const loadCss = (href) => {
@@ -653,7 +665,7 @@ export default function Work() {
               // a click anywhere on the row opens the details; its own links and buttons keep working
               if (e.target.closest("a, button")) return;
               hidePeek();
-              openFromList(i, { currentTarget: e.currentTarget.querySelector(".work-list__actions button") });
+              openFromList(i, { currentTarget: e.currentTarget.querySelector(".work-list__actions a") || e.currentTarget });
             }}
             onPointerEnter={(e) => e.pointerType === "mouse" && showPeek(item, e)}
             onPointerMove={(e) => e.pointerType === "mouse" && movePeek(e)}
@@ -669,41 +681,15 @@ export default function Work() {
               )}
             </span>
             <span className="work-list__cat">{t(item.category)}</span>
-            <span className="work-list__year">{item.year}</span>
             <span className="work-list__actions">
-              <button type="button" className="pill-btn" onClick={(e) => openFromList(i, e)}>
-                {t({ ko: "설명", en: "Details", ru: "Подробнее" })}
-              </button>
-              {caseStudies[item.caseStudy]?.links?.compare && (
-                <a {...go(item, "было → стало")} className="pill-btn" href={compareUrl(caseStudies[item.caseStudy].links.compare, lang)} target="_blank" rel="noopener noreferrer">
-                  {t(COMPARE)} <span aria-hidden="true">↔</span>
-                </a>
-              )}
-              {item.href && (
-                <a {...go(item, "сайт")} className="pill-btn" href={previewUrl(item.href, lang)} target="_blank" rel="noopener noreferrer">
-                  {t({ ko: "사이트", en: "Site", ru: "Сайт" })} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {caseStudies[item.caseStudy]?.links?.casePage && (
-                <a {...go(item, "кейс")} className="pill-btn" href={`${import.meta.env.BASE_URL}${caseStudies[item.caseStudy].links.casePage.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
-                  {t(caseStudies[item.caseStudy].links.casePageLabel || { ko: "케이스", en: "Case", ru: "Кейс" })} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {caseStudies[item.caseStudy]?.links?.brandbook && (
-                <a {...go(item, "брендбук")} className="pill-btn" href={`${import.meta.env.BASE_URL}${caseStudies[item.caseStudy].links.brandbook.replace(/^\//, "")}`} target="_blank" rel="noopener noreferrer">
-                  {t({ ko: "브랜드북", en: "Brand book", ru: "Брендбук" })} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {!item.href && caseStudies[item.caseStudy]?.links?.prototype && (
-                <a {...go(item, "прототип")} className="pill-btn" href={caseStudies[item.caseStudy].links.prototype} target="_blank" rel="noopener noreferrer">
-                  {t(protoLabel)} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {!item.href && !caseStudies[item.caseStudy]?.links?.prototype && caseStudies[item.caseStudy]?.links?.figma && (
-                <a {...go(item, "Figma")} className="pill-btn" href={caseStudies[item.caseStudy].links.figma} target="_blank" rel="noopener noreferrer">
-                  Figma <span aria-hidden="true">↗</span>
-                </a>
-              )}
+              {(() => {
+                const m = mainLink(item, lang, protoLabel);
+                return m ? (
+                  <a {...go(item, m.go)} className="pill-btn" href={m.href} target="_blank" rel="noopener noreferrer">
+                    {t(m.label)} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null;
+              })()}
             </span>
           </li>
         ))}
