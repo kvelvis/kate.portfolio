@@ -101,6 +101,54 @@ export default function Work() {
   const cs = zoomed?.caseStudy && caseStudies[zoomed.caseStudy];
   // live page next to the panel: wide screens only, and not for the phone prototype
   const live = zoomed && !zoomed.phone && wideScreen() ? liveUrl(zoomed) : null;
+  // "scroll and click" hint over the live page: shown each time a project opens, gone once the
+  // pointer enters the window; the page also scrolls a little down and back once, to show it moves
+  const [hint, setHint] = useState(true);
+  const hintOn = useRef(true);
+  const liveFrame = useRef(null);
+  useEffect(() => {
+    hintOn.current = true;
+    setHint(true);
+  }, [live]);
+  const hideHint = () => {
+    hintOn.current = false;
+    setHint(false);
+  };
+  // once per opening, ~1.6 s in, as soon as the page can scroll (heavy pages finish loading much later)
+  const nudged = useRef(false);
+  const nudge = () => {
+    if (nudged.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const w = liveFrame.current?.contentWindow;
+    let ready = false;
+    try {
+      ready = !!w && w.document.readyState !== "loading" && w.document.documentElement.scrollHeight > w.innerHeight + 200;
+    } catch {
+      return; /* another origin: no nudge */
+    }
+    if (!ready || !hintOn.current) return;
+    nudged.current = true;
+    // drawn frame by frame: the browser's smooth scroll is unreliable inside a frame
+    const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+    const glide = (from, to, ms, then) => {
+      const t0 = performance.now();
+      const step = (now) => {
+        if (!hintOn.current) return; // the visitor took over
+        const k = Math.min(1, (now - t0) / ms);
+        w.scrollTo(0, from + (to - from) * ease(k));
+        if (k < 1) requestAnimationFrame(step);
+        else then?.();
+      };
+      requestAnimationFrame(step);
+    };
+    glide(0, 180, 700, () => setTimeout(() => glide(180, 0, 700), 350));
+  };
+  useEffect(() => {
+    nudged.current = false;
+    if (!live) return;
+    // try at 1.6 s, then every half second until the page is ready (onLoad also tries)
+    const ids = [1600, 2100, 2600, 3100, 3600, 4600].map((ms) => setTimeout(nudge, ms));
+    return () => ids.forEach(clearTimeout);
+  }, [live]);
   const flagged = work.filter((w) => w.flag);
   const flagCls = (item) => `work-flag${item.flagTone ? ` work-flag--${item.flagTone}` : ""}`;
   useEffect(() => cs?.fontCss?.forEach(loadCss), [cs]);
@@ -325,13 +373,36 @@ export default function Work() {
       </div>
 
       {/* the project's live page, placed over the zoomed media by sphere.js (wide screens) */}
-      <div
-        ref={r.site}
-        className="work__site"
-        hidden={!live}
-        style={live && zoomed?.image ? { backgroundImage: `url("${zoomed.image}")` } : undefined}
-      >
-        {live && <iframe key={live} src={live} title={`${t(zoomed.title)} — ${t({ ko: "사이트 미리보기", en: "Live preview", ru: "Живой просмотр" })}`} />}
+      <div ref={r.site} className="work__site" hidden={!live} onPointerEnter={hideHint}>
+        {live && (
+          <>
+            <div className="work__site-bar" aria-hidden="true">
+              <span className="work__site-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="work__site-addr">{t(zoomed.title)}</span>
+              <span className="work__site-live">LIVE</span>
+            </div>
+            <div className="work__site-view" style={zoomed?.image ? { backgroundImage: `url("${zoomed.image}")` } : undefined}>
+              <iframe
+                ref={liveFrame}
+                key={live}
+                src={live}
+                onLoad={nudge}
+                title={`${t(zoomed.title)} — ${t({ ko: "사이트 미리보기", en: "Live preview", ru: "Живой просмотр" })}`}
+              />
+              <p className={`work__site-hint${hint ? "" : " is-gone"}`} aria-hidden="true">
+                <svg viewBox="0 0 16 24">
+                  <rect x="1" y="1" width="14" height="22" rx="7" />
+                  <path className="work__site-wheel" d="M8 6v4" />
+                </svg>
+                {t({ ko: "스크롤하고 클릭해 보세요", en: "Scroll and click around", ru: "Листайте и нажимайте" })}
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
       {/* floating buttons under the zoomed media (sphere.js moves the wrapper) */}
@@ -382,7 +453,7 @@ export default function Work() {
         </svg>
       </button>
 
-      <div ref={r.overview} className="overview" role="dialog" aria-label={zoomed ? t(zoomed.title) : undefined} hidden={!zoomed}>
+      <div ref={r.overview} className={`overview${live ? " overview--live" : ""}`} role="dialog" aria-label={zoomed ? t(zoomed.title) : undefined} hidden={!zoomed}>
         {zoomed && (
           <div className={`overview__in${cs?.story?.length ? " has-story" : ""}`}>
             <div className="overview__head">

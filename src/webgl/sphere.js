@@ -4,6 +4,9 @@ import { isTouch, reducedMotion, dpr, loadImage, lerp, clamp } from "./media";
 import { loadGif } from "./gif";
 import { isVideo, loadVideo } from "./video";
 
+// live project pages render as a desktop this wide, scaled down to the window (Work.css → .work__site)
+const LIVE_W = 1280;
+
 /*
   Project sphere.
   Planes sit on a Fibonacci sphere and always face the camera. Drag / wheel spin it with inertia,
@@ -576,8 +579,8 @@ export class SphereGallery {
     // projects with their own page show it live there (Work.jsx → isLive): a taller window
     const live = split && !phone && !!z && !!this.ui.isLive?.(z.item);
     if (z && split) {
-      const za = phone || (live ? 0.8 : z.aspect);
-      zh = (phone ? 0.7 : live ? 0.72 : 0.66) * this.H;
+      const za = phone || z.aspect;
+      zh = (phone ? 0.7 : 0.66) * this.H;
       zw = zh * za;
       // text panel takes the left ~56%, the media the right ~44%
       const maxW = this.W * 0.44 - 64;
@@ -586,6 +589,21 @@ export class SphereGallery {
         zh = zw / za;
       }
       zx = (this.W * 0.28 - 16) * this.ovf;
+      if (live) {
+        // live pages: the right half, shaped like a laptop screen (16:10), centred on the text;
+        // kept below the close button and above the buttons
+        const side = Math.min(48, Math.max(16, this.W * 0.04)); // = clamp(16px, 4vw, 48px) in Work.css
+        zw = this.W / 2 - side - 24;
+        zh = zw / 1.6;
+        const room = this.H - 152 - 96;
+        if (zh > room) {
+          zh = room;
+          zw = zh * 1.6;
+        }
+        const top = Math.min(Math.max(152, this.H / 2 - zh / 2), this.H - 96 - zh);
+        zx = (this.W / 2 - side - zw / 2) * this.ovf;
+        zy = (this.H / 2 - top - zh / 2) * this.ovf;
+      }
     } else if (z) {
       const top = 72; // under the fixed header
       zw = this.W - (this.phone ? 32 : 48);
@@ -628,6 +646,7 @@ export class SphereGallery {
       if (k > 0.01) {
         st.style.width = zw + "px";
         st.style.height = zh + "px";
+        st.style.setProperty("--s", (zw / LIVE_W).toFixed(4)); // the page inside is a desktop LIVE_W wide, scaled to fit
         st.style.transform = `translate(${this.W / 2 + zx - zw / 2}px, ${this.H / 2 - zy - zh / 2 + 16 * (1 - k)}px)`;
         st.style.opacity = k;
         st.style.visibility = "visible";
