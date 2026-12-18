@@ -73,6 +73,75 @@
   word-break: keep-all;
   text-wrap: pretty;
 }
+.hero__value {
+  margin-top: var(--sp-16);
+  max-width: 34em;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+}
+/* three picked projects: work is visible in the first seconds */
+.hero__picks {
+  display: flex;
+  gap: var(--sp-12);
+  margin-top: clamp(var(--sp-20), 3.5vh, var(--sp-40));
+  list-style: none;
+}
+.hero__picks > li {
+  flex: 0 0 auto;
+}
+.hero__pick {
+  display: flex;
+  flex-direction: column;
+  width: clamp(150px, 12.5vw, 196px);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.hero__pick img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--line);
+  margin-bottom: var(--sp-8);
+  transition: transform 0.5s var(--ease), opacity 0.3s;
+}
+.hero__pick-title {
+  color: var(--ink);
+  font-weight: 500;
+}
+.hero__pick-cat {
+  color: var(--mute);
+  font-size: 0.8125rem;
+  word-break: keep-all; /* "퍼블리싱" never splits in the middle */
+}
+.hero__pick--all {
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  height: calc(clamp(150px, 12.5vw, 196px) * 0.75);
+  padding: 0 var(--sp-16);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--soft);
+  white-space: nowrap;
+  transition: color 0.3s, border-color 0.3s;
+}
+@media (hover: hover) {
+  .hero__pick:hover img {
+    transform: translateY(-4px);
+  }
+  .hero__pick--all:hover {
+    color: var(--ink);
+    border-color: var(--soft);
+  }
+}
+.hero__pick:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
 .hero__cta {
   display: inline-flex;
   align-items: center;
@@ -97,7 +166,76 @@
   gap: var(--sp-8);
   margin-top: clamp(var(--sp-24), 4vh, var(--sp-40));
 }
-.hero__ctas .hero__cta {
+.hero__ctas .hero__value {
+  margin-top: var(--sp-16);
+  max-width: 34em;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+}
+/* three picked projects: work is visible in the first seconds */
+.hero__picks {
+  display: flex;
+  gap: var(--sp-12);
+  margin-top: clamp(var(--sp-20), 3.5vh, var(--sp-40));
+  list-style: none;
+}
+.hero__picks > li {
+  flex: 0 0 auto;
+}
+.hero__pick {
+  display: flex;
+  flex-direction: column;
+  width: clamp(150px, 12.5vw, 196px);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.hero__pick img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--line);
+  margin-bottom: var(--sp-8);
+  transition: transform 0.5s var(--ease), opacity 0.3s;
+}
+.hero__pick-title {
+  color: var(--ink);
+  font-weight: 500;
+}
+.hero__pick-cat {
+  color: var(--mute);
+  font-size: 0.8125rem;
+  word-break: keep-all; /* "퍼블리싱" never splits in the middle */
+}
+.hero__pick--all {
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  height: calc(clamp(150px, 12.5vw, 196px) * 0.75);
+  padding: 0 var(--sp-16);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--soft);
+  white-space: nowrap;
+  transition: color 0.3s, border-color 0.3s;
+}
+@media (hover: hover) {
+  .hero__pick:hover img {
+    transform: translateY(-4px);
+  }
+  .hero__pick--all:hover {
+    color: var(--ink);
+    border-color: var(--soft);
+  }
+}
+.hero__pick:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+.hero__cta {
   margin-top: 0;
 }
 .hero__cta:focus-visible {
@@ -141,6 +279,30 @@
     margin-top: var(--sp-12);
     font-size: 1.125rem;
     line-height: 1.42;
+  }
+  .hero__value {
+    font-size: 0.9375rem;
+  }
+  /* phones: the cards scroll sideways, edge to edge */
+  .hero__picks {
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--sp-16) * -1);
+    padding-inline: var(--sp-16);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--sp-16);
+  }
+  .hero__picks::-webkit-scrollbar {
+    display: none;
+  }
+  .hero__picks > li {
+    scroll-snap-align: start;
+  }
+  .hero__pick {
+    width: 150px;
+  }
+  .hero__pick--all {
+    height: 112.5px;
   }
 }
 

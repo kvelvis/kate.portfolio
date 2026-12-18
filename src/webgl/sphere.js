@@ -160,6 +160,12 @@ export class SphereGallery {
     // no intro: the projects are already floating in the sphere; the canvas just fades in
     this.skipIntro();
     if (!this.reduced) gsap.fromTo(this.renderer.domElement, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" });
+    // a project asked for before the sphere ever ran (e.g. a card on the first screen)
+    if (this._pendingOpen != null) {
+      const i = this._pendingOpen;
+      this._pendingOpen = null;
+      this.open(i);
+    }
   }
 
   /* ---------------- layout ---------------- */

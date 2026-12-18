@@ -243,6 +243,15 @@ export default function Work() {
     root.current.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     sphere.current?.open(i);
   };
+  // the picked projects on the first screen (Hero.jsx) open here the same way
+  useEffect(() => {
+    const onOpen = (e) => {
+      const i = work.findIndex((w) => w.id === e.detail?.id);
+      if (i >= 0) openFromList(i, { currentTarget: e.detail.el });
+    };
+    addEventListener("work:open", onOpen);
+    return () => removeEventListener("work:open", onOpen);
+  });
   // list hover preview
   const peek = useRef(null);
   const peekImg = useRef(null);
