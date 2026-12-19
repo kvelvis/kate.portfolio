@@ -411,8 +411,8 @@ export default function Work() {
             <div className="work__site-view" style={zoomed?.image ? { backgroundImage: `url("${zoomed.image}")` } : undefined}>
               <iframe
                 ref={liveFrame}
-                key={live}
-                src={live}
+                key={`${live}|${lang}`}
+                src={`${live}${live.includes("?") ? "&" : "?"}lang=${lang}`} /* the project sites follow the portfolio's language */
                 onLoad={nudge}
                 title={`${t(zoomed.title)} — ${t({ ko: "사이트 미리보기", en: "Live preview", ru: "Живой просмотр" })}`}
               />

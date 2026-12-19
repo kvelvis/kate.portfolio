@@ -76,8 +76,9 @@
       signIn({ name: email.split("@")[0], email });
     });
     $("[data-demo]", root).addEventListener("click", () => signIn({
-      name: "김시야", email: "siya@example.com", phone: "010-1234-5678",
-      address: { zip: "06035", addr1: "서울 강남구 가로수길 5 (신사동)", addr2: "3층" },
+      // English sample data when the page is in English
+      name: (window.I18N_T || ((x) => x))("김시야"), email: "siya@example.com", phone: "010-1234-5678",
+      address: { zip: "06035", addr1: (window.I18N_T || ((x) => x))("서울 강남구 가로수길 5 (신사동)"), addr2: (window.I18N_T || ((x) => x))("3층") },
       cards: [{ co: "현대카드", last4: "4821", nick: "", main: true }],
     }));
   }

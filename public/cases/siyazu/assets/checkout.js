@@ -188,11 +188,12 @@
 
   function demoFill({ scroll = true } = {}) {
     const set = (id, v) => { const el = $(id); el.value = v; showError(el, false); };
-    set("#o-name", "김시야"); set("#o-phone", "010-1234-5678"); set("#o-email", "siya@example.com");
-    set("#zip", "06035"); set("#addr1", "서울 강남구 가로수길 5 (신사동)"); set("#addr2", "3층");
+    const T = window.I18N_T || ((x) => x); // English sample data when the page is in English
+    set("#o-name", T("김시야")); set("#o-phone", "010-1234-5678"); set("#o-email", "siya@example.com");
+    set("#zip", "06035"); set("#addr1", T("서울 강남구 가로수길 5 (신사동)")); set("#addr2", T("3층"));
     $("#memo").value = "문 앞에 놓아주세요";
     if (form.pay.value === "card") set("#card", "현대카드");
-    if (form.pay.value === "bank") set("#depositor", "김시야");
+    if (form.pay.value === "bank") set("#depositor", T("김시야"));
     saveDraft();
     refreshErrors();
     if (scroll) $("#sec-pay").scrollIntoView({ block: "start" });

@@ -20,11 +20,13 @@
 
   /* ── Text ── */
   const t = (key, ...args) => { const v = S.t[key] ?? key; return typeof v === "function" ? v(...args) : v; };
-  const L = (obj) => (obj ? obj.ko ?? obj.en ?? "" : "");
+  // English when the portfolio is in English (../i18n.js sets I18N_LANG); the rest of the text is swapped there
+  const EN = window.I18N_LANG === "en";
+  const L = (obj) => (obj ? (EN ? obj.en ?? obj.ko : obj.ko ?? obj.en) ?? "" : "");
   const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW", maximumFractionDigits: 0 });
   const price = (n) => won.format(n);
   const productById = (id) => S.products.find((p) => p.id === id);
-  const colorKo = (c) => c.ko || c.name;
+  const colorKo = (c) => (EN ? c.name : c.ko || c.name);
   const sizeKo = (s) => (s === "F" ? t("sizes").F : s);
   const isSoldOut = (p, colorName, size) => !!p.soldOut?.[colorName]?.includes(size);
   const shipFee = (sub) => (sub >= S.info.freeShip || !sub ? 0 : S.info.shipFee);
@@ -119,7 +121,7 @@
   const hash = (str) => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
   const viewers = (p) => {
     const h = hash(p.id);
-    return h % 3 ? 0 : 3 + ((h >> 4) + new Date().getHours()) % 9;
+    return h % 3 ? 0 : 3 + ((h >>> 4) + new Date().getHours()) % 9; // >>> keeps it positive
   };
 
   function renderBagCount(bump) {
