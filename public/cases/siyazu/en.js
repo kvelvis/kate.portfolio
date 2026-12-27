@@ -121,12 +121,6 @@ window.I18N = {
     "컬렉션 검색": "Search the collection",
     "코트, 니트, 퍼…": "Coats, knits, fur…",
     "퀵뷰": "Quick view",
-    "퍼 재킷을 입은 모델이 달마시안과 함께 테이블에 앉아 있다": "A model in a fur jacket sits at a table with a Dalmatian",
-    "26 윈터 세일": "26 Winter sale",
-    "최대": "Up to",
-    "26 윈터 컬렉션 일부 상품을 한정 기간 동안 할인된 가격으로 만나보세요.": "Selected 26 Winter pieces, reduced for a limited time.",
-    "세일 상품 보기": "Shop the sale",
-    "오늘 하루 보지 않기": "Don’t show again today",
     "장바구니에 담았어요": "Added to your bag",
     "26 윈터 필름 中": "From the 26 Winter film",
 

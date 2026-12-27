@@ -19,11 +19,11 @@ export const profile = {
   lastName: "Vlasova",
   nickname: "케이트",
   year: YEAR,
-  roles: ["Web Designer", "Web Publisher"],
+  roles: ["Web Designer"], // designs and codes her own pages; design comes first
   route: ["Russia", "Busan", "Seoul"],
   intro: {
-    ko: `안녕하세요. 한국에서 ${yearsInKorea}년째 살고 있는 웹디자이너이자 웹퍼블리셔 케이트입니다.`,
-    en: `Hi, I’m Kate. I’m a web designer and web publisher, living in Korea for ${yearsInKorea} years.`,
+    ko: `안녕하세요. 한국에서 ${yearsInKorea}년째 살고 있는 웹디자이너 케이트입니다.`,
+    en: `Hi, I’m Kate. I’m a web designer who builds what I design, living in Korea for ${yearsInKorea} years.`,
     ru: `Привет, я Катя. Я веб-дизайнер и верстальщик, живу в Корее уже ${yearsInKorea} лет.`,
   },
   contacts: [
@@ -90,9 +90,9 @@ export const experience = [
     dates: "2024.02–2024.06",
     current: false,
     duty: {
-      ko: "자사 홈페이지 웹디자인 (Figma → 퍼블리싱) 및 사내 타 사이트 디자인 지원. 회사 경영 악화로 프로젝트가 중단되었고, 이후 회사가 폐업했습니다.",
-      en: "Web design of the company website (Figma → publishing) and design support for the company’s other sites. The projects were stopped as the company’s finances worsened, and it later closed.",
-      ru: "Веб-дизайн сайта компании (Figma → вёрстка) и помощь с дизайном других сайтов компании. Проекты остановили из-за финансовых трудностей, позже компания закрылась.",
+      ko: "자사 홈페이지 웹디자인 (Figma → 퍼블리싱) 및 사내 타 사이트 디자인 지원.",
+      en: "Web design of the company website (Figma → publishing) and design support for the company’s other sites.",
+      ru: "Веб-дизайн сайта компании (Figma → вёрстка) и помощь с дизайном других сайтов компании.",
     },
     closed: true,
     tools: ["Figma", "HTML", "CSS"],
@@ -104,9 +104,9 @@ export const experience = [
     dates: "2024.07–2025.02",
     current: false,
     duty: {
-      ko: "Svelte 대시보드 디자인 및 퍼블리싱, 사내 연동 서비스 사이트 3건 웹디자인 진행. 회사 경영 악화로 프로젝트가 중단되었고, 이후 회사가 폐업했습니다.",
-      en: "Designed and published a Svelte dashboard, and designed 3 connected in-house service sites. The projects were stopped as the company’s finances worsened, and it later closed.",
-      ru: "Дизайн и вёрстка дашборда на Svelte и веб-дизайн трёх связанных внутренних сервисов. Проекты остановили из-за финансовых трудностей, позже компания закрылась.",
+      ko: "Svelte 대시보드 디자인 및 퍼블리싱, 사내 연동 서비스 사이트 3건 웹디자인 진행.",
+      en: "Designed and published a Svelte dashboard, and designed 3 connected in-house service sites.",
+      ru: "Дизайн и вёрстка дашборда на Svelte и веб-дизайн трёх связанных внутренних сервисов.",
     },
     closed: true,
     tools: ["Svelte", "Figma", "HTML", "CSS"],

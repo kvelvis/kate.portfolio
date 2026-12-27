@@ -13,8 +13,8 @@ const mail = links.email && `mailto:${links.email}`;
 const STATUS = { ko: "구직 중 · 프리랜서 가능", en: "Open to work · available for freelance", ru: "Открыта к предложениям и фрилансу" };
 
 const VALUE = {
-  ko: "기획부터 디자인, 반응형 퍼블리싱까지 혼자 완성합니다.",
-  en: "From planning and design to responsive front-end, I build the whole thing myself.",
+  ko: "디자인한 화면은 반응형 퍼블리싱까지 직접 완성합니다.",
+  en: "I design websites and build them myself, responsive on every screen.",
   ru: "Делаю всё сама: от идеи и дизайна до адаптивной вёрстки.",
 };
 // the strongest projects, right on the first screen: a recruiter sees work in the first seconds

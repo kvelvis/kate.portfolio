@@ -1,16 +1,15 @@
 // Projects on the sphere and in the project list.
-// `image` is the still, `gif` the animated preview (decoded by webgl/gif.js).
+// `image` is the picture on the sphere; `gif` (optional) an animated preview (webgl/gif.js, video.js).
 // Text: a string or { ko, en }.
 
-import catPoster from "../assets/video/cat-poster.webp";
+// still screenshots of each site's first screen (no motion: it pulled attention from the work)
 import hanmiImg from "../assets/work/hanmi.jpg";
-import siyazuImg from "../assets/work/siyazu.jpg";
-import catGif from "../assets/work/cat.gif";
-import siyazuGif from "../assets/work/siyazu.gif";
-import feevGif from "../assets/work/feev.gif";
-import danoVideo from "../assets/work/dano.mp4"; // MP4 plays like a GIF (webgl/video.js)
-import cubeGif from "../assets/work/cubehos.gif";
-import lookbookVideo from "../assets/work/lookbook.mp4"; // crossfade of the studio shoot
+import cubeShot from "../assets/work/shot-cube.webp"; // the English version of the site
+import siyazuShot from "../assets/work/shot-siyazu.webp";
+import feevShot from "../assets/work/shot-feev.webp";
+import gattoShot from "../assets/work/shot-gatto.webp";
+import danoShot from "../assets/work/shot-dano.webp";
+import lookbookShot from "../assets/work/shot-lookbook.webp";
 
 // files in public/ (the site may live in a sub-folder, e.g. GitHub Pages)
 const pub = (path) => import.meta.env.BASE_URL + path;
@@ -22,8 +21,7 @@ const all = [
     title: { ko: "큐브성형외과의원", en: "Cube Clinic" },
     category: { ko: "메디컬", en: "Medical" },
     year: "2026",
-    gif: cubeGif,
-    image: pub("cases/cubehospital/img/photos/welcome-ko-1600.jpg"),
+    image: cubeShot,
     href: "/cases/cubehospital/index.html",
     caseStudy: "cube",
     desc: {
@@ -52,8 +50,7 @@ const all = [
     title: { ko: "시야주", en: "Siyazu", ru: "Siyazu" },
     category: { ko: "리디자인 · 커머스", en: "Redesign · Commerce", ru: "Редизайн · e-commerce" },
     year: "2026",
-    image: siyazuImg,
-    gif: siyazuGif,
+    image: siyazuShot,
     href: "/cases/siyazu/index.html",
     caseStudy: "siyazu",
     // marked on the sphere caption, the project panel and the list
@@ -69,8 +66,7 @@ const all = [
     title: { ko: "AI 룩북", en: "AI Lookbook", ru: "ИИ-лукбук" },
     category: { ko: "AI 비주얼 · 패션", en: "AI visuals · Fashion", ru: "ИИ-визуал · мода" },
     year: "2026",
-    image: pub("cases/lookbook/img/studio-sofa.webp"),
-    gif: lookbookVideo,
+    image: lookbookShot,
     href: "",
     caseStudy: "lookbook",
     flag: { ko: "AI 이미지", en: "AI imagery", ru: "ИИ-изображения" },
@@ -86,7 +82,7 @@ const all = [
     title: { ko: "단어", en: "Dano", ru: "Dano" },
     category: { ko: "앱 · Weavy, Kling", en: "App · Weavy, Kling", ru: "Приложение · Weavy, Kling" },
     year: "2026",
-    gif: danoVideo,
+    image: danoShot,
     href: "",
     caseStudy: "dano",
     flag: { ko: "개인 프로젝트", en: "Personal project", ru: "Личный проект" },
@@ -102,8 +98,7 @@ const all = [
     title: "FEEV",
     category: { ko: "리디자인 · 캠페인", en: "Redesign · Campaign", ru: "Редизайн · кампания" },
     year: "2026",
-    image: pub("cases/feev/img/web/main-girl-1376.webp"),
-    gif: feevGif,
+    image: feevShot,
     href: "/cases/feev/index.html",
     caseStudy: "feev",
     desc: {
@@ -117,8 +112,7 @@ const all = [
     title: { ko: "묘한 커피", en: "Myohan Coffee", ru: "Myohan Coffee" },
     category: { ko: "브랜딩 · 웹사이트", en: "Branding · Website", ru: "Брендинг · сайт" },
     year: "2026",
-    image: catPoster,
-    gif: catGif,
+    image: gattoShot,
     href: "/cases/cat cafe/renew/index.html",
     caseStudy: "gatto",
     flag: { ko: "로고 · 브랜딩", en: "Logo & branding", ru: "Логотип и брендинг" },

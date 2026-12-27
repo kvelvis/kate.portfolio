@@ -61,9 +61,9 @@ function portfolioText(url) {
 function staticHtml(url) {
   const { projects, jobs, skills } = portfolioText(url)
   return `<div class="static-copy">
-<h1>케이트 Kate (Ekaterina Vlasova) — 웹디자이너 · 웹퍼블리셔</h1>
-<p>${esc(ko(profile.intro))} 기획부터 디자인, 반응형 퍼블리싱까지 혼자 완성합니다. 서울 거주, 구직 중 · 프리랜서 가능.</p>
-<p>Web designer and web publisher in Seoul, ${esc(profile.intro.en.match(/\d+ years/)?.[0] || '')} in Korea. Korean TOPIK 6, English TOEIC 875, Russian native. Open to work.</p>
+<h1>케이트 Kate (Ekaterina Vlasova) — 웹디자이너 (퍼블리싱 가능)</h1>
+<p>${esc(ko(profile.intro))} 디자인한 화면은 반응형 퍼블리싱까지 직접 완성합니다. 서울 거주, 구직 중 · 프리랜서 가능.</p>
+<p>Web designer in Seoul who also builds what she designs (HTML, CSS, JavaScript, React), ${esc(profile.intro.en.match(/\d+ years/)?.[0] || '')} in Korea. Korean TOPIK 6, English TOEIC 875, Russian native. Open to work.</p>
 <h2>프로젝트</h2>
 ${projects
   .map(
@@ -87,9 +87,9 @@ ${projects
 }
 function llmsTxt(url) {
   const { projects, jobs, skills } = portfolioText(url)
-  return `# 케이트 Kate (Ekaterina Vlasova) — 웹디자이너 · 웹퍼블리셔
+  return `# 케이트 Kate (Ekaterina Vlasova) — 웹디자이너 (퍼블리싱 가능)
 
-> ${ko(profile.intro)} 기획부터 디자인, 반응형 퍼블리싱까지 혼자 완성합니다. 서울 거주, 구직 중 · 프리랜서 가능. Korean TOPIK 6, English TOEIC 875, Russian native.
+> ${ko(profile.intro)} 디자인한 화면은 반응형 퍼블리싱까지 직접 완성합니다. 서울 거주, 구직 중 · 프리랜서 가능. Korean TOPIK 6, English TOEIC 875, Russian native.
 
 ## 프로젝트
 ${projects.map((p) => `- ${p.link ? `[${p.title}](${p.link})` : p.title}: ${p.category}. ${p.desc} ${p.role ? `역할: ${p.role}. ` : ''}${p.tools ? `도구: ${p.tools}. ` : ''}${p.story}`).join('\n')}

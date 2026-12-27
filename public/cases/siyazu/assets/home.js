@@ -188,25 +188,5 @@
   }));
 
 
-  /* Sale popup: once per visit, when the collection comes into view; "오늘 하루 보지 않기" hides it until tomorrow */
-  function initPromo() {
-    const dlg = $("#promo"); if (!dlg) return;
-    const today = new Date().toDateString();
-    const seen = () => { try { return sessionStorage.getItem("siyazu-promo") || localStorage.getItem("siyazu-promo-skip") === today; } catch { return false; } };
-    if (seen()) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting || seen() || $$("dialog[open]").length) return;
-      io.disconnect();
-      try { sessionStorage.setItem("siyazu-promo", "1"); } catch { /* private mode */ }
-      SZ.openDialog(dlg, document.activeElement);
-    }, { threshold: 0.25 });
-    io.observe($("#shop"));
-    $("[data-promo-skip]", dlg).addEventListener("click", () => {
-      try { localStorage.setItem("siyazu-promo-skip", today); } catch { /* private mode */ }
-      dlg.close();
-    });
-  }
-  initPromo();
-
   initTrail();
 })();
