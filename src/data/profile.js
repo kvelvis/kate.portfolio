@@ -80,6 +80,12 @@ export const skillGroups = [
   },
 ];
 
+// Figma file with the Spowars and Yansoft work (both companies closed, the sites are gone)
+const SPOWARS_YANSOFT_FIGMA = {
+  href: "https://www.figma.com/design/aFn7is3U7aiXSIw1uaOCnY/%EC%8A%A4%ED%8F%AC%EC%9B%8C%EC%A6%88-%EC%96%80%EC%86%8C%ED%94%84%ED%8A%B8-%EC%9E%91%EC%97%85-%EB%AA%A8%EC%9D%8C?node-id=13-242&t=tnIXjiYyQEYPmHEZ-1",
+  label: { ko: "작업 모음 · Figma", en: "Work samples · Figma", ru: "Подборка работ · Figma" },
+};
+
 // Most recent first. Status tag: current → "재직 중" / "프리랜서 · 진행 중", closed → "회사 폐업",
 // otherwise "퇴사"; noStatus hides it.
 export const experience = [
@@ -95,6 +101,7 @@ export const experience = [
       ru: "Веб-дизайн сайта компании (Figma → вёрстка) и помощь с дизайном других сайтов компании.",
     },
     closed: true,
+    link: SPOWARS_YANSOFT_FIGMA,
     tools: ["Figma", "HTML", "CSS"],
   },
   {
@@ -109,6 +116,7 @@ export const experience = [
       ru: "Дизайн и вёрстка дашборда на Svelte и веб-дизайн трёх связанных внутренних сервисов.",
     },
     closed: true,
+    link: SPOWARS_YANSOFT_FIGMA,
     tools: ["Svelte", "Figma", "HTML", "CSS"],
   },
   {

@@ -263,7 +263,8 @@ export const caseStudies = {
       },
     ],
     links: {
-      figma: "https://www.figma.com/design/IjAFYLyug2kmbARN4lkj9C/CUBE-%EC%84%B1%ED%98%95%EC%99%B8%EA%B3%BC---%EC%98%A8%EC%9C%A0%EC%B9%98%EA%B3%BC?node-id=1-2572&t=f3RU4OdXW18FoLDY-1",
+      figma: "https://www.figma.com/design/IjAFYLyug2kmbARN4lkj9C/CUBE-%EC%84%B1%ED%98%95%EC%99%B8%EA%B3%BC---%EC%98%A8%EC%9C%A0%EC%B9%98%EA%B3%BC?node-id=1-2572&t=dslv7KbpqQW3RxX4-1",
+      figmaButton: true, // Figma button next to "사이트 바로가기" (the design: screens, booking components, style guide)
     },
   },
 };

@@ -203,17 +203,20 @@ export class Badge {
     this.camera.far = this.camera.position.z * 4;
     this.camera.updateProjectionMatrix();
 
-    // phones: badge hangs in the upper part, the text sits below it.
+    // phones: badge hangs just under the header, sized from the window (not the hero, which grows
+    // with its text), and the text starts below it: .hero__copy padding-top in Hero.css uses the
+    // same numbers (max(76px, 10svh) + clamp(200px, 30svh, 290px)), keep them in step.
     // wider screens: badge hangs in the right half, the text takes the left half.
     const phone = (this.phone = W <= 720);
-    this.cardH = phone ? clamp(H * 0.36, 230, 360) : clamp(Math.min(H * 0.6, (W * 0.34) / ASPECT), 300, 640);
+    const V = Math.min(H, document.documentElement.clientHeight || innerHeight);
+    this.cardH = phone ? clamp(V * 0.3, 200, 290) : clamp(Math.min(H * 0.6, (W * 0.34) / ASPECT), 300, 640);
     this.cardW = this.cardH * ASPECT;
     this.front.scale.set(this.cardW, this.cardH, 1);
     this.back.scale.set(this.cardW, this.cardH, 1);
     this.front.position.y = this.back.position.y = -this.cardH / 2;
     this.ribbonW = this.cardW * 0.19;
     const cx = phone ? W * 0.14 : W * 0.24;
-    const cy = phone ? H * 0.2 : -H * 0.02; // card centre, world y (up)
+    const cy = phone ? H / 2 - Math.max(76, V * 0.1) - this.cardH / 2 : -H * 0.02; // card centre, world y (up)
     this.anchor = { x: cx, y: H / 2 + 40 };
     const clipTop = cy + this.cardH / 2;
     this.ropeLen = this.anchor.y - clipTop;

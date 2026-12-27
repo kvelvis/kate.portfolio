@@ -267,7 +267,8 @@
 @media (max-width: 720px) {
   .hero__copy {
     justify-content: flex-end;
-    padding: var(--sp-96) var(--sp-16) var(--sp-96);
+    /* text starts below the hanging badge (same numbers as the phone layout in webgl/badge.js) */
+    padding: calc(max(76px, 10svh) + clamp(200px, 30svh, 290px) + var(--sp-32)) var(--sp-16) var(--sp-96);
   }
   .hero__meta {
     margin-bottom: var(--sp-16);

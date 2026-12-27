@@ -440,7 +440,7 @@ export default function Work() {
             {t(cs.links.casePageLabel || { ko: "케이스 스터디", en: "Case study", ru: "Кейс" })} <span aria-hidden="true">↗</span>
           </a>
         )}
-        {cs?.links?.casePage && cs?.links?.figma && (
+        {cs?.links?.figma && (cs?.links?.casePage || cs?.links?.figmaButton) && (
           <a {...go(zoomed, "Figma")} className="work__go work__go--ghost" href={cs.links.figma} target="_blank" rel="noopener noreferrer">
             Figma <span aria-hidden="true">↗</span>
           </a>
