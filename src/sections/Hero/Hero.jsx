@@ -20,9 +20,9 @@ const VALUE = {
 // the strongest projects, right on the first screen: a recruiter sees work in the first seconds
 // `did`: what I made, in a few words (the category alone doesn't say it)
 const PICKS = [
-  { id: "siyazu", did: { ko: "쇼핑몰 리디자인 · 퍼블리싱", en: "Store redesign · front-end", ru: "Редизайн магазина · вёрстка" } },
-  { id: "feev", did: { ko: "캠페인 사이트 리디자인 · 퍼블리싱", en: "Campaign site redesign · front-end", ru: "Редизайн сайта кампании · вёрстка" } },
+  { id: "cube", did: { ko: "병원 웹사이트 기획 · 디자인 · 퍼블리싱", en: "Clinic website: design, front-end, booking", ru: "Сайт клиники: дизайн, вёрстка, онлайн-запись" } },
   { id: "axisy", did: { ko: "360° 캠페인 기획 · 비주얼 · 랜딩", en: "360° campaign: idea, visuals, landing", ru: "360°-кампания: идея, визуал, лендинг" } },
+  { id: "siyazu", did: { ko: "쇼핑몰 리디자인 · 퍼블리싱", en: "Store redesign · front-end", ru: "Редизайн магазина · вёрстка" } },
 ]
   .map((p) => ({ ...work.find((w) => w.id === p.id), did: p.did }))
   .filter((w) => w.title);

@@ -227,18 +227,38 @@ export const caseStudies = {
   },
   cube: {
     title: "Cube Clinic",
-    titleEn: { ko: "큐브성형외과 · 가상 브랜드 웹사이트", en: "Cube Plastic Surgery · fictional clinic website", ru: "Cube Plastic Surgery · сайт вымышленной клиники" },
+    titleEn: { ko: "큐브성형외과 · 가상 브랜드 웹사이트", en: "Cube Plastic Surgery · fictional clinic website" },
     period: { ko: "2026.11", en: "2026.11" },
     tools: ["HTML", "CSS", "JavaScript", "Weavy", "Figma"],
     lighthouse: 100, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
-    credits: [{ label: { ko: "참고한 병원 사이트", en: "Reference clinic site", ru: "Сайт клиники-референса" }, value: "https://www.cubeps.com/", href: "https://www.cubeps.com/" }],
+    credits: [{ label: { ko: "참고한 병원 사이트", en: "Reference clinic site" }, value: "https://www.cubeps.com/", href: "https://www.cubeps.com/" }],
     story: [
       {
-        title: { ko: "컨셉", en: "Concept", ru: "Концепция" },
+        title: { ko: "컨셉", en: "Concept" },
         text: {
-          ko: "성형외과 웹디자인 채용이 많아, 이 분야에 실제로 필요한 사이트를 직접 만들었습니다. 어느 화면에서든 상담 예약과 전화가 바로 보이게 했고, 사진은 모두 AI로 새로 만들었습니다. 완성 후 Figma에서 토큰·컴포넌트로 정리해, 모드만 바꿔 치과 버전까지 확장했습니다.",
-          en: "Plastic surgery clinics hire a lot of web designers, so I built the kind of site they actually need. Booking and calling are visible on every screen, and every photo is newly made with AI. Afterwards I organised it in Figma as tokens and components, so switching one mode turns it into a dental clinic site.",
-          ru: "Клиники пластической хирургии часто ищут веб-дизайнеров, поэтому я сделала такой сайт, какой им действительно нужен. Запись и звонок видны на любом экране, все фото заново сделаны ИИ. Потом я разложила сайт в Figma на токены и компоненты: сменив один режим, получаем сайт стоматологии.",
+          ko: "성형외과를 찾는 사람이 궁금한 정보를 쉽게 확인하고, 망설임 없이 상담 예약까지 이어지도록 설계했습니다. 메뉴는 의료진, 성형 클리닉, 피부 클리닉, 자주 묻는 질문, 오시는 길 다섯 가지로 줄였고, 시술마다 소요 시간과 회복 기간, 전후 사진 창을 함께 보여줘 한 페이지에서 비교하고 카드에서 바로 예약할 수 있습니다. 사진은 모두 AI로 새로 만들었습니다.",
+          en: "A site where people looking for a plastic surgery clinic find what they want to know quickly and go on to book a consultation without hesitating. The menu has just five items: doctor, surgery, skin care, FAQ and directions. Each treatment shows how long it takes, the recovery time and a before-and-after window, so treatments can be compared on one page and booked straight from their card. Every photo is newly made with AI.",
+        },
+      },
+      {
+        title: { ko: "상담 예약", en: "Booking" },
+        text: {
+          ko: "예약 창은 스크롤을 내리면 오른쪽 아래 버튼으로 접혀 콘텐츠를 가리지 않고, 창이 버튼 속으로 줄어드는 애니메이션으로 어디로 갔는지 바로 알 수 있습니다. 입력은 '시술·일정'과 '연락처 확인' 두 단계로 나눠 스크롤 없이 끝나고, 가장 빠른 진료일이 미리 선택되어 있습니다. 빠진 칸은 그 자리에서 바로 표시되고, 휴대폰 인증으로 잘못된 번호를 막으며, 연락받을 방법은 직접 고를 수 있습니다.",
+          en: "As you scroll, the booking card folds into a button in the bottom-right corner, so it never covers the content; it shrinks into the button, so you can see where it went. The form has two steps, ‘treatment and time’ and ‘your contact’, so it fits without scrolling, and the earliest open day is already picked. A missing field is marked right where it is, a text-message code confirms the phone number, and patients choose how they want to be contacted.",
+        },
+      },
+      {
+        title: { ko: "외국인 환자", en: "Patients from abroad" },
+        text: {
+          ko: "한국어와 영어를 지원하고, 언어에 따라 메인 모델 사진도 바뀝니다. 해외 번호는 국가 번호를 고를 수 있고, 연락 방법에 WhatsApp이 추가됩니다.",
+          en: "The site is in Korean and English, and the main model photo changes with the language. A foreign number gets a country code picker, and WhatsApp is added as a way to be contacted.",
+        },
+      },
+      {
+        title: { ko: "의료광고 규정", en: "Medical advertising rules" },
+        text: {
+          ko: "의료법에 맞춰 수상 경력과 효과를 보장하는 표현은 빼고, 부작용 안내와 개인정보 수집·이용 동의를 넣었습니다. 메인 사진에는 AI로 만든 가상 모델이라는 안내를 달았습니다.",
+          en: "Following Korea’s Medical Service Act, awards and wording that promises results are left out, and a side-effect notice and consent to the use of personal data are included. The main photo is labelled as an AI-generated model.",
         },
       },
     ],

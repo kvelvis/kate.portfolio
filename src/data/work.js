@@ -18,6 +18,20 @@ const pub = (path) => import.meta.env.BASE_URL + path;
 // `hidden: true` keeps a project in the file but off the site
 const all = [
   {
+    id: "cube",
+    title: { ko: "큐브성형외과의원", en: "Cube Clinic" },
+    category: { ko: "메디컬", en: "Medical" },
+    year: "2026",
+    gif: cubeGif,
+    image: pub("cases/cubehospital/img/photos/welcome-ko-1600.jpg"),
+    href: "/cases/cubehospital/index.html",
+    caseStudy: "cube",
+    desc: {
+      ko: "가상의 성형외과 웹사이트 · 어느 화면에서든 바로 상담 예약, 휴대폰 인증까지.",
+      en: "A website for a fictional plastic surgery clinic · book from anywhere on the page, with phone verification.",
+    },
+  },
+  {
     id: "axisy",
     title: { ko: "AXIS-Y 캠페인", en: "AXIS-Y Campaign", ru: "Кампания AXIS-Y" },
     category: { ko: "캠페인 · 뷰티", en: "Campaign · Beauty", ru: "Кампания · бьюти" },
@@ -31,6 +45,23 @@ const all = [
       ko: "AXIS-Y 세럼의 러시아 시장용 360° 캠페인 콘셉트 · 기획부터 디자인까지 1인 작업.",
       en: "A 360° campaign concept for an AXIS-Y serum in Russia · from idea to design, solo.",
       ru: "Концепт 360°-кампании сыворотки AXIS-Y для России · от идеи до дизайна, в одиночку.",
+    },
+  },
+  {
+    id: "siyazu",
+    title: { ko: "시야주", en: "Siyazu", ru: "Siyazu" },
+    category: { ko: "리디자인 · 커머스", en: "Redesign · Commerce", ru: "Редизайн · e-commerce" },
+    year: "2026",
+    image: siyazuImg,
+    gif: siyazuGif,
+    href: "/cases/siyazu/index.html",
+    caseStudy: "siyazu",
+    // marked on the sphere caption, the project panel and the list
+    flag: { ko: "결제까지 구현", en: "Checkout included", ru: "С оформлением заказа" },
+    desc: {
+      ko: "패션 브랜드 쇼핑몰 리디자인 · PC에서도 편하게 찾고 주문까지.",
+      en: "A fashion store redesign · easy to browse and order on a computer too.",
+      ru: "Редизайн магазина модного бренда · удобно искать и заказывать и с компьютера.",
     },
   },
   {
@@ -67,23 +98,6 @@ const all = [
     },
   },
   {
-    id: "siyazu",
-    title: { ko: "시야주", en: "Siyazu", ru: "Siyazu" },
-    category: { ko: "리디자인 · 커머스", en: "Redesign · Commerce", ru: "Редизайн · e-commerce" },
-    year: "2026",
-    image: siyazuImg,
-    gif: siyazuGif,
-    href: "/cases/siyazu/index.html",
-    caseStudy: "siyazu",
-    // marked on the sphere caption, the project panel and the list
-    flag: { ko: "결제까지 구현", en: "Checkout included", ru: "С оформлением заказа" },
-    desc: {
-      ko: "패션 브랜드 쇼핑몰 리디자인 · PC에서도 편하게 찾고 주문까지.",
-      en: "A fashion store redesign · easy to browse and order on a computer too.",
-      ru: "Редизайн магазина модного бренда · удобно искать и заказывать и с компьютера.",
-    },
-  },
-  {
     id: "feev",
     title: "FEEV",
     category: { ko: "리디자인 · 캠페인", en: "Redesign · Campaign", ru: "Редизайн · кампания" },
@@ -113,21 +127,6 @@ const all = [
       ko: "고양이 입양 카페 브랜딩 & 웹사이트 · 고양이를 보고 바로 만남 예약.",
       en: "Branding and a website for a cat-adoption café · see a cat, book a visit.",
       ru: "Брендинг и сайт кафе, где берут котов из приюта · посмотреть кота и записаться на встречу.",
-    },
-  },
-  {
-    id: "cube",
-     title: { ko: "큐브성형외과의원", en: "Cube Clinic", ru: "Cube Clinic" },
-    category: { ko: "메디컬", en: "Medical", ru: "Медицина" },
-    year: "2026",
-    gif: cubeGif,
-    image: pub("cases/cubehospital/img/photos/welcome-bg-1600.jpg"),
-    href: "/cases/cubehospital/index.html",
-    caseStudy: "cube",
-    desc: {
-      ko: "가상의 성형외과 웹사이트 · 첫 화면에서 바로 상담 예약.",
-      en: "A website for a fictional plastic surgery clinic · book a consultation from the first screen.",
-      ru: "Сайт вымышленной клиники пластической хирургии · запись на консультацию с первого экрана.",
     },
   },
   {

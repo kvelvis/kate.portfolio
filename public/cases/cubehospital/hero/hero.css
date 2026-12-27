@@ -65,7 +65,7 @@
   --hdr-h: 76px;
   --ease: cubic-bezier(.22, .61, .36, 1);
   --shadow-card: 0 30px 80px -44px rgba(29, 36, 32, .35);
-  --z-canvas: 0; --z-text: 2; --z-hdr: 50; --z-sticky: 60;
+  --z-canvas: 0; --z-text: 2; --z-hdr: 50; --z-booking: 60;
 }
 
 [data-theme="night"] {
@@ -191,7 +191,10 @@ html.lenis, html.lenis body { height: auto; }
   height: var(--hdr-h); padding-inline: var(--gutter);
   display: flex; align-items: center; justify-content: space-between; gap: var(--sp-24);
 }
-.hdr__logo { display: flex; align-items: baseline; gap: var(--sp-12); min-height: 44px; align-items: center; }
+.hdr__logo { display: flex; align-items: baseline; gap: var(--sp-12); min-height: 44px; align-items: center; flex: none; }
+/* nothing in the header ever wraps: items hide instead (see the breakpoints below) */
+.hdr__word, .hdr__ko, .nav a, .hdr__tel, .hdr__cta .btn { white-space: nowrap; }
+.hdr__cta { flex: none; }
 .hdr__word { font: 300 1.75rem/1 var(--font-latin); letter-spacing: .18em; color: var(--ink); }
 .hdr__ko { font-size: .8125rem; color: var(--muted); letter-spacing: .02em; padding-left: var(--sp-12); border-left: 1px solid var(--line-strong); }
 
@@ -211,8 +214,12 @@ html.lenis, html.lenis body { height: auto; }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-@media (max-width: 1080px) {
-  .nav, .hdr__tel { display: none; }
+/* the phone number and the small Korean name go first, then the menu folds into the burger */
+@media (max-width: 1320px) {
+  .hdr__tel, .hdr__ko { display: none; }
+}
+@media (max-width: 1180px) {
+  .nav { display: none; }
   .burger { display: block; }
   .nav.open {
     display: flex; flex-direction: column; gap: 0;

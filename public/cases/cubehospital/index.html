@@ -10,11 +10,15 @@
 <!-- favicon: simple "C" monogram (no real logo) -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F4A3F'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23F2F4F0'%3EC%3C/text%3E%3C/svg%3E">
 
-<!-- Open Graph — replace og-image with a real 1200×630 render of the final sculpture -->
+<!-- Open Graph — og-image.jpg is a 1200×630 crop of the welcome photo; link previews need an absolute URL -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="큐브성형외과 — 본래의 나를, 가장 조화롭게">
+<meta property="og:title" content="큐브성형외과 — 눈·코 성형과 피부 진료">
 <meta property="og:description" content="큐브성형외과: 눈·코 성형과 피부 진료. (가상 포트폴리오 프로젝트)">
-<meta property="og:image" content="img/hero/og-image.jpg">
+<meta property="og:url" content="https://kvelvis.github.io/kate.portfolio/cases/cubehospital/index.html">
+<meta property="og:image" content="https://kvelvis.github.io/kate.portfolio/cases/cubehospital/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="큐브성형외과 모델 이미지">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Fonts: Hahmlet (headings and Latin accents) from Google Fonts —
@@ -52,8 +56,20 @@
       <a href="#location">오시는 길</a>
     </nav>
     <div class="hdr__cta">
+      <!-- language: reloads the page with ?lang= (../i18n.js swaps the Korean text for en.js) -->
+      <div class="lang" id="lang">
+        <button type="button" class="lang__btn" id="langBtn" aria-expanded="false" aria-controls="langMenu" aria-label="언어 선택">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span id="langCur">KO</span>
+          <svg class="lang__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang__menu" id="langMenu" hidden>
+          <li><a href="?lang=ko" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li>
+          <li><a href="?lang=en" lang="en" hreflang="en" data-lang="en">English</a></li>
+        </ul>
+      </div>
       <a href="tel:0200000000" class="hdr__tel">02-0000-0000</a>
-      <a href="#booking" class="btn btn--primary btn--sm">상담 예약</a>
+      <a href="#booking" class="btn btn--primary btn--sm" data-open-booking>상담 예약</a>
       <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -61,61 +77,16 @@
 
 <main id="top">
 
-<!-- ============ WELCOME + BOOKING ============ -->
+<!-- ============ WELCOME ============ -->
 <section class="section welcome" id="welcome" tabindex="-1">
-  <!-- background photo: img/photos/welcome-bg.jpg (set in site.css) -->
+  <!-- background photo: img/photos/welcome-ko-*.jpg / welcome-en-*.jpg by language (set in site.css) -->
   <div class="wrap welcome-grid">
     <div class="welcome-copy rv">
       <h1 class="h2">눈·코 성형과<br>피부 진료</h1>
       <p class="lead">주름·쁘띠 시술, 점 제거, 여드름 치료도 합니다.</p>
     </div>
-
-
-    <div class="booking rv" id="booking">
-      <form id="bookForm" novalidate>
-        <h2 class="h3">방문 상담 예약</h2>
-        <p class="sub">원하시는 날짜를 남겨주시면 확인 후 연락드립니다.</p>
-
-        <div class="seg" role="group" aria-label="진료 분야">
-          <button type="button" class="on" data-cat="surgery">성형</button>
-          <button type="button" data-cat="skin">피부</button>
-        </div>
-
-        <div class="field">
-          <label for="proc">관심 시술</label>
-          <select id="proc" name="proc"></select>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="name">성함</label>
-            <input id="name" name="name" placeholder="홍길동" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="phone">연락처</label>
-            <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel">
-          </div>
-        </div>
-        <div class="field">
-          <label for="date">희망 날짜</label>
-          <input id="date" name="date" type="date">
-        </div>
-        <div class="field">
-          <span class="field__label" id="slotsLabel">희망 시간</span>
-          <div class="slots" id="slots" role="group" aria-labelledby="slotsLabel"><div class="slots-empty">날짜를 먼저 선택해 주세요</div></div>
-        </div>
-        <label class="agree"><input type="checkbox" id="agree"> 상담 예약을 위한 개인정보 수집·이용에 동의합니다.</label>
-        <button class="btn btn--primary btn--block" type="submit">예약 신청하기</button>
-        <div class="err" id="err" role="alert"></div>
-      </form>
-
-      <div class="booking-done" aria-live="polite">
-        <div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <h2 class="h3">예약 신청이 접수되었습니다</h2>
-        <p id="doneText"></p>
-        <button class="btn btn--ghost" type="button" id="again">다시 예약하기</button>
-      </div>
-    </div>
   </div>
+  <p class="welcome__model">본 이미지는 AI로 생성한 가상 모델 이미지입니다</p>
 </section>
 
 <!-- ============ DOCTOR ============ -->
@@ -131,7 +102,6 @@
         <li>한결대학교 의과대학 졸업</li>
         <li>한결대학교병원 성형외과 전공의 수료</li>
         <li>前 서온성형외과 진료원장</li>
-        <li>2024 올해의 의료인상 수상</li>
         <li>2025 아시아 미용성형 학술포럼 초청 연자</li>
       </ul>
     </div>
@@ -143,7 +113,7 @@
   <div class="wrap">
     <div class="section__head section__head--split rv">
       <h2 class="h2">어떤 진료를<br>받을 수 있나요?</h2>
-      <p class="lead">시술마다 걸리는 시간과 회복 기간을 함께 적었습니다. 정확한 일정은 상담에서 얼굴과 피부 상태를 보고 안내드립니다.</p>
+      <p class="lead">시술마다 걸리는 시간과 보통의 회복 기간을 함께 적었습니다. 회복 기간은 사람마다 다르며, 정확한 일정은 상담에서 얼굴과 피부 상태를 보고 안내드립니다.</p>
     </div>
 
     <div class="tabs" id="clinicTabs" role="tablist" aria-label="클리닉 선택">
@@ -157,10 +127,10 @@
         <div class="pic"><img src="img/photos/clinic-surgery.jpg" alt="수술실에서 집중하는 성형외과 전문의" width="1005" height="1100" loading="lazy" decoding="async" style="object-position:60% 35%"></div>
         <div class="txt">
           <h3 class="h3">눈이나 코 하나만 보지 않고,<br>얼굴 전체 비율부터 봅니다</h3>
-          <p>같은 쌍커풀이라도 얼굴형과 눈썹 위치에 따라 어울리는 라인이 다릅니다.</p>
+          <p>같은 쌍꺼풀이라도 얼굴형과 눈썹 위치에 따라 어울리는 라인이 다릅니다.</p>
           <div class="feats">
             <div class="feat"><span class="ico" data-icon="proportion"></span><span>얼굴 전체 비율을 고려한 맞춤 디자인</span></div>
-            <div class="feat"><span class="ico" data-icon="natural"></span><span>티 나지 않는 자연스러운 변화</span></div>
+            <div class="feat"><span class="ico" data-icon="natural"></span><span>원하는 변화의 정도를 상담에서 함께 정합니다</span></div>
             <div class="feat"><span class="ico" data-icon="care"></span><span>수술한 원장이 경과까지 직접 확인</span></div>
           </div>
         </div>
@@ -173,8 +143,8 @@
       <div class="clinic-intro">
         <div class="pic"><img src="img/photos/clinic-skin.jpg" alt="맑은 피부 톤의 인물" width="1100" height="821" loading="lazy" decoding="async" style="object-position:70% 30%"></div>
         <div class="txt">
-          <h3 class="h3">수술 없이도<br>인상은 달라집니다</h3>
-          <p>피부톤, 결, 탄력만 정리해도 훨씬 밝아 보입니다. 대부분 시술 당일 일상으로 돌아갈 수 있습니다.</p>
+          <h3 class="h3">수술 없이 받는<br>피부 시술</h3>
+          <p>피부톤, 결, 탄력, 색소 고민을 피부 상태에 맞춰 진료합니다. 시술별 회복 기간은 아래에 함께 적었습니다.</p>
           <div class="feats">
             <div class="feat"><span class="ico" data-icon="combo"></span><span>피부 상태에 맞춘 레이저 조합</span></div>
             <div class="feat"><span class="ico" data-icon="layers"></span><span>색소·잡티·홍조·모공을 한 번에 상담</span></div>
@@ -184,6 +154,11 @@
       </div>
       <div class="procs" id="procSkin"></div>
     </div>
+
+    <aside class="notice rv" aria-labelledby="noticeTitle">
+      <h3 id="noticeTitle">수술·시술 전에 꼭 확인해 주세요</h3>
+      <p>모든 수술과 시술은 개인에 따라 부기, 멍, 통증, 염증, 흉터, 비대칭, 감각 저하 등의 부작용이 생길 수 있으며, 효과와 회복 기간에도 개인차가 있습니다. 부작용과 주의사항은 수술·시술 전 상담에서 자세히 설명드립니다.</p>
+    </aside>
   </div>
 </section>
 
@@ -206,10 +181,10 @@
     <h2 class="h2 rv">자주 묻는 질문</h2>
     <div class="faq-list rv">
       <details><summary>상담 비용이 있나요?</summary><p>첫 상담은 무료입니다. 원장 상담 후 시술 내용과 비용을 함께 안내드립니다.</p></details>
-      <details><summary>예약 없이 가도 되나요?</summary><p>가능하지만 대기가 길어질 수 있습니다. 위 예약 폼이나 전화, 카카오톡으로 미리 예약해 주세요.</p></details>
-      <details><summary>상담 당일에 수술할 수 있나요?</summary><p>수술은 상담과 검사 후 다른 날로 잡습니다. 보톡스, 필러, 레이저 같은 시술은 당일에도 가능합니다.</p></details>
+      <details><summary>예약 없이 가도 되나요?</summary><p>가능하지만 대기가 길어질 수 있습니다. 상담 예약 버튼이나 전화, 카카오톡으로 미리 예약해 주세요.</p></details>
+      <details><summary>상담 당일에 수술할 수 있나요?</summary><p>수술은 상담과 검사 후 다른 날로 잡습니다. 보툴리눔 톡신, 필러, 레이저 같은 시술은 당일에도 가능합니다.</p></details>
       <details><summary>실밥은 언제 푸나요?</summary><p>눈 성형은 5–7일, 코 성형은 7일 전후에 내원해 제거합니다.</p></details>
-      <details><summary>회복 중에 출근할 수 있나요?</summary><p>눈 성형은 실밥을 푼 뒤, 코 성형은 2주 정도 지나면 대부분 출근합니다. 피부 시술은 대부분 당일 일상생활이 가능합니다.</p></details>
+      <details><summary>회복 중에 출근할 수 있나요?</summary><p>눈 성형은 실밥을 푼 뒤, 코 성형은 2주 정도 지나면 대부분 출근합니다. 피부 시술은 대부분 당일 일상생활이 가능합니다. 회복 속도는 사람마다 다릅니다.</p></details>
       <details><summary>주차할 수 있나요?</summary><p>건물 지하주차장을 이용하시면 2시간 무료입니다.</p></details>
     </div>
   </div>
@@ -304,17 +279,14 @@
     <div class="ftr__grid">
       <div class="ftr__brand">
         <span class="hdr__word" lang="en">CUBE</span>
-        <small>큐브성형외과 · CUBE Plastic Surgery</small>
+        <small>큐브성형외과의원 · CUBE Plastic Surgery</small>
         <div class="ftr__info">
           <span>대표자 정도윤 <i aria-hidden="true">|</i> 사업자등록번호 000-00-00000</span>
           <span>서울특별시 강남구 하늘결로 128, 큐브타워 5층</span>
           <span>카카오톡 @cubeclinic</span>
-          <span>의료광고 심의필 제000000-00-0000호 (예시)</span>
         </div>
-        <ul class="ftr__sns" aria-label="SNS (예시 링크)">
-          <li><a href="#" lang="en">Instagram</a></li>
-          <li><a href="#" lang="en">Blog</a></li>
-          <li><a href="#" lang="en">KakaoTalk</a></li>
+        <ul class="ftr__links">
+          <li><button type="button" class="ftr__link" data-open-privacy><b>개인정보처리방침</b></button></li>
         </ul>
       </div>
       <div class="ftr__tel">
@@ -323,39 +295,193 @@
         평일 10:00–19:00 · 토 10:00–16:00 · 일·공휴일 휴진
       </div>
     </div>
-    <p class="ftr__copy">© <span id="year">2026</span> 큐브성형외과 (CUBE Plastic Surgery)</p>
+    <p class="ftr__copy">© <span id="year">2026</span> 큐브성형외과의원 (CUBE Plastic Surgery)</p>
     <p class="ftr__note">본 사이트는 포트폴리오용 가상 프로젝트이며, 실제 병원과 관련이 없습니다.</p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky">
-  <a href="tel:0200000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화</a>
-  <a href="#" class="kakao-btn" id="kakaoBtn" data-id="@cubeclinic">카카오톡</a>
-  <a href="#booking" class="book">상담 예약</a>
+<!-- ============ BOOKING (floating) ============
+     Desktop: a card fixed on the right. It is open on the first screen, folds into
+     the round "상담 예약" button once you scroll, and opens again from that button.
+     Phone: only the button; it opens the form as a full-screen page. -->
+<div class="bk" id="bk">
+  <button class="bk-fab" id="bkFab" type="button" aria-controls="booking" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+    <span>상담 예약</span>
+  </button>
+
+  <div class="booking" id="booking" role="dialog" aria-labelledby="bookTitle" tabindex="-1">
+    <div class="booking__bar">
+      <span class="booking__bar-title" aria-hidden="true">큐브성형외과</span>
+      <button class="booking__close" id="bkClose" type="button" aria-label="예약 창 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <form id="bookForm" novalidate>
+      <h2 class="h3" id="bookTitle">방문 상담 예약</h2>
+      <ol class="bk-steps" aria-label="예약 단계">
+        <li class="on"><span aria-hidden="true">1</span>시술·일정</li>
+        <li><span aria-hidden="true">2</span>연락처 확인</li>
+      </ol>
+
+      <!-- step 1: what and when -->
+      <div class="bk-step" data-step="1">
+        <div class="field">
+          <label for="proc">관심 시술</label>
+          <select id="proc" name="proc"></select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="date">희망 날짜</label>
+            <input id="date" name="date" type="date" aria-describedby="dateErr">
+            <p class="field__err" id="dateErr"></p>
+          </div>
+          <div class="field">
+            <label for="time">희망 시간</label>
+            <select id="time" name="time" aria-describedby="timeErr"></select>
+            <p class="field__err" id="timeErr"></p>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--block" type="button" id="bkNext">다음</button>
+      </div>
+
+      <!-- step 2: who, and how to reach them -->
+      <div class="bk-step" data-step="2" hidden>
+        <p class="pick"><span class="pick__text" id="pickText"></span><button type="button" class="pick__edit" id="bkBack">변경</button></p>
+        <div class="row2">
+          <div class="field">
+            <label for="name">성함</label>
+            <input id="name" name="name" placeholder="홍길동" autocomplete="name" aria-describedby="nameErr">
+            <p class="field__err" id="nameErr"></p>
+          </div>
+          <div class="field">
+            <label for="via">연락 방법</label>
+            <select id="via" name="via"></select>
+          </div>
+        </div>
+
+        <!-- mobile number: country code + number, confirmed with a 4-digit code -->
+        <div class="field field--tel" id="phoneField">
+          <label for="phone">휴대폰 번호</label>
+          <div class="tel">
+            <div class="cc">
+              <span class="cc__show" id="ccShow" aria-hidden="true"></span>
+              <select id="cc" aria-label="국가 번호"></select>
+            </div>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="phoneErr phoneOk">
+            <button type="button" class="tel__btn" id="sendCode">인증</button>
+          </div>
+          <p class="field__ok" id="phoneOk" aria-live="polite"></p>
+          <p class="field__err" id="phoneErr"></p>
+        </div>
+        <div class="field otp" id="otpRow" hidden>
+          <div class="tel">
+            <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="인증번호 4자리" aria-label="인증번호 4자리" aria-describedby="otpErr otpHelp">
+            <span class="otp__timer" id="otpTimer">3:00</span>
+          </div>
+          <p class="otp__help" id="otpHelp" aria-live="polite"></p>
+          <p class="field__err" id="otpErr"></p>
+        </div>
+        <div class="consent">
+          <label class="agree"><input type="checkbox" id="agree" aria-describedby="agreeErr"> <span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
+          <label class="agree"><input type="checkbox" id="agreeHealth" aria-describedby="agreeErr"> <span>[필수] 관심 시술 정보(민감정보) 처리에 동의합니다.</span></label>
+          <p class="field__err" id="agreeErr"></p>
+          <details class="consent__more">
+            <summary>수집 내용 자세히 보기</summary>
+            <dl>
+              <dt>수집 항목</dt><dd>성함, 휴대폰 번호, 연락 방법, 희망 날짜·시간, 관심 시술</dd>
+              <dt>이용 목적</dt><dd>상담 예약 확인 및 안내 연락</dd>
+              <dt>보유 기간</dt><dd>상담일로부터 1년 후 파기</dd>
+              <dt>동의 거부</dt><dd>동의하지 않으셔도 됩니다. 이 경우 온라인 예약 대신 전화로 예약하실 수 있습니다.</dd>
+            </dl>
+          </details>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">예약 신청하기</button>
+      </div>
+
+      <p class="booking__alt">전화 <a href="tel:0200000000">02-0000-0000</a> · 카카오톡 <button type="button" class="kakao-copy" id="kakaoBtn" data-id="@cubeclinic">@cubeclinic</button></p>
+    </form>
+
+    <div class="booking-done" aria-live="polite">
+      <div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2 class="h3">예약 신청이 접수되었습니다</h2>
+      <p id="doneText"></p>
+      <button class="btn btn--ghost" type="button" id="again">다시 예약하기</button>
+    </div>
+  </div>
 </div>
+
+<!-- ============ RESULTS (placeholder) ============
+     "결과 보기" on a procedure card. The frames stay empty on purpose: real
+     before/after photos would go here (same light and angle, no retouching). -->
+<dialog class="policy results" id="results" aria-labelledby="resultsTitle">
+  <div class="policy__head">
+    <div>
+      <h2 class="h3" id="resultsTitle"></h2>
+      <p class="results__sub">전후 사진</p>
+    </div>
+    <button class="booking__close" type="button" data-close-results aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="policy__body">
+    <ul class="results__list" id="resultsList"></ul>
+    <p class="results__note">사진은 같은 조명과 각도에서 보정 없이 촬영한 실제 사례입니다. 결과에는 개인차가 있으며, 부기·멍·염증 등의 부작용이 생길 수 있습니다.</p>
+    <button class="btn btn--primary btn--block" type="button" id="resultsBook">이 시술 상담 예약</button>
+  </div>
+</dialog>
+
+<!-- ============ PRIVACY POLICY (sample) ============ -->
+<dialog class="policy" id="privacy" aria-labelledby="privacyTitle">
+  <div class="policy__head">
+    <h2 class="h3" id="privacyTitle">개인정보처리방침</h2>
+    <button class="booking__close" type="button" data-close-privacy aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="policy__body">
+    <p>큐브성형외과의원은 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
+    <h3>1. 처리 목적</h3><p>상담 예약 확인과 예약 안내 연락에만 이용합니다.</p>
+    <h3>2. 처리 항목</h3><p>성함, 휴대폰 번호, 연락 방법, 희망 날짜·시간, 관심 시술(민감정보)</p>
+    <h3>3. 보유 기간</h3><p>상담일로부터 1년이 지나면 지체 없이 파기합니다. 진료를 받으신 경우 진료기록은 「의료법」에서 정한 기간 동안 보관합니다.</p>
+    <h3>4. 제3자 제공 및 위탁</h3><p>개인정보를 제3자에게 제공하거나 외부에 처리를 위탁하지 않습니다.</p>
+    <h3>5. 정보주체의 권리</h3><p>언제든지 개인정보의 열람, 정정, 삭제, 처리정지를 요청하실 수 있으며, 전화로 요청하시면 지체 없이 처리합니다.</p>
+    <h3>6. 개인정보 보호책임자</h3><p>정도윤 대표원장 · 02-0000-0000</p>
+    <p class="policy__date">시행일 2026년 12월 1일 (포트폴리오용 예시)</p>
+  </div>
+</dialog>
 
 <script>
 /* ---------- data ---------- */
 const PROCS = {
   surgery: [
-    {t:"눈 성형", d:"또렷하지만 자연스러운 눈매", c:["쌍커풀","눈매교정","트임"], time:"1시간 내외", rec:"실밥 제거 5–7일", i:"eye"},
-    {t:"코 성형", d:"얼굴 비율에 맞춘 라인", c:["콧대","코끝","라인개선"], time:"1.5–2시간", rec:"부기 2–3주", i:"nose"},
-    {t:"주름 성형", d:"표정은 살리고 주름은 부드럽게", c:["보톡스","필러"], time:"15–30분", rec:"당일 일상 가능", i:"wrinkle"},
-    {t:"쁘띠 성형", d:"짧은 시간, 자연스러운 개선", c:["보톡스","필러"], time:"10–20분", rec:"당일 일상 가능", i:"syringe"},
-    {t:"피부양성종양", d:"흉터를 최소화한 제거", c:["표피낭종","피지낭종","지방종 등"], time:"30분 내외", rec:"실밥 제거 7일", i:"lump"},
-    {t:"상처봉합", d:"성형외과 전문의의 섬세한 봉합", c:["열상","찰과상"], time:"30분 내외", rec:"실밥 제거 5–10일", i:"suture"}
+    {t:"눈 성형", d:"눈꺼풀과 눈매를 교정하는 수술", c:["쌍꺼풀","눈매교정","트임"], time:"1시간 내외", rec:"실밥 제거 5–7일", i:"eye"},
+    {t:"코 성형", d:"얼굴 비율을 보고 계획하는 수술", c:["콧대","코끝","라인개선"], time:"1.5–2시간", rec:"부기 2–3주", i:"nose"},
+    {t:"주름 성형", d:"표정 주름과 깊은 주름 주사 시술", c:["보툴리눔 톡신","필러"], time:"15–30분", rec:"당일 일상 가능", i:"wrinkle"},
+    {t:"쁘띠 성형", d:"턱·입술·콧대에 하는 짧은 주사 시술", c:["턱끝 필러","입술 필러","콧대 필러"], time:"10–20분", rec:"당일 일상 가능", i:"syringe"},
+    {t:"피부양성종양", d:"낭종·지방종 절제 수술", c:["표피낭종","피지낭종","지방종 등"], time:"30분 내외", rec:"실밥 제거 7일", i:"lump"},
+    {t:"상처봉합", d:"성형외과 전문의가 직접 봉합합니다", c:["열상","찰과상"], time:"30분 내외", rec:"실밥 제거 5–10일", i:"suture"}
   ],
   skin: [
-    {t:"레이저", d:"필요한 부위에 맞춘 피부개선 효과", c:["톤","결","탄력"], time:"20–30분", rec:"붉은기 1–3일", i:"laser"},
-    {t:"여드름", d:"상태에 알맞은 복합적 치료", c:["염증","흔적"], time:"30분 내외", rec:"당일 일상 가능", i:"acne"},
-    {t:"모공", d:"더 타이트하고 탄력 있는 피부", c:["모공","탄력"], time:"30분 내외", rec:"붉은기 2–3일", i:"pore"},
-    {t:"점·검버섯·문신제거", d:"피부 손상을 최소화한 깨끗한 피부", c:["점","검버섯","문신"], time:"10–30분", rec:"딱지 7일 전후", i:"spot"},
-    {t:"기미·주근깨", d:"균일하게 맑고 깨끗한 피부", c:["기미","주근깨","잡티"], time:"20분 내외", rec:"당일 일상 가능", i:"freckle"},
-    {t:"안티에이징", d:"보다 어려 보이고 생기 있는 피부", c:["리프팅","생기"], time:"30–60분", rec:"당일 일상 가능", i:"lift"}
+    {t:"레이저", d:"피부 상태에 따라 고르는 레이저 시술", c:["톤","결","탄력"], time:"20–30분", rec:"붉은기 1–3일", i:"laser"},
+    {t:"여드름", d:"상태에 따라 약물과 시술을 함께 진행", c:["염증","흔적"], time:"30분 내외", rec:"당일 일상 가능", i:"acne"},
+    {t:"모공", d:"모공과 피부 탄력을 위한 시술", c:["모공","탄력"], time:"30분 내외", rec:"붉은기 2–3일", i:"pore"},
+    {t:"점·검버섯·문신제거", d:"레이저로 하는 제거 시술", c:["점","검버섯","문신"], time:"10–30분", rec:"딱지 7일 전후", i:"spot"},
+    {t:"기미·주근깨", d:"색소 질환 레이저·약물 치료", c:["기미","주근깨","잡티"], time:"20분 내외", rec:"당일 일상 가능", i:"freckle"},
+    {t:"안티에이징", d:"리프팅과 탄력 시술", c:["리프팅","탄력"], time:"30–60분", rec:"당일 일상 가능", i:"lift"}
   ]
 };
 // Opening hours [open, close] in hours; 0 = Sunday (closed)
 const HOURS = {1:[10,19],2:[10,19],3:[10,19],4:[10,19],5:[10,19],6:[10,16]};
+// Public holidays (closed), substitute holidays included. Update once a year.
+const HOLIDAYS = new Set([
+  "2026-01-01","2026-02-16","2026-02-17","2026-02-18","2026-03-02","2026-05-05","2026-05-25","2026-06-03",
+  "2026-08-17","2026-09-24","2026-09-25","2026-09-26","2026-10-05","2026-10-09","2026-12-25",
+  "2027-01-01","2027-02-06","2027-02-08","2027-02-09","2027-03-01","2027-05-05","2027-05-13",
+  "2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-04","2027-10-11","2027-12-27"
+]);
 
 /* ---------- line icons ----------
    One set, one style: 48×48 grid, stroke 1.5, round caps/joins, currentColor
@@ -396,7 +522,10 @@ for (const c of ["surgery","skin"]) {
       <h4>${p.t}</h4><p>${p.d}</p>
       <p class="proc-sub">${p.c.join(" · ")}</p>
       <dl class="proc-meta"><div><dt>소요 시간</dt><dd>${p.time}</dd></div><div><dt>회복</dt><dd>${p.rec}</dd></div></dl>
-      <button class="go" data-cat="${c}" data-proc="${p.t}">이 시술 상담 예약 ${arrow}</button>
+      <div class="proc-acts">
+        <button class="see" type="button" data-proc="${p.t}">결과 보기</button>
+        <button class="go" data-cat="${c}" data-proc="${p.t}">상담 신청 ${arrow}</button>
+      </div>
     </article>`).join("");
 }
 
@@ -408,116 +537,468 @@ function showClinic(tab){
 document.querySelectorAll("#clinicTabs button").forEach(b=>b.onclick=()=>showClinic(b.dataset.tab));
 document.querySelectorAll(".nav a[data-tab]").forEach(a=>a.addEventListener("click",()=>showClinic(a.dataset.tab)));
 
-/* Smooth scroll to an element (native). */
-const scrollToEl = (el) => el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
-
-/* ---------- booking ---------- */
+/* ---------- booking form ---------- */
 const form = document.getElementById("bookForm");
 const procSel = document.getElementById("proc");
+const nameIn = document.getElementById("name");
+const phone = document.getElementById("phone");
+const ccSel = document.getElementById("cc"), ccShow = document.getElementById("ccShow");
+const sendBtn = document.getElementById("sendCode"), phoneOk = document.getElementById("phoneOk");
+const otpRow = document.getElementById("otpRow"), otp = document.getElementById("otp");
+const otpTimer = document.getElementById("otpTimer"), otpHelp = document.getElementById("otpHelp");
 const dateIn = document.getElementById("date");
-const slotsBox = document.getElementById("slots");
-const err = document.getElementById("err");
-let cat = "surgery", slot = null;
+const timeSel = document.getElementById("time");
+const agree = document.getElementById("agree"), agreeHealth = document.getElementById("agreeHealth");
 
-function setCat(c, proc){
-  cat = c;
-  document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on", b.dataset.cat===c));
-  procSel.innerHTML = PROCS[c].map(p=>`<option>${p.t}</option>`).join("") + `<option>상담 후 결정</option>`;
-  if (proc) procSel.value = proc;
-}
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>setCat(b.dataset.cat));
-setCat("surgery");
-
-// "이 시술 상담 예약" → pre-select the procedure, glide to the form, focus the first field
-document.addEventListener("click", e=>{
-  const go = e.target.closest(".go");
-  if (!go) return;
-  setCat(go.dataset.cat, go.dataset.proc);
-  scrollToEl(document.getElementById("booking"), {center:true});
-  setTimeout(()=>document.getElementById("name").focus({preventScroll:true}), 900);
-});
+// one list with both clinics (optgroup labels are attributes the translator skips, so pick them here)
+const EN = window.I18N_LANG === "en";
+const GROUP = {surgery: EN ? "Surgery" : "성형 클리닉", skin: EN ? "Skin care" : "피부 클리닉"};
+procSel.innerHTML = Object.keys(PROCS).map(c =>
+  `<optgroup label="${GROUP[c]}">${PROCS[c].map(p=>`<option>${p.t}</option>`).join("")}</optgroup>`).join("")
+  + `<option>상담 후 결정</option>`;
+const selectProc = (t) => { if (t) procSel.value = t; };
 
 const pad = n => String(n).padStart(2,"0");
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today = new Date();
-dateIn.min = ymd(today);
-const max = new Date(); max.setDate(max.getDate()+60); dateIn.max = ymd(max);
 
-function renderSlots(){
-  slot = null;
-  if (!dateIn.value){ slotsBox.innerHTML = '<div class="slots-empty">날짜를 먼저 선택해 주세요</div>'; return; }
-  const d = new Date(dateIn.value + "T00:00");
+// free times for the chosen date, or why there are none
+function slotsFor(v){
+  const d = new Date(v + "T00:00");
   const h = HOURS[d.getDay()];
-  if (!h){ slotsBox.innerHTML = '<div class="slots-empty">일요일은 휴진입니다. 다른 날짜를 선택해 주세요.</div>'; return; }
-  const isToday = ymd(d) === ymd(today);
+  if (!h || HOLIDAYS.has(v)) return {why: "일요일·공휴일은 휴진입니다. 다른 날짜를 선택해 주세요."};
+  const isToday = v === ymd(today);
   const nowH = today.getHours() + today.getMinutes()/60 + 1; // at least 1h ahead
   const list = [];
   for (let t = h[0]; t <= h[1] - 1; t += 0.5){
     if (isToday && t < nowH) continue;
     list.push(`${pad(Math.floor(t))}:${t%1 ? "30" : "00"}`);
   }
-  slotsBox.innerHTML = list.length
-    ? list.map(s=>`<button type="button" aria-pressed="false">${s}</button>`).join("")
-    : '<div class="slots-empty">오늘 예약 가능한 시간이 마감되었습니다.</div>';
+  return list.length ? {list} : {why: "오늘 예약 가능한 시간이 마감되었습니다."};
 }
-dateIn.addEventListener("change", renderSlots);
-slotsBox.addEventListener("click", e=>{
-  const b = e.target.closest("button"); if (!b) return;
-  slotsBox.querySelectorAll("button").forEach(x=>{ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
-  b.classList.add("on"); b.setAttribute("aria-pressed","true"); slot = b.textContent;
+function renderSlots(){
+  const r = dateIn.value ? slotsFor(dateIn.value) : {list: []};
+  const keep = timeSel.value;
+  timeSel.innerHTML = `<option value="">시간 선택</option>` + (r.list || []).map(s=>`<option>${s}</option>`).join("");
+  if ((r.list || []).includes(keep)) timeSel.value = keep;   // same time on another day stays picked
+}
+
+/* ---------- date: the native calendar ----------
+   It opens on the first open day, so a time can be picked right away.
+   The calendar can't grey out closed days, so picking one says so at once. */
+dateIn.min = ymd(today);
+const maxDay = new Date(); maxDay.setDate(maxDay.getDate() + 60); dateIn.max = ymd(maxDay);
+function firstOpen(){
+  for (let i = 0; i <= 60; i++){
+    const v = ymd(new Date(today.getFullYear(), today.getMonth(), today.getDate() + i));
+    if (slotsFor(v).list) return v;
+  }
+  return "";
+}
+function selectDate(v){
+  dateIn.value = v || "";
+  renderSlots();
+  if (hasError("date")) check("date");
+  if (hasError("time")) check("time");
+}
+dateIn.addEventListener("change", ()=>{
+  renderSlots();
+  if (dateIn.value || hasError("date")) check("date");   // a closed day: say it straight away
+  if (hasError("time")) check("time");
 });
 
-const phone = document.getElementById("phone");
-phone.addEventListener("input", ()=>{
-  const v = phone.value.replace(/\D/g,"").slice(0,11);
-  phone.value = v.length < 4 ? v : v.length < 8 ? `${v.slice(0,3)}-${v.slice(3)}` : `${v.slice(0,3)}-${v.slice(3,v.length-4)}-${v.slice(-4)}`;
+/* ---------- validation: the error sits on the field itself ----------
+   Each check returns "" or the message. On "submit" every field is checked,
+   wrong ones turn red with the message under them and the first gets focus.
+   After that a field re-checks itself as you fix it. */
+/* ---------- mobile number: country code, contact app, 4-digit code ----------
+   [ISO, calling code, flag, Korean name, English name]. Korea first, then the
+   countries most patients come from. */
+const COUNTRIES = [
+  ["KR","82","🇰🇷","한국","South Korea"], ["US","1","🇺🇸","미국·캐나다","US / Canada"], ["JP","81","🇯🇵","일본","Japan"],
+  ["CN","86","🇨🇳","중국","China"], ["TW","886","🇹🇼","대만","Taiwan"], ["HK","852","🇭🇰","홍콩","Hong Kong"],
+  ["VN","84","🇻🇳","베트남","Vietnam"], ["TH","66","🇹🇭","태국","Thailand"], ["PH","63","🇵🇭","필리핀","Philippines"],
+  ["SG","65","🇸🇬","싱가포르","Singapore"], ["MY","60","🇲🇾","말레이시아","Malaysia"], ["ID","62","🇮🇩","인도네시아","Indonesia"],
+  ["MN","976","🇲🇳","몽골","Mongolia"], ["RU","7","🇷🇺","러시아","Russia"], ["KZ","7","🇰🇿","카자흐스탄","Kazakhstan"],
+  ["UZ","998","🇺🇿","우즈베키스탄","Uzbekistan"], ["AE","971","🇦🇪","아랍에미리트","UAE"], ["AU","61","🇦🇺","호주","Australia"],
+  ["GB","44","🇬🇧","영국","United Kingdom"], ["DE","49","🇩🇪","독일","Germany"], ["FR","33","🇫🇷","프랑스","France"]
+];
+ccSel.innerHTML = COUNTRIES.map(c => `<option value="${c[0]}">${EN ? c[4] : c[3]} +${c[1]}</option>`).join("");
+const country = () => COUNTRIES.find(c => c[0] === ccSel.value);
+const isKR = () => ccSel.value === "KR";
+let viaTouched = false;
+// contact apps: WhatsApp only for numbers from abroad (and first, as the likely choice)
+const viaSel = document.getElementById("via");
+const VIA_LABEL = EN ? {phone: "Call / SMS", kakao: "KakaoTalk", whatsapp: "WhatsApp"} : {phone: "전화·문자", kakao: "카카오톡", whatsapp: "WhatsApp"};
+function syncCountry(){
+  const c = country();
+  ccShow.textContent = `+${c[1]}`;
+  phone.placeholder = isKR() ? "010-0000-0000" : (EN ? "Mobile number" : "휴대폰 번호");
+  const opts = isKR() ? ["phone", "kakao"] : ["whatsapp", "phone", "kakao"];
+  const was = viaSel.value;
+  viaSel.innerHTML = opts.map(v => `<option value="${v}">${VIA_LABEL[v]}</option>`).join("");
+  viaSel.value = viaTouched && opts.includes(was) ? was : opts[0];
+}
+// English page: start from the visitor's own country if it is in the list
+const guess = EN && (navigator.language.split("-")[1] || "").toUpperCase();
+const ccDefault = COUNTRIES.some(c => c[0] === guess) ? guess : "KR";
+ccSel.value = ccDefault;
+syncCountry();
+viaSel.addEventListener("change", ()=>{ viaTouched = true; });
+
+const digits = () => phone.value.replace(/\D/g, "");
+const national = () => isKR() ? digits() : digits().replace(/^0+/, "");   // drop a trunk 0 abroad
+const phoneShown = () => isKR() ? phone.value : `+${country()[1]} ${national()}`;
+function phoneProblem(){
+  if (!digits()) return "휴대폰 번호를 입력해 주세요.";
+  if (isKR()) return /^01[016789]\d{7,8}$/.test(digits()) ? "" : "휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)";
+  const n = national().length;
+  return n >= 6 && n <= 14 ? "" : "번호를 정확히 입력해 주세요. 국가 번호는 왼쪽에서 고릅니다.";
+}
+
+let otpState = "idle", otpCode = "", otpUntil = 0, otpTick;   // idle → sent → verified
+function setOtpState(st){
+  otpState = st;
+  otpRow.hidden = st !== "sent";
+  const done = st === "verified";
+  phone.readOnly = done; ccSel.disabled = done;
+  document.getElementById("phoneField").classList.toggle("is-verified", done);
+  phoneOk.textContent = done ? "인증되었습니다" : "";
+  sendBtn.textContent = st === "idle" ? "인증" : st === "sent" ? "재전송" : "변경";
+  if (st !== "sent") clearInterval(otpTick);
+}
+function sendCode(){
+  const m = phoneProblem();
+  if (m){ showError("phone", m); shake(phone); phone.focus(); return; }
+  showError("phone", ""); showError("otp", "");
+  otpCode = String(Math.floor(1000 + Math.random() * 9000));
+  otpUntil = Date.now() + 180000;
+  setOtpState("sent");
+  otp.value = "";
+  const app = form.elements.via.value === "whatsapp" ? "WhatsApp으" : "문자";
+  // no server here, so no real message is sent: the code is shown instead
+  const sent = document.createElement("span"); sent.textContent = `${app}로 보냈습니다`;
+  const demo = document.createElement("span"); demo.className = "otp__demo"; demo.textContent = `데모 인증번호 ${otpCode}`;
+  otpHelp.replaceChildren(sent, demo);
+  clearInterval(otpTick); tick(); otpTick = setInterval(tick, 1000);
+  otp.focus();
+}
+function tick(){
+  const left = Math.max(0, Math.ceil((otpUntil - Date.now()) / 1000));
+  otpTimer.textContent = `${Math.floor(left / 60)}:${pad(left % 60)}`;
+  otpTimer.classList.toggle("is-low", left <= 30);
+  if (!left){ clearInterval(otpTick); showError("otp", "인증 시간이 지났습니다. 재전송을 눌러 주세요."); }
+}
+sendBtn.addEventListener("click", ()=>{
+  if (otpState === "verified"){ setOtpState("idle"); phone.focus(); return; }   // "번호 변경"
+  sendCode();
 });
+otp.addEventListener("input", ()=>{
+  otp.value = otp.value.replace(/\D/g, "").slice(0, 4);
+  if (hasError("otp") && otp.value.length < 4) showError("otp", "");
+  if (otp.value.length < 4) return;
+  if (Date.now() > otpUntil){ showError("otp", "인증 시간이 지났습니다. 재전송을 눌러 주세요."); return; }
+  if (otp.value !== otpCode){ showError("otp", "인증번호가 맞지 않습니다. 다시 확인해 주세요."); shake(otp); otp.select(); return; }
+  setOtpState("verified");
+  showError("phone", ""); showError("otp", "");
+});
+phone.addEventListener("input", ()=>{
+  let raw = phone.value;
+  // a pasted "+7 999 …" / "+82 10 …": pick the country from it
+  if (raw.trim().startsWith("+")){
+    const d = raw.replace(/\D/g, "");
+    const hit = COUNTRIES.filter(c => d.startsWith(c[1])).sort((a, b) => b[1].length - a[1].length)[0];
+    if (hit){
+      if (country()[1] !== hit[1]) ccSel.value = hit[0];
+      raw = d.slice(hit[1].length);
+      if (hit[0] === "KR" && !raw.startsWith("0")) raw = "0" + raw;
+      syncCountry();
+    }
+  }
+  if (isKR()){
+    const v = raw.replace(/\D/g, "").slice(0, 11);
+    phone.value = v.length < 4 ? v : v.length < 8 ? `${v.slice(0,3)}-${v.slice(3)}` : `${v.slice(0,3)}-${v.slice(3,v.length-4)}-${v.slice(-4)}`;
+  } else {
+    phone.value = raw.replace(/[^\d ]/g, "").slice(0, 18);
+  }
+  if (otpState === "sent") setOtpState("idle");   // a new number needs a new code
+  if (hasError("phone")) showError("phone", phoneProblem());
+});
+ccSel.addEventListener("change", ()=>{
+  syncCountry(); phone.dispatchEvent(new Event("input"));
+  if (otpState === "sent") setOtpState("idle");
+});
+
+const CHECKS = {
+  name:  () => nameIn.value.trim() ? "" : "성함을 입력해 주세요.",
+  phone: () => phoneProblem() || (otpState === "idle" ? "인증 버튼을 눌러 번호를 확인해 주세요." : ""),
+  otp:   () => otpState !== "sent" ? "" : otp.value.length < 4 ? "문자로 받은 인증번호 4자리를 입력해 주세요." : (hasError("otp") ? document.getElementById("otpErr").textContent : ""),
+  date:  () => !dateIn.value ? "희망 날짜를 선택해 주세요." : (slotsFor(dateIn.value).why || ""),
+  time:  () => !dateIn.value || slotsFor(dateIn.value).why ? "" : timeSel.value ? "" : "희망 시간을 선택해 주세요.",
+  agree: () => agree.checked && agreeHealth.checked ? "" : "필수 항목에 모두 동의해 주세요."
+};
+const CONTROLS = {name: [nameIn], phone: [phone], otp: [otp], date: [dateIn], time: [timeSel], agree: [agree, agreeHealth]};
+function showError(key, msg){
+  document.getElementById(key + "Err").textContent = msg;
+  CONTROLS[key].forEach(el => {
+    const bad = !!msg && !(el.type === "checkbox" && el.checked);
+    el.closest(".field, .agree").classList.toggle("is-invalid", bad);
+    el.setAttribute("aria-invalid", bad);
+  });
+}
+// a short shake on a wrong field, so it catches the eye
+function shake(el){
+  const box = el.closest(".field, .agree");
+  box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+}
+const check = (key) => { const m = CHECKS[key](); showError(key, m); return m; };
+const hasError = (key) => !!document.getElementById(key + "Err").textContent;
+
+nameIn.addEventListener("input", ()=>{ if (hasError("name")) check("name"); });
+selectDate(firstOpen());
+timeSel.addEventListener("change", ()=>{ if (hasError("time")) check("time"); });
+[agree, agreeHealth].forEach(el => el.addEventListener("change", ()=>{ if (hasError("agree")) check("agree"); }));
+
+/* ---------- two steps: 1 what & when, 2 who & how to reach them ---------- */
+const STEP_KEYS = {1: ["date", "time"], 2: ["name", "phone", "otp", "agree"]};
+const stepEls = form.querySelectorAll(".bk-step"), stepDots = form.querySelectorAll(".bk-steps li");
+let step = 1;
+function goStep(n){
+  step = n;
+  stepEls.forEach(el => el.hidden = +el.dataset.step !== n);
+  stepDots.forEach((li, i) => { li.classList.toggle("on", i < n); li.toggleAttribute("aria-current", i === n - 1); });
+  if (n === 2){
+    // what was picked in step 1, so step 2 never feels out of context
+    const d = new Date(dateIn.value + "T00:00");
+    const b = document.createElement("b"); b.textContent = procSel.value;
+    const when = document.createElement("span");
+    when.textContent = `${d.getMonth()+1}월 ${d.getDate()}일(${"일월화수목금토"[d.getDay()]}) ${timeSel.value}`;
+    document.getElementById("pickText").replaceChildren(b, " · ", when);
+  }
+  booking.scrollTop = 0;
+}
+// check the given fields; on errors focus the first one and shake them all
+function validate(keys){
+  const bad = keys.filter(k => check(k));
+  if (bad.length){
+    const first = bad[0] === "agree" ? (agree.checked ? agreeHealth : agree) : CONTROLS[bad[0]][0];
+    first.focus();   // also scrolls it into view inside the card
+    // a short shake on every wrong field, so they catch the eye
+    bad.forEach(k => CONTROLS[k].forEach(el => { if (el.getAttribute("aria-invalid") === "true") shake(el); }));
+    return false;
+  }
+  return true;
+}
+document.getElementById("bkNext").addEventListener("click", ()=>{
+  if (validate(STEP_KEYS[1])){ goStep(2); nameIn.focus({preventScroll:true}); }
+});
+document.getElementById("bkBack").addEventListener("click", ()=>{ goStep(1); timeSel.focus(); });
 
 form.addEventListener("submit", e=>{
   e.preventDefault();
-  const name = form.name.value.trim();
-  const tel = phone.value.replace(/\D/g,"");
-  err.textContent =
-    !name ? "성함을 입력해 주세요." :
-    tel.length < 10 ? "연락처를 정확히 입력해 주세요." :
-    !dateIn.value ? "희망 날짜를 선택해 주세요." :
-    !slot ? "희망 시간을 선택해 주세요." :
-    !document.getElementById("agree").checked ? "개인정보 수집·이용에 동의해 주세요." : "";
-  if (err.textContent) return;
+  if (step === 1){ document.getElementById("bkNext").click(); return; }   // Enter in step 1 = "다음"
+  if (!validate(STEP_KEYS[2])) return;
+  const VIA = {phone: "전화·문자", kakao: "카카오톡", whatsapp: "WhatsApp"};
   const d = new Date(dateIn.value + "T00:00");
   const days = "일월화수목금토";
-  document.getElementById("doneText").innerHTML =
-    `${name}님, <b>${d.getMonth()+1}월 ${d.getDate()}일(${days[d.getDay()]}) ${slot}</b><br>${procSel.value} 상담 신청을 받았습니다.<br>확인 후 ${phone.value}로 연락드리겠습니다.`;
-  document.getElementById("booking").classList.add("done");
+  // built from text nodes: the name a visitor types is never read as HTML
+  const when = document.createElement("b");
+  when.textContent = `${d.getMonth()+1}월 ${d.getDate()}일(${days[d.getDay()]}) ${timeSel.value}`;
+  document.getElementById("doneText").replaceChildren(
+    `${nameIn.value.trim()}님, `, when, document.createElement("br"),
+    `${procSel.value} 상담 신청을 받았습니다.`, document.createElement("br"),
+    `연락 방법: ${VIA[form.elements.via.value]}, ${phoneShown()}`, document.createElement("br"),
+    `확인 후 연락드리겠습니다.`);
+  booking.classList.add("done");
+  booking.focus({preventScroll:true});
 });
+form.addEventListener("animationend", e => e.target.classList.remove("shake"));
 document.getElementById("again").onclick = ()=>{
-  form.reset(); setCat(cat); renderSlots(); err.textContent="";
-  document.getElementById("booking").classList.remove("done");
+  const proc = procSel.value;
+  form.reset(); selectProc(proc); selectDate(firstOpen());
+  viaTouched = false; ccSel.value = ccDefault; syncCountry(); setOtpState("idle");
+  Object.keys(CHECKS).forEach(k => showError(k, ""));
+  goStep(1);
+  booking.classList.remove("done");
 };
 
-/* ---------- header, menu, sticky ----------
+/* ---------- floating booking ----------
+   Desktop (≥1100px): open on the first screen, folds into the button when the
+   welcome section scrolls away, opens again on the button and then follows you
+   until you close it. Narrower screens: the button only; on phones (≤760px) the
+   form opens as a full-screen page (the back button closes it). */
+const bk = document.getElementById("bk"), booking = document.getElementById("booking");
+const fab = document.getElementById("bkFab"), bkClose = document.getElementById("bkClose");
+const welcome = document.getElementById("welcome");
+const mqWide = matchMedia("(min-width: 1100px)"), mqSheet = matchMedia("(max-width: 760px)");
+let openedBy = null;      // null = closed, "auto" = opened by the page, "user" = opened by the visitor
+let userClosed = false;   // closed by the visitor on the first screen: don't reopen it on its own
+const isOpen = () => openedBy !== null;
+
+// Where the folded card goes: the button's box, relative to the card's own
+// (untransformed: offset* ignore transforms). Set before every open and close.
+function measureFold(){
+  const sx = fab.offsetWidth / booking.offsetWidth, sy = fab.offsetHeight / booking.offsetHeight;
+  if (!sx || !sy) return;
+  booking.style.setProperty("--bk-dx", (fab.offsetLeft - booking.offsetLeft) + "px");
+  booking.style.setProperty("--bk-dy", (fab.offsetTop - booking.offsetTop) + "px");
+  booking.style.setProperty("--bk-sx", sx);
+  booking.style.setProperty("--bk-sy", sy);
+}
+let landTimer;
+const bgParts = () => document.querySelectorAll("header.hdr, main, footer.ftr");
+
+function openBooking(by = "user", focusEl){
+  const sheet = mqSheet.matches;
+  if (!isOpen()){
+    measureFold();
+    clearTimeout(landTimer); fab.classList.remove("is-landed");
+    bk.classList.add("open");
+    fab.setAttribute("aria-expanded", "true");
+    if (sheet){
+      booking.setAttribute("aria-modal", "true");
+      document.documentElement.classList.add("bk-lock");
+      bgParts().forEach(el => el.inert = true);
+      history.pushState({bk:1}, "");
+    }
+  }
+  if (by === "user") { openedBy = "user"; userClosed = false; }
+  else if (!openedBy) openedBy = "auto";
+  if (by === "user") (focusEl || booking).focus({preventScroll:true});
+}
+function closeBooking(by = "user", fromHistory = false){
+  if (!isOpen()) return;
+  const hadFocus = booking.contains(document.activeElement);
+  measureFold();
+  bk.classList.remove("open");
+  // when the card has landed on the button, ring it once
+  clearTimeout(landTimer);
+  landTimer = setTimeout(()=>{ fab.classList.remove("is-landed"); void fab.offsetWidth; fab.classList.add("is-landed"); }, 520);
+  fab.setAttribute("aria-expanded", "false");
+  booking.removeAttribute("aria-modal");
+  document.documentElement.classList.remove("bk-lock");
+  bgParts().forEach(el => el.inert = false);
+  if (!fromHistory && history.state && history.state.bk) history.back();
+  if (by === "user" && welcomeInView()) userClosed = true;
+  openedBy = null;
+  if (hadFocus) fab.focus({preventScroll:true});
+}
+fab.addEventListener("click", ()=>openBooking("user"));
+bkClose.addEventListener("click", ()=>closeBooking("user"));
+addEventListener("popstate", ()=>{ if (isOpen() && booking.hasAttribute("aria-modal")) closeBooking("user", true); });
+addEventListener("keydown", e=>{ if (e.key === "Escape" && isOpen() && (booking.contains(document.activeElement) || mqSheet.matches)) closeBooking("user"); });
+// typing into a card the page opened makes it the visitor's: it no longer folds on scroll
+booking.addEventListener("focusin", ()=>{ if (openedBy === "auto") openedBy = "user"; });
+// links and buttons elsewhere on the page that ask for the form
+document.querySelectorAll("[data-open-booking]").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); openBooking("user"); }));
+
+// "이 시술 상담 예약" → pre-select the procedure, open the form, focus the name field
+document.addEventListener("click", e=>{
+  const go = e.target.closest(".go");
+  if (!go) return;
+  selectProc(go.dataset.proc);
+  goStep(1);
+  booking.classList.remove("done");
+  openBooking("user", document.getElementById("name"));
+});
+
+const welcomeInView = () => welcome.getBoundingClientRect().bottom > innerHeight * 0.45;
+function syncBooking(){
+  if (!mqWide.matches) { if (openedBy === "auto") closeBooking("auto"); return; }
+  if (welcomeInView()) { if (!isOpen() && !userClosed) openBooking("auto"); }
+  else if (openedBy === "auto") closeBooking("auto");
+}
+// switching between phone sheet and floating card (rotating a tablet): start closed
+mqSheet.addEventListener("change", ()=>{ if (isOpen()) closeBooking("auto"); syncBooking(); });
+mqWide.addEventListener("change", syncBooking);
+
+/* ---------- header and menu ----------
    The header is transparent at the very top (over the welcome photo) and turns solid once you scroll. */
-const header = document.getElementById("header"), sticky = document.getElementById("sticky");
-const onScroll = ()=>{
-  const past = scrollY > 40;
-  header.classList.toggle("is-solid", past || nav.classList.contains("open"));
-  const b = document.getElementById("booking").getBoundingClientRect();
-  sticky.classList.toggle("show", past && (b.bottom < 0 || b.top > innerHeight));
-};
-
+const header = document.getElementById("header");
 const burger = document.getElementById("burger"), nav = document.getElementById("nav");
+// the button is dark green: over the dark green band or the footer it turns light
+function syncFabTone(){
+  const r = fab.getBoundingClientRect();
+  const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  bk.classList.toggle("fab-on-dark", under.some(el => el.closest && el.closest(".on-band, .ftr")));
+}
+const onScroll = ()=>{
+  header.classList.toggle("is-solid", scrollY > 40 || nav.classList.contains("open"));
+  syncBooking();
+  syncFabTone();
+};
 burger.onclick = ()=>{ const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "메뉴 닫기" : "메뉴 열기"); onScroll(); };
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>{ nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); onScroll(); }));
-addEventListener("scroll", onScroll, {passive:true}); addEventListener("resize", onScroll); onScroll();
+fab.addEventListener("animationend", ()=>fab.classList.remove("is-landed"));
+addEventListener("scroll", onScroll, {passive:true});
+addEventListener("resize", ()=>{ if (!isOpen()) measureFold(); onScroll(); });
+// first paint: put the card in place without animating, then switch animation on
+bk.classList.add("no-anim"); measureFold(); onScroll();
+requestAnimationFrame(()=>requestAnimationFrame(()=>bk.classList.remove("no-anim")));
 
 /* ---------- KakaoTalk (example channel): copy the ID ---------- */
 document.getElementById("kakaoBtn").addEventListener("click", e => {
-  e.preventDefault();
   const b = e.currentTarget, id = b.dataset.id; // e.g. @cubeclinic
   navigator.clipboard?.writeText(id).catch(()=>{});
   b.textContent = "ID 복사됨";
-  setTimeout(()=>{ b.textContent = "카카오톡"; }, 2000);
+  setTimeout(()=>{ b.textContent = id; }, 2000);
 });
+
+/* ---------- language menu (header) ---------- */
+{
+  const cur = window.I18N_LANG === "en" ? "en" : "ko";
+  const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu");
+  document.getElementById("langCur").textContent = cur.toUpperCase();
+  menu.querySelectorAll("a").forEach(a => {
+    if (a.dataset.lang === cur) a.setAttribute("aria-current", "true");
+    a.href = `?lang=${a.dataset.lang}${location.hash}`;
+  });
+  const setOpen = (o) => { menu.hidden = !o; btn.setAttribute("aria-expanded", o); };
+  btn.addEventListener("click", () => {
+    const o = menu.hidden; setOpen(o);
+    if (o) menu.querySelector("[aria-current]").focus();
+  });
+  document.addEventListener("click", e => { if (!e.target.closest("#lang")) setOpen(false); });
+  document.getElementById("lang").addEventListener("keydown", e => {
+    if (e.key === "Escape" && !menu.hidden){ setOpen(false); btn.focus(); }
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !menu.hidden){
+      e.preventDefault();
+      const items = [...menu.querySelectorAll("a")], i = items.indexOf(document.activeElement);
+      items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+    }
+  });
+  document.getElementById("lang").addEventListener("focusout", e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); });
+}
+
+/* ---------- results (placeholder frames, no photos yet) ---------- */
+const results = document.getElementById("results");
+let resultsProc = "";
+const CASE_TIMES = ["1개월", "3개월", "6개월"];
+document.addEventListener("click", e => {
+  const b = e.target.closest(".see"); if (!b) return;
+  resultsProc = b.dataset.proc;
+  document.getElementById("resultsTitle").textContent = resultsProc;
+  const frame = (label) => `<figure class="results__ph"><span class="results__tag">${label}</span><span class="results__empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>사진 준비 중</span></figure>`;
+  document.getElementById("resultsList").innerHTML = CASE_TIMES.map((t, i) => `
+    <li class="results__case">
+      <div class="results__pair">${frame("전")}${frame("후")}</div>
+      <p class="results__cap">사례 ${i + 1} · 시술 후 ${t}</p>
+    </li>`).join("");
+  results.showModal();
+});
+results.querySelector("[data-close-results]").addEventListener("click", () => results.close());
+results.addEventListener("click", e => { if (e.target === results) results.close(); });
+document.getElementById("resultsBook").addEventListener("click", () => {
+  results.close();
+  selectProc(resultsProc); goStep(1); booking.classList.remove("done");
+  openBooking("user", document.getElementById("time"));
+});
+
+/* ---------- privacy policy dialog ---------- */
+const privacy = document.getElementById("privacy");
+document.querySelectorAll("[data-open-privacy]").forEach(b=>b.addEventListener("click", ()=>privacy.showModal()));
+privacy.querySelector("[data-close-privacy]").addEventListener("click", ()=>privacy.close());
+privacy.addEventListener("click", e=>{ if (e.target === privacy) privacy.close(); }); // click on the backdrop
 
 /* ---------- footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
