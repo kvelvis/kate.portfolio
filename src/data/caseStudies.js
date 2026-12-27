@@ -225,6 +225,42 @@ export const caseStudies = {
       },
     ],
   },
+  cubeadmin: {
+    title: "Cube Clinic Admin",
+    titleEn: { ko: "큐브성형외과 · 관리자 페이지", en: "Cube Plastic Surgery · admin" },
+    period: { ko: "2026.12", en: "2026.12" },
+    tools: ["HTML", "CSS", "JavaScript"],
+    story: [
+      {
+        title: { ko: "컨셉", en: "Concept" },
+        text: {
+          ko: "큐브성형외과 홈페이지에서 들어온 상담 예약을 병원 직원이 관리하는 화면입니다. 홈페이지와 같은 색과 글꼴을 쓰되, 매일 오래 보는 화면이라 장식은 줄이고 정보는 표와 숫자로 정리했습니다.",
+          en: "The screens where clinic staff handle the consultation bookings made on the Cube website. They use the website’s colours and type, but as staff look at them all day, decoration gives way to tables and numbers.",
+        },
+      },
+      {
+        title: { ko: "예약 관리", en: "Bookings" },
+        text: {
+          ko: "하루 예약을 시간순 표로 보여주고, 상태별로 걸러 보거나 이름·연락처·시술로 찾을 수 있습니다. 예약을 고르면 오른쪽에 연락처와 인증 여부, 동의 항목, 메모가 열리고, 그 상태에 맞는 버튼만 보입니다. 확인 대기는 확정·일정 변경·취소, 취소 요청은 승인·유지입니다.",
+          en: "A day’s bookings in a table by time, filtered by status or searched by name, phone or treatment. Picking one opens its details on the right (phone and its check, consent, notes) with only the buttons that fit its status: confirm, move or cancel a new request; approve or keep a cancel request.",
+        },
+      },
+      {
+        title: { ko: "예약 캘린더", en: "Week calendar" },
+        text: {
+          ko: "한 주를 시간표로 보여주고, 수술·시술·상담은 색으로, 확인 대기는 점선으로 구분했습니다. 공휴일 휴진과 토요일 진료 종료 시간도 표시되고, 일정을 바꿀 때는 휴진일과 이미 찬 시간을 고를 수 없습니다.",
+          en: "A week as a timetable: surgery, treatment and consultation by colour, requests still to confirm with a dashed outline. Public holidays and Saturday’s early close are marked, and moving a booking won’t allow a closed day or a time already taken.",
+        },
+      },
+      {
+        title: { ko: "홈페이지와 이어지는 정보", en: "Connected to the website" },
+        text: {
+          ko: "홈페이지 예약 폼에서 받은 정보, 즉 휴대폰 인증, 연락 방법, 해외 환자의 WhatsApp과 사이트 언어가 그대로 관리자 화면에 이어집니다. 확정이나 일정 변경을 하면 환자가 고른 방법으로 안내가 나갑니다.",
+          en: "What the website’s booking form collects (the phone check, the contact method, WhatsApp and the site language for patients from abroad) carries straight into the admin. Confirming or moving a booking sends word the way the patient chose.",
+        },
+      },
+    ],
+  },
   cube: {
     title: "Cube Clinic",
     titleEn: { ko: "큐브성형외과 · 가상 브랜드 웹사이트", en: "Cube Plastic Surgery · fictional clinic website" },

@@ -10,6 +10,7 @@ import feevShot from "../assets/work/shot-feev.webp";
 import gattoShot from "../assets/work/shot-gatto.webp";
 import danoShot from "../assets/work/shot-dano.webp";
 import lookbookShot from "../assets/work/shot-lookbook.webp";
+import cubeAdminShot from "../assets/work/shot-cubeadmin.webp";
 
 // files in public/ (the site may live in a sub-folder, e.g. GitHub Pages)
 const pub = (path) => import.meta.env.BASE_URL + path;
@@ -59,6 +60,19 @@ const all = [
       ko: "패션 브랜드 쇼핑몰 리디자인 · PC에서도 편하게 찾고 주문까지.",
       en: "A fashion store redesign · easy to browse and order on a computer too.",
       ru: "Редизайн магазина модного бренда · удобно искать и заказывать и с компьютера.",
+    },
+  },
+  {
+    id: "cubeadmin",
+    title: { ko: "큐브성형외과 관리자", en: "Cube Clinic Admin" },
+    category: { ko: "어드민 · 대시보드", en: "Admin · Dashboard" },
+    year: "2026",
+    image: cubeAdminShot,
+    href: "/cases/cubehospital/admin/index.html",
+    caseStudy: "cubeadmin",
+    desc: {
+      ko: "병원 홈페이지와 이어지는 관리자 페이지 · 예약 확인부터 확정, 일정 변경까지.",
+      en: "The admin side of the clinic website · check, confirm and move bookings.",
     },
   },
   {
