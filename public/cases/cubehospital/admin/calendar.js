@@ -44,7 +44,7 @@
       A.all.filter(function (b) { return b.date === key && b.status !== "cancel"; }).forEach(function (b) {
         var s = A.statusOf(b); count++; if (s === "wait") wait++;
         var a = el("a", "ev ev--" + (s === "wait" ? "w" : b.kind) + (b.dur <= .5 ? " ev--short" : ""));
-        a.href = "index.html?id=" + b.id;
+        a.href = "bookings.html?id=" + b.id;
         a.style.top = (b.s - OPEN) * H + 2 + "px"; a.style.height = b.dur * H - 4 + "px";
         if (s === "done") a.style.opacity = ".6";
         var st = A.STATUS[s];
@@ -62,7 +62,7 @@
       grid.appendChild(col);
     }
     $("#weekSum").textContent = t("이번 주 예약 " + count + "건 · 확인 대기 " + wait + "건", count + " bookings this week · " + wait + " to confirm") + (closed.length ? " · " + closed.join(", ") : "");
-    $("#toList").href = "index.html?date=" + A.iso(A.workday(mon) < A.addDays(mon, 6) && A.iso(mon) !== A.iso(thisMon) ? A.workday(mon) : A.workday(A.now));
+    $("#toList").href = "bookings.html?date=" + A.iso(A.workday(mon) < A.addDays(mon, 6) && A.iso(mon) !== A.iso(thisMon) ? A.workday(mon) : A.workday(A.now));
     var u = new URL(location.href); u.searchParams.set("date", from); history.replaceState(null, "", u);
   }
 

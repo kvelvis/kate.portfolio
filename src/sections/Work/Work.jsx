@@ -450,6 +450,11 @@ export default function Work() {
             {t({ ko: "브랜드북", en: "Brand book", ru: "Брендбук" })} <span aria-hidden="true">↗</span>
           </a>
         )}
+        {cs?.links?.admin && (
+          <a {...go(zoomed, "админка")} className="work__go work__go--ghost" href={previewUrl(cs.links.admin, lang)} target="_blank" rel="noopener noreferrer">
+            {t({ ko: "관리자 페이지", en: "Admin pages", ru: "Админка" })} <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {(zoomed?.href || cs?.links?.prototype) && (
         <a
           {...go(zoomed, zoomed?.href ? "сайт" : "прототип")}
