@@ -20,7 +20,7 @@ const VALUE = {
 // the strongest projects, right on the first screen: a recruiter sees work in the first seconds
 // `did`: what I made, in a few words (the category alone doesn't say it)
 const PICKS = [
-  { id: "cube", did: { ko: "병원 웹사이트 디자인 · 관리자 페이지", en: "Clinic website design · admin dashboard", ru: "Сайт клиники и админка" } },
+  { id: "cube", did: { ko: "병원 웹사이트 기획 · 디자인 · 퍼블리싱", en: "Clinic website: design, front-end, booking", ru: "Сайт клиники: дизайн, вёрстка, онлайн-запись" } },
   { id: "axisy", did: { ko: "360° 캠페인 기획 · 비주얼 · 랜딩", en: "360° campaign: idea, visuals, landing", ru: "360°-кампания: идея, визуал, лендинг" } },
   { id: "siyazu", did: { ko: "쇼핑몰 리디자인 · 퍼블리싱", en: "Store redesign · front-end", ru: "Редизайн магазина · вёрстка" } },
 ]

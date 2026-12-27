@@ -228,7 +228,7 @@ export const caseStudies = {
   cube: {
     title: "Cube Clinic",
     titleEn: { ko: "큐브성형외과 · 가상 브랜드 웹사이트", en: "Cube Plastic Surgery · fictional clinic website" },
-    period: { ko: "2026.11–12", en: "2026.11–12" },
+    period: { ko: "2026.11", en: "2026.11" },
     tools: ["HTML", "CSS", "JavaScript", "Weavy", "Figma"],
     lighthouse: 100, // Lighthouse desktop performance on the live page (2026.12); accessibility and SEO 100, HTML with no errors
     credits: [{ label: { ko: "참고한 병원 사이트", en: "Reference clinic site" }, value: "https://www.cubeps.com/", href: "https://www.cubeps.com/" }],
@@ -261,16 +261,8 @@ export const caseStudies = {
           en: "Following Korea’s Medical Service Act, awards and wording that promises results are left out, and a side-effect notice and consent to the use of personal data are included. The main photo is labelled as an AI-generated model.",
         },
       },
-      {
-        title: { ko: "관리자 페이지", en: "Admin" },
-        text: {
-          ko: "홈페이지에서 들어온 예약을 병원 직원이 관리하는 화면도 함께 만들었습니다. 대시보드에서 오늘 예약과 확인 대기 신청, 시술별·연락 방법별 예약을 한눈에 보고, 예약 관리에서 확정·일정 변경·취소를, 예약 캘린더에서 한 주 일정을 봅니다. 홈페이지와 같은 색과 글꼴을 쓰되, 매일 오래 보는 화면이라 장식은 줄이고 정보는 표와 숫자로 정리했습니다.",
-          en: "I also made the screens where clinic staff handle the bookings from the website. The dashboard shows today’s bookings, requests to confirm, and bookings by treatment and contact; the booking list confirms, moves or cancels them; the calendar shows the week. They share the website’s colours and type, but as staff look at them all day, decoration gives way to tables and numbers.",
-        },
-      },
     ],
     links: {
-      admin: "/cases/cubehospital/admin/index.html", // its own button next to "visit the site"
       figma: "https://www.figma.com/design/IjAFYLyug2kmbARN4lkj9C/CUBE-%EC%84%B1%ED%98%95%EC%99%B8%EA%B3%BC---%EC%98%A8%EC%9C%A0%EC%B9%98%EA%B3%BC?node-id=1-2572&t=f3RU4OdXW18FoLDY-1",
     },
   },

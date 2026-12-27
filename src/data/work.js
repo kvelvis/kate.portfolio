@@ -19,14 +19,14 @@ const all = [
   {
     id: "cube",
     title: { ko: "큐브성형외과의원", en: "Cube Clinic" },
-    category: { ko: "병원 웹사이트 디자인 · 관리자 페이지", en: "Clinic website design · Admin" },
+    category: { ko: "메디컬", en: "Medical" },
     year: "2026",
     image: cubeShot,
     href: "/cases/cubehospital/index.html",
     caseStudy: "cube",
     desc: {
-      ko: "가상의 성형외과 웹사이트와 관리자 페이지 · 홈페이지 예약이 대시보드와 예약 관리로 이어집니다.",
-      en: "A fictional plastic surgery clinic’s website and its admin · bookings from the site flow into a dashboard.",
+      ko: "가상의 성형외과 웹사이트 · 어느 화면에서든 바로 상담 예약, 휴대폰 인증까지.",
+      en: "A website for a fictional plastic surgery clinic · book from anywhere on the page, with phone verification.",
     },
   },
   {
