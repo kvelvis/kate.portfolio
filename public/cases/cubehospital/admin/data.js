@@ -70,8 +70,8 @@
   // "notify …": by phone, on KakaoTalk, on WhatsApp
   var VIA_BY = { phone: "by phone", kakao: "on KakaoTalk", whatsapp: "on WhatsApp" };
   var STATUS = {
-    wait: ["확인 대기", "To confirm", "tag--wait"], ok: ["확정", "Confirmed", "tag--ok"], done: ["방문 완료", "Visited", "tag--done"],
-    stop: ["취소 요청", "Asks to cancel", "tag--stop"], cancel: ["취소", "Cancelled", "tag--done"]
+    wait: ["확인 대기", "To confirm", "tag--wait"], ok: ["확정", "Confirmed", "tag--ok"], visited: ["내원", "Came in", "tag--done"],
+    noshow: ["노쇼", "No-show", "tag--noshow"], stop: ["취소 요청", "Asks to cancel", "tag--stop"], cancel: ["취소", "Cancelled", "tag--done"]
   };
   var KIND = { s: ["수술", "Surgery"], p: ["시술", "Treatment"], c: ["상담", "Consultation"] };
 
@@ -102,11 +102,26 @@
   // the working day the admin opens on: today, or the next open day
   function workday(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); for (var i = 0; i < 14 && !hours(x); i++) x = addDays(x, 1); return x; }
 
-  var KEY = "cube-admin-v1";
+  var KEY = "cube-admin-v2";
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   var saved = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* private mode */ } }
 
+  // past bookings are settled (came in, some no-shows); the last two hours are left for the desk to mark;
+  // new requests wait only for the coming days
+  function settle(day, r, j, w) {
+    var endAt = new Date(day); endAt.setMinutes((r[0] + r[1]) * 60);
+    if (endAt < now) {
+      if (r[9] === "stop") return "cancel";
+      if (now - endAt < 2 * 36e5 && w === 0) return "ok";
+      return (j + w * 3) % 9 === 4 ? "noshow" : "visited";
+    }
+    return r[9] === "wait" && (day - now) / 864e5 > 6 ? "ok" : r[9];
+  }
+  function visitsOf(phone, lang) {
+    var d = +phone.slice(-1);
+    return lang === "EN" ? (d === 0 ? 1 : 0) : [0, 2, 0, 1, 3, 0, 1, 4, 0, 2][d];
+  }
   // the weeks around today; each week takes the template days in a different order
   var now = new Date();
   var base = monday(now);
@@ -125,7 +140,9 @@
           date: iso(day), s: r[0], dur: r[1], kind: r[2], proc: t(p[0], p[1]),
           name: EN ? r[5] : r[4], lang: r[6], phone: r[7], via: r[8],
           // new requests wait only for the coming days; older and later ones are settled
-          status: w < 0 || (r[9] === "wait" && (day - now) / 864e5 > 6) ? "ok" : r[9], verified: true,
+          status: settle(day, r, j, w), verified: true,
+          // patient history: 0 = first visit (초진); otherwise earlier visits and the last one
+          visits: visitsOf(r[7], r[6]), lastVisit: addDays(day, -(40 + (+r[7].slice(-1)) * 9)),
           sent: addDays(day, -1 - (j % 3)), sentAt: (19 + j) % 24 + ":" + pad((j * 17) % 60)
         });
       });
@@ -134,7 +151,9 @@
   all.forEach(function (b) { var o = saved[b.id]; if (o) for (var k in o) b[k] = o[k]; });
 
   function end(b) { var d = fromIso(b.date); d.setMinutes((b.s + b.dur) * 60); return d; }
-  function statusOf(b) { return b.status === "ok" && end(b) < now ? "done" : b.status; }
+  function statusOf(b) { return b.status; }
+  // the desk can mark came in / no-show from the day the admin opens on, not for later days
+  function markable(b) { return b.status === "ok" && b.date <= iso(workday(now)); }
   function update(b, patch) {
     saved[b.id] = saved[b.id] || {};
     for (var k in patch) { b[k] = patch[k]; saved[b.id][k] = patch[k]; }
@@ -149,16 +168,29 @@
     clearTimeout(toast.tm); toast.tm = setTimeout(function () { el.classList.remove("is-on"); }, 2600);
   }
 
-  // the menu's waiting count
+  // the menu's waiting count, and today's date and time in every page's header (staff on the phone need both at a glance)
+  function clockText() {
+    var d = new Date();
+    return { day: EN ? WD[d.getDay()][1] + ", " + MON[d.getMonth()] + " " + d.getDate() : (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()][0] + ")",
+             time: pad(d.getHours()) + ":" + pad(d.getMinutes()), iso: d.toISOString() };
+  }
   document.addEventListener("DOMContentLoaded", function () {
     var c = document.querySelector("[data-wait-count]");
     if (c) { var n = waiting(); c.textContent = n; c.hidden = !n; }
+    var tools = document.querySelector(".tools");
+    if (!tools) return;
+    var box = document.createElement("time"); box.className = "clock";
+    var dEl = document.createElement("span"), tEl = document.createElement("b");
+    box.appendChild(dEl); box.appendChild(tEl);
+    tools.insertBefore(box, tools.firstChild);
+    function tick() { var c = clockText(); dEl.textContent = c.day; tEl.textContent = c.time; box.setAttribute("datetime", c.iso); }
+    tick(); setInterval(tick, 15000);
   });
 
   window.ADMIN = {
     EN: EN, t: t, all: all, P: P, VIA: VIA, STATUS: STATUS, KIND: KIND, HOURS: HOURS, HOLIDAYS: HOLIDAYS,
     VIA_BY: VIA_BY, ro: ro, iso: iso, fromIso: fromIso, addDays: addDays, monday: monday, hours: hours, clock: clock,
     dateLong: dateLong, dateShort: dateShort, dayMonth: dayMonth, workday: workday, WD: WD,
-    now: now, end: end, statusOf: statusOf, update: update, waiting: waiting, toast: toast
+    now: now, end: end, statusOf: statusOf, markable: markable, update: update, waiting: waiting, toast: toast
   };
 })();

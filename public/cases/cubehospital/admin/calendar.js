@@ -46,12 +46,13 @@
         var a = el("a", "ev ev--" + (s === "wait" ? "w" : b.kind) + (b.dur <= .5 ? " ev--short" : ""));
         a.href = "bookings.html?id=" + b.id;
         a.style.top = (b.s - OPEN) * H + 2 + "px"; a.style.height = b.dur * H - 4 + "px";
-        if (s === "done") a.style.opacity = ".6";
+        if (s === "visited") a.classList.add("is-past");
+        if (s === "noshow") a.classList.add("is-noshow");
         var st = A.STATUS[s];
         a.setAttribute("aria-label", A.dateShort(d) + " " + A.clock(b.s) + "–" + A.clock(b.s + b.dur) + ", " + b.proc + ", " + b.name + ", " + t(st[0], st[1]));
         var name = b.proc.split(" · ").pop();
         a.appendChild(el("b", null, name.charAt(0).toUpperCase() + name.slice(1)));
-        a.appendChild(el("span", null, A.clock(b.s) + " · " + b.name + (s === "stop" ? t(" · 취소 요청", " · cancel?") : "")));
+        a.appendChild(el("span", null, A.clock(b.s) + " · " + b.name + (s === "stop" ? t(" · 취소 요청", " · cancel?") : s === "noshow" ? t(" · 노쇼", " · no-show") : "")));
         body.appendChild(a);
       });
       if (isToday) {

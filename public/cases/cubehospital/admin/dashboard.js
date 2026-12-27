@@ -11,9 +11,11 @@
 
   // numbers
   var day = A.all.filter(function (b) { return b.date === key && live(b); });
-  var done = day.filter(function (b) { return A.statusOf(b) === "done"; }).length;
+  var came = day.filter(function (b) { return b.status === "visited"; }).length, no = day.filter(function (b) { return b.status === "noshow"; }).length;
+  var isToday = key === A.iso(A.now);
+  if (!isToday) { $("#kTodayLabel").textContent = t("다음 진료일 예약", "Next open day"); $("#todayInfo").textContent = t("오늘은 휴진 · 다음 진료일 ", "Closed today · next open day ") + A.dateShort(today); $("#dTitle").textContent = t("다음 진료일 일정", "Next open day"); }
   $("#kToday").textContent = day.length;
-  $("#kTodayNote").textContent = t("방문 완료 " + done + " · 남은 예약 " + (day.length - done), "Visited " + done + " · still to come " + (day.length - done));
+  $("#kTodayNote").textContent = t("내원 " + came + " · 노쇼 " + no + " · 남은 예약 " + (day.length - came - no), "Came in " + came + " · no-show " + no + " · to come " + (day.length - came - no));
   $("#kWait").textContent = A.waiting();
 
   var mon = A.monday(today);
@@ -95,9 +97,10 @@
   if (!list.length) ag.appendChild(el("li", "sub", t("오늘은 예약이 없습니다.", "No bookings today.")));
   list.forEach(function (b) {
     var s = A.statusOf(b), st = A.STATUS[s];
-    var li = el("li", s === "done" ? "is-done" : ""); var a = el("a", "agenda__item"); a.href = "bookings.html?id=" + b.id;
+    var li = el("li", s === "visited" || s === "noshow" ? "is-done" : ""); var a = el("a", "agenda__item"); a.href = "bookings.html?id=" + b.id;
     a.appendChild(el("span", "agenda__time num", A.clock(b.s)));
-    var who = el("span", "agenda__who"); who.appendChild(el("b", null, b.name)); who.appendChild(el("small", null, b.proc + " · " + t(A.KIND[b.kind][0], A.KIND[b.kind][1])));
+    var who = el("span", "agenda__who"); var nm = el("span", "who__name"); nm.appendChild(el("b", null, b.name)); nm.appendChild(el("span", "hist" + (b.visits ? "" : " hist--new"), b.visits ? t("재진", "Returning") : t("초진", "First visit")));
+    who.appendChild(nm); who.appendChild(el("small", null, b.proc + " · " + t(A.KIND[b.kind][0], A.KIND[b.kind][1])));
     a.appendChild(who); a.appendChild(el("span", "tag " + st[2], t(st[0], st[1])));
     li.appendChild(a); ag.appendChild(li);
   });
